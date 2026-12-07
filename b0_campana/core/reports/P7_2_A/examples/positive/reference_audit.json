@@ -1,0 +1,10 @@
+{
+  "all_fact_finding_and_proof_references_resolve": true,
+  "analytical_permutation_equal": true,
+  "exact_repeat_equal": true,
+  "input_origin": "synthetic",
+  "intermediate_output_sha256": "6d1b00636f08ec90e5de737deb1a47c51ddae40455f0663476c2521fbba3327c",
+  "later_stage_outputs_created": false,
+  "real_cases_read": false,
+  "schema_valid": true
+}

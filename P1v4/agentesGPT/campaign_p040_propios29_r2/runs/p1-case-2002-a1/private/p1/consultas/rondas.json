@@ -1,0 +1,1 @@
+{"final_rca":"rca","max_rondas":2,"rca_fallback":null,"rondas":[{"aceptadas":[],"cierre":"sin_consultas","consultas_emitidas":0,"ranking":[{"confidence":0.91,"service":"currencyservice"},{"confidence":0.12,"service":"frontend"},{"confidence":0.06,"service":"checkoutservice"}],"rca":"rca","rechazadas":[],"ronda":0}]}

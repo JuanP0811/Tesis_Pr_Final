@@ -1,0 +1,155 @@
+{
+  "generated_utc": "2026-10-25T22:44:27.694158+00:00",
+  "base": "workspace root",
+  "excluded": [
+    "artifact_inventory.json itself",
+    "__pycache__"
+  ],
+  "files": [
+    {
+      "path": "b0_baseline/reports/P7_units_v2/build_operational_registry.py",
+      "sha256": "6699b739daa31dae37cb1c5ca559d5f66d5205db2f90d8d408c043fc8222f96c",
+      "bytes": 13822
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/CAMPOS_81_DECISION_OPERATIVA.md",
+      "sha256": "333f79de68afa940e65e9cce63c48355fe985be8e20394a54cba0ad18b53a62c",
+      "bytes": 8193
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/decision_summary.json",
+      "sha256": "cd5c3393212d101af4c2d17eb5e7859b749f138fca37dc82d830ced810686ab5",
+      "bytes": 549
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/DECISION_UNIDADES_Y_AVANCE_P7_2.md",
+      "sha256": "6b47fdd8b9d9e480a5ffb5d14cf92e34efa0fb9bc69d7cfc2fec7237378e398d",
+      "bytes": 15091
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/local_technical_evidence.json",
+      "sha256": "29e0bf57e33441eab760dacf303663186a75bf6c53aaf226078657ff0e4bd772",
+      "bytes": 16232
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/operational_units.v2.csv",
+      "sha256": "7e4fac7b4dc8ae7cdeb199aebff88f160b1ec47839165adedb4e6c826fea2769",
+      "bytes": 29018
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/operational_units.v2.json",
+      "sha256": "78bf9ec0125cc605bb1c81963d14e998b15dc041a0538837ccc19c1d6a6c1a8d",
+      "bytes": 463450
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/operational_units.v2.schema.json",
+      "sha256": "ce20930ae89bab18bfda954cc9bd7b5d7790b5f836a24fe7c826207ef74a0759",
+      "bytes": 3821
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/protected_before.json",
+      "sha256": "4026323b883a9a3c29c8cfe31168cd56d0109c8c8be256446072737ad1fbbaa5",
+      "bytes": 18484
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/related_findings.json",
+      "sha256": "98491099c90155827564b3ad2f11ee66b521f00596fcfcc26b5f410bc7c0367b",
+      "bytes": 2857
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/related_sources.json",
+      "sha256": "d3637eb82349cb7e28166f961aae70581f58362fc454ddeaeb6a2b6c1c70b93a",
+      "bytes": 1477
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/research_provenance.py",
+      "sha256": "a58169401fa11efbe6f41544077e29f6e66f555a18b7cdebdf7abe7e5779eb1a",
+      "bytes": 3874
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/research_related_repositories.py",
+      "sha256": "9b12a81543d8855205c4dc7641f2c22ed79ea29fe9394296e5304d137d7af331",
+      "bytes": 1435
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/research_sources.json",
+      "sha256": "89eba377f00f9a76172118c9811d1745db04d5417ae5620b1b21187ec2c84d9d",
+      "bytes": 1857
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/research_summary.json",
+      "sha256": "4db4897f70d736684dd2219050c2bfc49efacf82d9dcfce40a4daeefd2087291",
+      "bytes": 21816
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/SOLICITUD_MANTENEDOR_RE2_OB.md",
+      "sha256": "debd681134672bf1f6bd3e911335dd04af58c128f1444fafc198dfe64fafed1e",
+      "bytes": 3810
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/author_repositories_page_1.json",
+      "sha256": "a7511d9663032626f4acd149cf618bbed62b4622c306b9f21027d06eb60d174e",
+      "bytes": 252683
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/local_facts_format.txt",
+      "sha256": "1a0d9ba98c468f13db724a2da003dc60b5a3ee72ef63460b56fef388d6c1bc50",
+      "bytes": 7403
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/local_metrics.txt",
+      "sha256": "4395ed8a2a3441fd5951f0cb18ebb64c3515c9029e32b24a9993a007db2766dd",
+      "bytes": 4560
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/local_statistics.txt",
+      "sha256": "63f8f1a19912cef245d1f98ebf2fcd2fb4b5957816685164f7ae90ab7ab1dee0",
+      "bytes": 2262
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/local_traces.txt",
+      "sha256": "4d1c0163e45501078002e2c485b445e46891ca41e8b36eba063bca106e36e771",
+      "bytes": 15088
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/rcaeval_tree_ase24.json",
+      "sha256": "b5010e5b8af6012daad33419a30de6da6cbd74e96122e9fbd257d10378c5c385",
+      "bytes": 38391
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/rcaeval_tree_fse26.json",
+      "sha256": "82f42e9fc8bd258e08b73a4af45bb2a3c49e24b4100057a32dd538cb1873ae12",
+      "bytes": 32392
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/rcaeval_tree_www25.json",
+      "sha256": "28d718fa0ffcf804ddc9db809b3abb03c21e9611ab0daca2f9548bbc590ee307",
+      "bytes": 28898
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/related_tree_baro.json",
+      "sha256": "eabdbe20b2525145e75c101af934ff87f69bc3a7c0ddd9859de8f3711d66c703",
+      "bytes": 7780
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/related_tree_microservices-demo.json",
+      "sha256": "b0a1d3b0785bada0555f315e0063ac5dffbf4b096dd2e02e0df48369d4d3efbe",
+      "bytes": 109598
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/sources/related_tree_sock-shop.json",
+      "sha256": "598c38740180291155920700df8a46e4483483a7736890557bee357abd4789f6",
+      "bytes": 57929
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/validate_operational_registry.py",
+      "sha256": "362dd0c299f32f830b1d160a82097e9cd9906666f3c328c2a20f08937d6f2ce7",
+      "bytes": 10414
+    },
+    {
+      "path": "b0_baseline/reports/P7_units_v2/validation_and_preservation.json",
+      "sha256": "5a11f42fa3c370fb4bb73142e609a06e63da177e3ba96be81303ea8e9fe46b6f",
+      "bytes": 885
+    }
+  ]
+}

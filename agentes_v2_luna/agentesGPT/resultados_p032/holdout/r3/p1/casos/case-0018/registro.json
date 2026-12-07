@@ -1,0 +1,146 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0018-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0018",
+  "case_id": "case-0018",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 484736,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-08fb9758",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-69a6219a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-2838f59f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-93504a54",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-87cdb48f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-9144f24b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a11e6381",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-15415561",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el candidato con mayor sustento: su duración de PlaceOrder aumenta marcadamente y varias llamadas salientes se alargan mucho mientras las duraciones internas medidas en algunos destinos cambian poco. Esto localiza el problema en el procesamiento de checkoutservice o en esperas de sus llamadas, pero no demuestra cuál de ambos ni permite atribuirlo a la red.",
+        "La CPU de checkoutservice aumenta moderadamente, pero las unidades no están certificadas y no hay límites, métricas por pod ni evidencia de saturación. Las trazas no separan red, colas y espera del llamador.",
+        "No se recolectó Kubernetes. Las métricas de recursos y latencia tienen unidades no certificadas; los logs agregados no muestran cronología ni duración de llamadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La duración servidor de PlaceOrder aumenta mucho; a la vez, las llamadas cliente de checkoutservice a currencyservice se alargan mientras el tiempo interno medido en currencyservice apenas cambia. La CPU propia también sube moderadamente. El conjunto apunta a checkoutservice como origen más probable del retraso o de la espera acumulada en sus llamadas, aunque no establece el mecanismo.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-08fb9758",
+            "EV-69a6219a",
+            "EV-2838f59f",
+            "EV-93504a54"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: shippingservice presenta un aumento fuerte de latency-90 con workload casi estable y no hay duración interna propia en trazas para contrastar. Sin embargo, la señal principal también aparece en llamadas a otros destinos, por lo que no queda localizado allí.",
+          "confidence": 0.29,
+          "evidence_ids": [
+            "EV-87cdb48f",
+            "EV-9144f24b"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: la métrica propia de latencia de emailservice aumenta, pero la duración servidor de SendOrderConfirmation cambia poco. Esa discrepancia reduce el sustento para situar allí el origen y deja abierta la posibilidad de diferencias de agregación o medición.",
+          "confidence": 0.21,
+          "evidence_ids": [
+            "EV-a11e6381",
+            "EV-15415561"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 643310,
+    "output_tokens": 17173,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "emailservice"
+    ],
+    "seconds": 415.515278,
+    "status": "diagnosed",
+    "tool_calls": 111,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,205 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0018-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0018",
+  "case_id": "case-0018",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 170496,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-93504a54",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-b3a91a44",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-ef4a27b4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-31237126",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-cfa806ca",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-399f6a55",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-6a9eab0c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-5ad3dad4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-7433358a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-bd412506",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a11e6381",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-18732acf",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-bea47d78",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-ab94a3ab",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3181a0f8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice muestra latencia de PlaceOrder mucho mayor en POST y un aumento propio de CPU; sin embargo, los agregados no permiten establecer si la demora nace en el procesamiento local, en la espera al llamar dependencias o en la red.",
+        "Las llamadas salientes de checkoutservice a varios destinos aumentan mucho en perspectiva cliente, mientras las duraciones servidor de currencyservice, emailservice, paymentservice y productcatalogservice cambian poco. Esto sitúa buena parte de la demora fuera del tiempo medido dentro de esos destinos, pero no distingue entre red y espera previa.",
+        "emailservice y paymentservice también muestran aumentos en sus métricas de latencia. Las unidades no están certificadas y algunas de estas señales no concuerdan con sus duraciones servidor de trazas; por ello son alternativas menos sólidas.",
+        "Las métricas de error de checkoutservice, emailservice y paymentservice no están recolectadas. Kubernetes no está disponible, así que no se puede determinar OOMKilled ni CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato con mayor sustento: su PlaceOrder propio y la latencia de aplicación aumentan marcadamente, y la latencia cliente crece hacia varios destinos mientras sus duraciones servidor cambian poco. El CPU propio también sube, pero no establece por sí solo una causa de CPU.",
+          "confidence": 0.72,
+          "evidence_ids": [
+            "EV-93504a54",
+            "EV-b3a91a44",
+            "EV-ef4a27b4",
+            "EV-31237126",
+            "EV-cfa806ca",
+            "EV-399f6a55",
+            "EV-6a9eab0c",
+            "EV-5ad3dad4",
+            "EV-7433358a",
+            "EV-bd412506"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "emailservice es una alternativa: sus métricas propias de latencia aumentan, aunque la duración servidor de su operación apenas cambia y no explica por sí sola la demora cliente observada en varias dependencias.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-a11e6381",
+            "EV-18732acf",
+            "EV-5ad3dad4"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "paymentservice es otra alternativa débil por el aumento de sus métricas propias de latencia. Su tiempo servidor en las llamadas de checkoutservice cambia poco, lo que limita el sustento para atribuirle el aumento general.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-ab94a3ab",
+            "EV-3181a0f8",
+            "EV-bea47d78"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 263334,
+    "output_tokens": 5685,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "paymentservice"
+    ],
+    "seconds": 116.23499999998603,
+    "status": "diagnosed",
+    "tool_calls": 36,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

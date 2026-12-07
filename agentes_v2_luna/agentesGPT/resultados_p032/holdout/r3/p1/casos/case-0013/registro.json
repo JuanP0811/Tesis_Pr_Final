@@ -1,0 +1,169 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0013-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0013",
+  "case_id": "case-0013",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 531840,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-d511b22b",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-5868ba3d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-ffe3847f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-2e0bce04",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-daa18107",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-dda2b4ad",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-3c4b3b5e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-47348d51",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-afe7c10b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-d2d42553",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "El aumento de CPU propio de checkoutservice coincide con más memoria y latencia local y de servidor, pero las unidades no están certificadas y la cobertura de muestras POST es menor. La evidencia apoya CPU como familia probable, sin probar el mecanismo.",
+        "Los spans de Charge muestran más duración desde checkoutservice mientras disminuye el tiempo medido dentro de paymentservice; no separan red, cola y espera previa. Los spans no emparejados de ShipOrder tampoco identifican su extremo remoto.",
+        "Los cierres registrados para adservice, cartservice y Redis no establecen si fueron inesperados; Redis indica una solicitud de apagado y SIGTERM. No hay estado de Kubernetes para confirmar reinicios, OOMKilled o CrashLoopBackOff.",
+        "Los errores nuevos de frontend y frontend-external, junto con el fallo puntual al recuperar anuncios, señalan impacto, pero no establecen por sí solos el servicio que lo originó. Los logs agrupados no proporcionan orden temporal dentro de POST."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato con mayor sustento: su CPU aumenta marcadamente junto con memoria y latencias propias, y la duración servidor de PlaceOrder también sube. El descenso de solicitudes y de llamadas salientes es compatible con impacto, aunque no demuestra por sí solo causalidad.",
+          "confidence": 0.86,
+          "evidence_ids": [
+            "EV-d511b22b",
+            "EV-5868ba3d",
+            "EV-ffe3847f",
+            "EV-2e0bce04",
+            "EV-daa18107"
+          ],
+          "failure_type": "cpu",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "adservice es una alternativa más débil: sus logs registran el apagado de sus servidores en POST y frontend registra un fallo al recuperar anuncios. Los registros no prueban que el cierre fuera inesperado ni explican su causa.",
+          "confidence": 0.39,
+          "evidence_ids": [
+            "EV-dda2b4ad",
+            "EV-3c4b3b5e",
+            "EV-47348d51"
+          ],
+          "failure_type": "unknown",
+          "service": "adservice"
+        },
+        {
+          "causal_explanation": "frontend-external es una alternativa débil porque sus errores medidos aparecen en POST mientras baja su workload. No hay evidencia disponible que conecte ese cambio con la latencia observada en checkoutservice o que determine si el origen es local o una dependencia.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-afe7c10b",
+            "EV-d2d42553"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend-external"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 734110,
+    "output_tokens": 17299,
+    "ranking": [
+      "checkoutservice",
+      "adservice",
+      "frontend-external"
+    ],
+    "seconds": 424.624529,
+    "status": "diagnosed",
+    "tool_calls": 151,
+    "top1": "checkoutservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,17 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: smoke-loss-checkout
+  namespace: online-boutique
+spec:
+  action: loss
+  mode: one
+  selector:
+    namespaces:
+      - online-boutique
+    labelSelectors:
+      app: checkoutservice
+  loss:
+    loss: "25"
+    correlation: "0"
+  duration: "2m"

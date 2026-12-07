@@ -1,0 +1,304 @@
+{
+  "version": "1.0.0",
+  "evidence": {
+    "E01": {
+      "source_id": "hf_card",
+      "snapshot": "sources/hf_card.txt",
+      "snapshot_sha256": "c2990bbe2e040a8d2f55fdd47c4f47f02223d8ea098e5d6e8851585a64956a0f",
+      "lines": [
+        95,
+        114
+      ],
+      "excerpt": "- `{suite}` ∈ `re1`, `re2`, `re3` — `{system}` ∈ `ob` (Online Boutique), `ss` (Sock Shop), `tt` (Train Ticket)\n- `metrics.parquet` has a `time` column (unix seconds) followed by one column per metric, named `{service}_{metric}`.\n- `inject_time.txt` splits each case into a normal period (before) and a faulty period (after).\n\n### Format note\n\nThese files are **Parquet (zstd)** conversions of the original `metrics.json` / `logs.csv` /\n`traces.csv`, which reduces the benchmark from ~38 GB to a few GB with no loss of data.\nThe unmodified originals remain available on\n[Zenodo](https://zenodo.org/records/14590730) and\n[figshare](https://figshare.com/articles/dataset/RCAEval_A_Benchmark_for_Root_Cause_Analysis_of_Microservice_Systems/31048672).\n\nThe conversion is value-for-value lossless, verified by re-parsing the originals and\ncomparing every metric value at every timestamp and every log/trace cell:\n\n- Metric timestamps are unioned, never resampled, filled, or interpolated. Where a metric\n  was not observed at a timestamp the value is null; no forward-fill is applied at rest.\n- Trace and span IDs are stored as strings, so all-digit IDs keep their leading zeros.\n- Columns that are empty in some systems (e.g. `methodName` in Train Ticket) keep their\n  string type, so every case shares one schema.",
+      "claim": "time de métricas: Unix seconds; conversión publicada value-for-value lossless.",
+      "scope": "Documentación directa del dataset; la declaración de fidelidad del publicador no se reejecutó.",
+      "derived_from": null
+    },
+    "E02": {
+      "source_id": "rcaeval_readers",
+      "snapshot": "sources/rcaeval_readers.txt",
+      "snapshot_sha256": "4d48e6b38cec5d249895d3c08845f97cda97cfc87acde99b5280f1c007158760",
+      "lines": [
+        75,
+        100
+      ],
+      "excerpt": "def read_metrics(case_dir):\n    \"\"\"Read a case's metrics as a wide DataFrame.\n\n    Returns a `time` column of unix seconds followed by one float column per\n    metric, sorted by time. Timestamps at which a metric was not observed stay\n    NaN: no forward-fill or resampling happens here, so both the JSON and the\n    Parquet layout produce the same frame. Callers apply their own filling.\n    \"\"\"\n    path = resolve_case_file(case_dir, \"metrics\")\n    if path is None:\n        raise FileNotFoundError(f\"no metrics.parquet or metrics.json in {case_dir}\")\n    if path.endswith(\".parquet\"):\n        return pd.read_parquet(path)\n\n    raw = {k: v for k, v in load_json(path).items() if v}\n    union = sorted({p[0] for v in raw.values() for p in v})\n    pos = {t: i for i, t in enumerate(union)}\n    cols = list(raw)\n    arr = np.full((len(union), len(cols)), np.nan, dtype=np.float64)\n    for j, k in enumerate(cols):\n        for ts, val in raw[k]:\n            if val is not None:\n                arr[pos[ts], j] = val\n    df = pd.DataFrame(arr, columns=cols)\n    df.insert(0, \"time\", np.asarray(union, dtype=np.int64))\n    return df",
+      "claim": "Lector métricas usa segundos, unión temporal y asignación sin escalado.",
+      "scope": "Código de lectura, no colector.",
+      "derived_from": null
+    },
+    "E03": {
+      "source_id": "rcaeval_readers",
+      "snapshot": "sources/rcaeval_readers.txt",
+      "snapshot_sha256": "4d48e6b38cec5d249895d3c08845f97cda97cfc87acde99b5280f1c007158760",
+      "lines": [
+        103,
+        122
+      ],
+      "excerpt": "def read_logs(case_dir):\n    \"\"\"Read a case's logs, or None when the case has none.\"\"\"\n    path = resolve_case_file(case_dir, \"logs\")\n    if path is None:\n        return None\n    df = pd.read_parquet(path) if path.endswith(\".parquet\") else pd.read_csv(\n        path, dtype=str, low_memory=False, keep_default_na=False, na_values=[\"\"]\n    )\n    return None if df.empty else df\n\n\ndef read_traces(case_dir):\n    \"\"\"Read a case's traces, or None when the case has none.\"\"\"\n    path = resolve_case_file(case_dir, \"traces\")\n    if path is None:\n        return None\n    df = pd.read_parquet(path) if path.endswith(\".parquet\") else pd.read_csv(\n        path, dtype=str, low_memory=False, keep_default_na=False, na_values=[\"\"]\n    )\n    return None if df.empty else df",
+      "claim": "Lectores logs/traces no contienen conversión de unidades.",
+      "scope": "No establece unidades físicas ni demuestra el exportador original.",
+      "derived_from": null
+    },
+    "E04": {
+      "source_id": "prometheus_api",
+      "snapshot": "sources/prometheus_api.txt",
+      "snapshot_sha256": "15d538f36521661255af183845a9c0bb6f4c89a7fa02a3479017eef2dc0b8124",
+      "lines": [
+        51,
+        54
+      ],
+      "excerpt": "* `<rfc3339 | unix_timestamp>`: Input timestamps may be provided either in\n[RFC3339](https://www.ietf.org/rfc/rfc3339.txt) format or as a Unix timestamp\nin seconds, with optional decimal places for sub-second precision. Output\ntimestamps are always represented as Unix timestamps in seconds.",
+      "claim": "Timestamps de salida HTTP API en segundos Unix.",
+      "scope": "Salida HTTP API; no toda representación interna de Prometheus.",
+      "derived_from": null
+    },
+    "E05": {
+      "source_id": "cadvisor_metrics",
+      "snapshot": "sources/cadvisor_metrics.txt",
+      "snapshot_sha256": "a13c986218f39b9203528c3debca949f44573dcdcd2105a13485d4bc1e386cdd",
+      "lines": [
+        24,
+        30
+      ],
+      "excerpt": "`container_cpu_cfs_throttled_seconds_total` | Counter | Total time duration the container has been throttled | seconds | cpu |\n`container_cpu_load_average_10s` | Gauge | Value of container cpu load average over the last 10 seconds | | cpuLoad |\n`container_cpu_schedstat_run_periods_total` | Counter | Number of times processes of the cgroup have run on the cpu | | sched |\n`container_cpu_schedstat_runqueue_seconds_total` | Counter | Time duration processes of the container have been waiting on a runqueue | seconds | sched |\n`container_cpu_schedstat_run_seconds_total` | Counter | Time duration the processes of the container have run on the CPU | seconds | sched |\n`container_cpu_system_seconds_total` | Counter | Cumulative system cpu time consumed | seconds | cpu |\n`container_cpu_usage_seconds_total` | Counter | Cumulative cpu time consumed | seconds | cpu |",
+      "claim": "CPU acumulada en segundos.",
+      "scope": "Instrumento original, mapeo RE2-OB no localizado.",
+      "derived_from": null
+    },
+    "E06": {
+      "source_id": "cadvisor_metrics",
+      "snapshot": "sources/cadvisor_metrics.txt",
+      "snapshot_sha256": "a13c986218f39b9203528c3debca949f44573dcdcd2105a13485d4bc1e386cdd",
+      "lines": [
+        59,
+        68
+      ],
+      "excerpt": "`container_memory_failures_total` | Counter | Cumulative count of memory allocation failures | | memory |\n`container_memory_mapped_file` | Gauge | Size of memory mapped files | bytes | memory |\n`container_memory_max_usage_bytes` | Gauge | Maximum memory usage recorded | bytes | memory |\n`container_memory_migrate` | Gauge | Memory migrate status | | cpuset |\n`container_memory_numa_pages` | Gauge | Number of used pages per NUMA node | | memory_numa |\n`container_memory_rss` | Gauge | Size of RSS | bytes | memory |\n`container_memory_swap` | Gauge | Container swap usage | bytes | memory |\n`container_memory_usage_bytes` | Gauge | Current memory usage, including all memory regardless of when it was accessed | bytes | memory |\n`container_memory_working_set_bytes` | Gauge | Current working set | bytes | memory |\n`container_network_advance_tcp_stats_total` | Gauge | advanced tcp connections statistic for container | | advtcp |",
+      "claim": "Métricas de memoria cAdvisor en bytes.",
+      "scope": "Instrumento original; variante exacta RE2-OB desconocida.",
+      "derived_from": null
+    },
+    "E07": {
+      "source_id": "cadvisor_metrics",
+      "snapshot": "sources/cadvisor_metrics.txt",
+      "snapshot_sha256": "a13c986218f39b9203528c3debca949f44573dcdcd2105a13485d4bc1e386cdd",
+      "lines": [
+        34,
+        49
+      ],
+      "excerpt": "`container_fs_inodes_total` | Gauge | Total number of Inodes | | disk |\n`container_fs_io_current` | Gauge | Number of I/Os currently in progress | | diskIO |\n`container_fs_io_time_seconds_total` | Counter | Cumulative count of seconds spent doing I/Os | seconds | diskIO |\n`container_fs_io_time_weighted_seconds_total` | Counter | Cumulative weighted I/O time | seconds | diskIO |\n`container_fs_limit_bytes` | Gauge | Number of bytes that can be consumed by the container on this filesystem | bytes | disk |\n`container_fs_reads_bytes_total` | Counter | Cumulative count of bytes read | bytes | diskIO |\n`container_fs_read_seconds_total` | Counter | Cumulative count of seconds spent reading | | diskIO |\n`container_fs_reads_merged_total` | Counter | Cumulative count of reads merged | | diskIO |\n`container_fs_reads_total` | Counter | Cumulative count of reads completed | | diskIO |\n`container_fs_sector_reads_total` | Counter | Cumulative count of sector reads completed | | diskIO |\n`container_fs_sector_writes_total` | Counter | Cumulative count of sector writes completed | | diskIO |\n`container_fs_usage_bytes` | Gauge | Number of bytes that are consumed by the container on this filesystem | bytes | disk |\n`container_fs_writes_bytes_total` | Counter | Cumulative count of bytes written | bytes | diskIO |\n`container_fs_write_seconds_total` | Counter | Cumulative count of seconds spent writing | seconds | diskIO |\n`container_fs_writes_merged_total` | Counter | Cumulative count of writes merged | | diskIO |\n`container_fs_writes_total` | Counter | Cumulative count of writes completed | | diskIO |",
+      "claim": "DiskIO incluye bytes, operaciones y tiempos, no una unidad única.",
+      "scope": "Instrumento original.",
+      "derived_from": null
+    },
+    "E08": {
+      "source_id": "cadvisor_metrics",
+      "snapshot": "sources/cadvisor_metrics.txt",
+      "snapshot_sha256": "a13c986218f39b9203528c3debca949f44573dcdcd2105a13485d4bc1e386cdd",
+      "lines": [
+        88,
+        88
+      ],
+      "excerpt": "`container_sockets` | Gauge | Number of open sockets for the container | | process |",
+      "claim": "container_sockets: número de sockets abiertos.",
+      "scope": "Instrumento original; mapeo abreviado pendiente.",
+      "derived_from": null
+    },
+    "E09": {
+      "source_id": "istio_metrics",
+      "snapshot": "sources/istio_metrics.txt",
+      "snapshot_sha256": "a6df4c80702db5976e58564bc4e7570b3d1e57365b5d5b00f05110b402803dcc",
+      "lines": [
+        20,
+        30
+      ],
+      "excerpt": "## Metrics\n\nFor HTTP, HTTP/2, and GRPC traffic, Istio generates the following metrics:\n\n*   **Request Count** (`istio_requests_total`): This is a `COUNTER` incremented for every request handled by an Istio proxy.\n\n*   **Request Duration** (`istio_request_duration_milliseconds`): This is a `DISTRIBUTION` which measures the duration of requests.\n\n*   **Request Size** (`istio_request_bytes`): This is a `DISTRIBUTION` which measures HTTP request body sizes.\n\n*   **Response Size** (`istio_response_bytes`): This is a `DISTRIBUTION` which measures HTTP response body sizes.",
+      "claim": "Contador por solicitud; distribución de duración en milliseconds.",
+      "scope": "Instrumento original, no valor exportado RE2-OB.",
+      "derived_from": null
+    },
+    "E10": {
+      "source_id": "jaeger_json_model",
+      "snapshot": "sources/jaeger_json_model.txt",
+      "snapshot_sha256": "960ef8a9c8d90f74db79f245dae19b9e7c47113d8d57f362494efa8bf79ad472",
+      "lines": [
+        64,
+        72
+      ],
+      "excerpt": "type Span struct {\n\tTraceID       TraceID     `json:\"traceID\"`\n\tSpanID        SpanID      `json:\"spanID\"`\n\tParentSpanID  SpanID      `json:\"parentSpanID,omitempty\"` // deprecated\n\tFlags         uint32      `json:\"flags,omitempty\"`\n\tOperationName string      `json:\"operationName\"`\n\tReferences    []Reference `json:\"references\"`\n\tStartTime     uint64      `json:\"startTime\"` // microseconds since Unix epoch\n\tDuration      uint64      `json:\"duration\"`  // microseconds",
+      "claim": "Jaeger JSON startTime y duration en microsegundos.",
+      "scope": "Contrato Jaeger; enlace con exportación CSV pendiente.",
+      "derived_from": null
+    },
+    "E11": {
+      "source_id": "jaeger_es_conversion",
+      "snapshot": "sources/jaeger_es_conversion.txt",
+      "snapshot_sha256": "a7417b69c9f54935e2a6aea639661663457cd8da97e724dc1d091a1ec32920d6",
+      "lines": [
+        49,
+        55
+      ],
+      "excerpt": "\t\tTraceID:         TraceID(span.TraceID.String()),\n\t\tSpanID:          SpanID(span.SpanID.String()),\n\t\tFlags:           uint32(span.Flags),\n\t\tOperationName:   span.OperationName,\n\t\tStartTime:       model.TimeAsEpochMicroseconds(span.StartTime),\n\t\tStartTimeMillis: model.TimeAsEpochMicroseconds(span.StartTime) / 1000,\n\t\tDuration:        model.DurationAsMicroseconds(span.Duration),",
+      "claim": "ES almacena startTime/us, startTimeMillis/ms y duration/us.",
+      "scope": "Conversión Jaeger a ES, no exportador RCAEval.",
+      "derived_from": null
+    },
+    "E12": {
+      "source_id": "jaeger_time",
+      "snapshot": "sources/jaeger_time.txt",
+      "snapshot_sha256": "50d16c57c349919eee503379785d9364246c1c7a885d8dc889e6620ce8a27b7a",
+      "lines": [
+        23,
+        44
+      ],
+      "excerpt": "func EpochMicrosecondsAsTime(ts uint64) time.Time {\n\tseconds := ts / 1000000\n\tnanos := 1000 * (ts % 1000000)\n\treturn time.Unix(int64(seconds), int64(nanos)).UTC()\n}\n\n// TimeAsEpochMicroseconds converts time.Time to microseconds since epoch,\n// which is the format the StartTime field is stored in the Span.\nfunc TimeAsEpochMicroseconds(t time.Time) uint64 {\n\treturn uint64(t.UnixNano() / 1000)\n}\n\n// MicrosecondsAsDuration converts duration in microseconds to time.Duration value.\nfunc MicrosecondsAsDuration(v uint64) time.Duration {\n\treturn time.Duration(v) * time.Microsecond\n}\n\n// DurationAsMicroseconds converts time.Duration to microseconds,\n// which is the format the Duration field is stored in the Span.\nfunc DurationAsMicroseconds(d time.Duration) uint64 {\n\treturn uint64(d.Nanoseconds() / 1000)\n}",
+      "claim": "Conversión explícita epoch/us y duración/us desde nanosegundos.",
+      "scope": "Funciones de conversión Jaeger.",
+      "derived_from": null
+    },
+    "E13": {
+      "source_id": "rcaeval_preprocessing",
+      "snapshot": "sources/rcaeval_preprocessing.txt",
+      "snapshot_sha256": "4f61b167ff1b469c670639df77c6200ffcd24ac44ac968383d6ada681996565c",
+      "lines": [
+        45,
+        54
+      ],
+      "excerpt": "def convert_mem_mb(df: pd.DataFrame):\n    # Convert memory to MBs\n    def update_mem(x):\n        if not x.name.endswith(\"_mem\"):\n            return x\n        x /= 1e6\n        # x = x.astype(int)\n        return x\n\n    return df.apply(update_mem)",
+      "claim": "convert_mem_mb divide _mem por 1e6 y lo llama MB.",
+      "scope": "Expectativa del consumidor: bytes propuestos; MB decimal, no MiB.",
+      "derived_from": null
+    },
+    "E14": {
+      "source_id": "rcaeval_preprocessing",
+      "snapshot": "sources/rcaeval_preprocessing.txt",
+      "snapshot_sha256": "4f61b167ff1b469c670639df77c6200ffcd24ac44ac968383d6ada681996565c",
+      "lines": [
+        99,
+        111
+      ],
+      "excerpt": "def preprocess(data, dataset=None, dk_select_useful=False):\n    before_cols_num = len(data.columns)\n\n    if dataset == \"causalrca-sock-shop\":\n        data = drop_time(data)\n    elif dataset is not None:\n        data = drop_constant(drop_time(data))\n        data = convert_mem_mb(data)\n\n        if dk_select_useful is True:\n            data = drop_extra(data)\n            data = drop_near_constant(data)\n            data = data[select_useful_cols(data)]",
+      "claim": "preprocess convierte memoria si dataset no es None ni causalrca-sock-shop.",
+      "scope": "Transformación downstream condicional; no se ejecutó localmente.",
+      "derived_from": null
+    },
+    "E15": {
+      "source_id": "rcaeval_tracerca",
+      "snapshot": "sources/rcaeval_tracerca.txt",
+      "snapshot_sha256": "1ef420e4430a7ad0379689c1d18eee9dd7fb0d15ac4371f6ff968900a22b0946",
+      "lines": [
+        32,
+        35
+      ],
+      "excerpt": "    for op in span_df[\"operation\"].dropna().unique():\n        #get mean and std of Duration column of the corresponding operation\n        mean = round(span_df[span_df[\"operation\"] == op][\"duration\"].mean() / 1_000, 2)\n        std = round(span_df[span_df[\"operation\"] == op][\"duration\"].std() / 1_000, 2)",
+      "claim": "Consumidor divide duration por 1000.",
+      "scope": "Convención consumidora compatible con us→ms, no prueba de exportación.",
+      "derived_from": null
+    },
+    "E16": {
+      "source_id": "rcaeval_tracerca",
+      "snapshot": "sources/rcaeval_tracerca.txt",
+      "snapshot_sha256": "1ef420e4430a7ad0379689c1d18eee9dd7fb0d15ac4371f6ff968900a22b0946",
+      "lines": [
+        51,
+        54
+      ],
+      "excerpt": "    # inject_time = int(inject_time) * 1_000_000  # convert from seconds to microseconds\n\n    normal_df  = span_df[span_df[\"startTime\"] + span_df[\"duration\"] < inject_time]\n    anomal_df  = span_df[span_df[\"startTime\"] + span_df[\"duration\"] >= inject_time]",
+      "claim": "Comentario segundos→microsegundos y suma startTime+duration.",
+      "scope": "Comentario desactivado; no certifica ejecución ni exportador.",
+      "derived_from": null
+    },
+    "E17": {
+      "source_id": "local_neutralization",
+      "snapshot": "sources/local_neutralization.txt",
+      "snapshot_sha256": "ef0ede1f8e6309e5d7958ba9dccd20054f65cb2ea2dabb5c353d7c18e6f4fc7c",
+      "lines": [
+        19,
+        22
+      ],
+      "excerpt": "def clean_table(table):\n    # Preserve arrays, names, types and nullability. Remove schema/field metadata only.\n    schema = pa.schema([pa.field(f.name, f.type, nullable=f.nullable) for f in table.schema])\n    return pa.Table.from_arrays(list(table.columns), schema=schema)",
+      "claim": "clean_table conserva arrays, tipos y nulabilidad; elimina metadata.",
+      "scope": "Código local de neutralización.",
+      "derived_from": null
+    },
+    "E18": {
+      "source_id": "local_neutralization",
+      "snapshot": "sources/local_neutralization.txt",
+      "snapshot_sha256": "ef0ede1f8e6309e5d7958ba9dccd20054f65cb2ea2dabb5c353d7c18e6f4fc7c",
+      "lines": [
+        69,
+        77
+      ],
+      "excerpt": "def write_source(root, source, table, mapping, unit, adapter):\n    root=Path(root); (root/'data').mkdir(exist_ok=True)\n    path=root/'data'/('src-'+secrets.token_hex(6)+'.parquet')\n    neutral=clean_table(table)\n    pq.write_table(neutral,path,store_schema=True)\n    restored=pq.read_table(path)\n    if not table.equals(restored,check_metadata=False) or not neutral.equals(restored,check_metadata=True):\n        raise ValueError('Fidelity verification failed; do not publish')\n    return descriptor(source,restored,path,mapping,unit,adapter)",
+      "claim": "Escritura y comparación de fidelidad Arrow con y sin metadata.",
+      "scope": "Código local; no reejecutado ni comparado con originales privados.",
+      "derived_from": null
+    },
+    "E19": {
+      "source_id": "local_adapter",
+      "snapshot": "sources/local_adapter.txt",
+      "snapshot_sha256": "36e4ba965c90d71a8bc65b828c1816ba69887d91024c40c583d63355234f8726",
+      "lines": [
+        46,
+        59
+      ],
+      "excerpt": "def normalize(table, descriptor, manifest, manifest_sha256, semantic_config_sha256):\n    if {'_time_ns','_phase','_row','_purpose'} & set(table.column_names):\n        raise BundleError('RESERVED_SOURCE_COLUMN')\n    data = table.to_pandas(types_mapper=pd.ArrowDtype)\n    masks = {f.name: table[f.name].is_null().to_numpy() for f in table.schema}\n    ticks = timestamps_to_ns(table[descriptor[\"timestamp\"][\"column\"]].to_pylist(), descriptor[\"timestamp\"][\"unit\"])\n    data[\"_time_ns\"] = pd.array(ticks, dtype=\"Int64\")\n    values = data[\"_time_ns\"]\n    a, b = manifest.reference, manifest.analysis\n    pre = (values.ge(a.start * FACTOR['s']) & values.lt(a.end_exclusive * FACTOR['s'])).fillna(False).to_numpy(bool)\n    post = (values.ge(b.start * FACTOR['s']) & values.lt(b.end_exclusive * FACTOR['s'])).fillna(False).to_numpy(bool)\n    data[\"_phase\"] = np.select([pre, post], ['PRE', 'POST'], default='OUT')\n    data[\"_row\"] = np.arange(len(data), dtype=np.int64)\n    return ObservationFrame(descriptor, manifest, manifest_sha256, data, masks, semantic_config_sha256)",
+      "claim": "Normalización temporal en columna derivada _time_ns según descriptor.",
+      "scope": "Adapter local; no escala columnas de medidas.",
+      "derived_from": null
+    },
+    "E20": {
+      "source_id": "local_ingestion",
+      "snapshot": "sources/local_ingestion.txt",
+      "snapshot_sha256": "a8933a3a8e01b21e306ae0ea89671bc7b692ee02c62495759a2eeefb0e5e5b93",
+      "lines": [
+        23,
+        39
+      ],
+      "excerpt": "FACTOR = {\"s\": 1_000_000_000, \"ms\": 1_000_000, \"us\": 1_000, \"ns\": 1}\n\n\ndef timestamps_to_ns(values, unit: str) -> list[int | None]:\n    if unit not in FACTOR:\n        raise BundleError(\"TIMESTAMP_UNIT\")\n    result = []\n    for value in values:\n        if value is None:\n            result.append(None)\n            continue\n        if isinstance(value, bool) or not isinstance(value, numbers.Integral):\n            raise BundleError(\"TIMESTAMP_VALUE\")\n        value = int(value) * FACTOR[unit]\n        if not -(2**63) <= value < 2**63:\n            raise BundleError(\"TIMESTAMP_OVERFLOW\")\n        result.append(value)",
+      "claim": "Factores exactos s/ms/us/ns→ns y validación.",
+      "scope": "Normalización runtime declarada, no inferencia de unidad.",
+      "derived_from": null
+    },
+    "E21": {
+      "source_id": "paper",
+      "snapshot": "paper_readable.txt",
+      "snapshot_sha256": "2547964b7feb2010e9dec9c906a65736077697b44662cfec3942aa25d69148e5",
+      "lines": [
+        402,
+        408
+      ],
+      "excerpt": "3.3.\nTelemetry Data Collection Process\nFigure 2.\nIllustration of our data collection setup.\nWe deploy three microservice systems to Kubernetes clusters and generate a random load of 10–200 requests per second across all services. We use standard, well-known open-source tools to monitor and collect telemetry data. To gather metrics, we use Prometheus, cAdvisor, and Istio to monitor and collect both application-level and resource-level metrics. For logs, we use Vector and Loki to gather logs from all service instances and store them in Elasticsearch. Traces are collected using Jaeger and sent to Elasticsearch for storage, see Fig.\n2\n. We allow the microservice systems to run normally to collect normal telemetry data. Then, we inject a fault into a randomly selected running service and collect the abnormal telemetry data. To ensure data quality, we engaged a DevOps engineer with five years of experience in microservices to assist with system deployment, data collection, and data verification.",
+      "claim": "Recolección: Prometheus/cAdvisor/Istio; Vector/Loki; Jaeger→ES.",
+      "scope": "Paper sección 3.3; sin consultas exactas ni unidades de campos exportados.",
+      "derived_from": "sources/paper.txt"
+    },
+    "E22": {
+      "source_id": "rcaeval_latency_clarification",
+      "snapshot": "latency_clarification_readable.txt",
+      "snapshot_sha256": "8da7b1a8bd72506e0c8754fa43b48da874102c6c8ff61e556704593f30a7a78e",
+      "lines": [
+        1,
+        16
+      ],
+      "excerpt": "Thanks for the careful look. The series comes from our collector script, which queried Prometheus after each experiment:\n\n```\nhistogram_quantile(0.90,\n  sum(rate(istio_request_duration_milliseconds_bucket{destination_workload_namespace=\"default\"}[1m]))\n  by (le, destination_workload)) / 1000\n```\n\nrun via `/api/v1/query_range` with `step=1` over [injection − 12 min, injection + 12 min]. The Parquet column `ts-ui-dashboard_latency-90` is the `destination_workload=\"ts-ui-dashboard\"` series (named `ts-ui-dashboard_istio-latency-90` in the Zenodo `metrics.csv`; values are identical).\n\n- **Units:** seconds (Istio records milliseconds; we divide by 1000).\n- **Aggregation / lookback:** p90 estimated by `histogram_quantile` from per-bucket `rate()` over a trailing 1-minute window. Istio's default buckets were used (…, 250, 500, 1000, 2500, … ms), and the quantile is linearly interpolated within a bucket. So a p90 around 0.6 s is interpolated between the 0.5 s and 1 s bounds, not an exact order statistic.\n- **Population:** every request recorded with destination workload `ts-ui-dashboard` in the `default` namespace, summed across all source workloads, response codes (errors included), paths and pods. There is no `reporter` or `response_code` filter.\n- **What it measures:** request duration as seen by the Envoy sidecar in the `ts-ui-dashboard` pod. `ts-ui-dashboard` is Train-Ticket's nginx entry gateway, so this is effectively ingress/user-request latency. It includes the downstream backend calls made while serving the request, but not the client-to-node network or the NodePort hop. It is not an application-side (in-process) measurement. A request is counted when it completes.\n- **Timestamps:** Unix epoch seconds for the PromQL evaluation instant. Prometheus scraped every 15s, so the underlying samples are 15s apart. Evaluating at 1s steps holds the value flat until a new scrape enters (or an old one leaves) the 1-minute window, which is why it moves every ~15s. Gaps in the 1s grid were filled with NaN, not forward-filled.\n- **Trailing only:** yes. A PromQL range selector at time *t* uses only samples in (t − 60s, t], so no future data enters any value. The queries were issued after each run finished, but the values match what a live query would have returned at *t*.",
+      "claim": "Autor: p90 RE2-TT es histogram_quantile(...)/1000; unidad segundos.",
+      "scope": "Solo RE2-TT. No confirma consultas, población o escala RE2-OB.",
+      "derived_from": "sources/rcaeval_latency_clarification.txt"
+    },
+    "E23": {
+      "source_id": "local_download",
+      "snapshot": "sources/local_download.txt",
+      "snapshot_sha256": "7b46d117e50b4844a2772eab1fb7f3ba7ea5930822337bfdf2a70ca42d7aa843",
+      "lines": [
+        1,
+        7
+      ],
+      "excerpt": "    urllib.request.urlretrieve(url, output_file)\n    print(f\"[OK] Archivo guardado exitosamente en: {output_file}\")\n\n    \n    # Leer y mostrar una muestra de las métricas\n    print(\"\\nCargando archivo parquet...\")\n    df_metrics = pd.read_parquet(output_file)",
+      "claim": "Descarga mediante urlretrieve y lectura Parquet sin escalado.",
+      "scope": "Extracto técnico del descargador; no prueba identidad histórica con el repo actual.",
+      "derived_from": null
+    }
+  }
+}

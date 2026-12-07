@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007",
+    "case-0008",
+    "case-0009",
+    "case-0010",
+    "case-0011",
+    "case-0012"
+  ],
+  "fixtures_dir": "../fixtures_rcaeval",
+  "methods": [
+    "b1",
+    "p1"
+  ],
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "seed": 20261212
+}

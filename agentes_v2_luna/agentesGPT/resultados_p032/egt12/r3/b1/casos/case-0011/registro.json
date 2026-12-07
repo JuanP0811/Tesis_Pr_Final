@@ -1,0 +1,171 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_egt12_r3\\runs\\b1-case-0011-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0011",
+  "case_id": "case-0011",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 160896,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-8fcbad65",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-fb338c6c",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-3f253715",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-a68b2e70",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3bc31a2e",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-6879e8ee",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-35d71064",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-623cb1e3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3c360161",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-5de9fcdd",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-5ce1bd21",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el origen más probable: su CPU sube marcadamente con carga casi estable, y también aumentan su memoria y latencia p90. Las llamadas de varios servicios al catálogo se alargan mientras sus spans del lado servidor permanecen casi estables, patrón compatible con espera antes o fuera del tiempo medido dentro del destino.",
+        "No se puede establecer con certeza si el mecanismo es saturación de CPU, demora de red u otra espera: las unidades no están certificadas, faltan límites de recursos y no hay estado de Kubernetes. Los spans servidor estables tampoco descartan colas previas a la instrumentación.",
+        "recommendationservice y frontend muestran latencias mayores, pero las señales de llamada apuntan a propagación desde llamadas lentas al catálogo. Sus métricas de carga cambian poco. Los logs de productcatalogservice no se recolectaron."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Principal candidato. CPU y memoria propias aumentan con carga media prácticamente igual, y también crece la latencia p90. La latencia cliente hacia productcatalogservice se dispara en llamadas desde recommendationservice, checkoutservice y frontendservice, mientras la duración del span servidor del catálogo cambia poco. Esto localiza el problema en el catálogo o en la espera inmediata asociada a sus solicitudes, aunque no determina el mecanismo.",
+          "confidence": 0.83,
+          "evidence_ids": [
+            "EV-8fcbad65",
+            "EV-fb338c6c",
+            "EV-3f253715",
+            "EV-a68b2e70",
+            "EV-3bc31a2e",
+            "EV-6879e8ee"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "Alternativa menos probable: recommendationservice presenta un aumento marcado de latencia propia y de sus spans de ListRecommendations con carga casi estable. Sin embargo, su llamada cliente a productcatalogservice también se alarga mucho y el span servidor de esa llamada se mantiene estable, lo que favorece que sea un servicio afectado por la demora aguas abajo.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-35d71064",
+            "EV-623cb1e3",
+            "EV-3c360161"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: frontend tiene mayor latency-50 con carga casi estable, pero sus llamadas a productcatalogservice y recommendationservice se alargan; esos servicios llamados son explicaciones plausibles de la latencia observada en frontend.",
+          "confidence": 0.05,
+          "evidence_ids": [
+            "EV-5de9fcdd",
+            "EV-5ce1bd21"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 251941,
+    "output_tokens": 5870,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontend"
+    ],
+    "seconds": 134.625,
+    "status": "diagnosed",
+    "tool_calls": 56,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

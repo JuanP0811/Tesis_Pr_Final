@@ -1,0 +1,333 @@
+{
+  "snapshot_time": "2026-12-05T07:01:12.736418Z",
+  "namespace": "online-boutique",
+  "window": {
+    "start": "2026-12-05T06:50:27Z",
+    "t_inject": "2026-12-05T06:55:27Z",
+    "end": "2026-12-05T07:00:27Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "pods": [
+    {
+      "pod": "adservice-7dd46d9b8d-c9pmz",
+      "service": "adservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.211",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:43:00Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/adservice-7dd46d9b8d"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-03T04:43:02Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "cartservice-7ffdf988dc-74t75",
+      "service": "cartservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.212",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:43:00Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/cartservice-7ffdf988dc"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-03T04:43:02Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "checkoutservice-d77df9449-4bq4s",
+      "service": "checkoutservice",
+      "phase": "Running",
+      "pod_ip": "10.1.1.30",
+      "node": "docker-desktop",
+      "created": "2026-12-05T06:26:58Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/checkoutservice-d77df9449"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-05T06:26:59Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "currencyservice-54d4558648-wlbzk",
+      "service": "currencyservice",
+      "phase": "Running",
+      "pod_ip": "10.1.1.29",
+      "node": "docker-desktop",
+      "created": "2026-12-05T05:38:36Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/currencyservice-54d4558648"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-05T05:38:38Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "emailservice-66c94495b-t9j5l",
+      "service": "emailservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.224",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:45:32Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/emailservice-66c94495b"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 1,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-05T04:53:12Z",
+          "last_terminated": {
+            "reason": "Error",
+            "exit_code": 137,
+            "started_at": "2026-12-03T04:45:34Z",
+            "finished_at": "2026-12-05T04:53:11Z"
+          }
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "frontend-77ffb95f54-fwfkl",
+      "service": "frontend",
+      "phase": "Running",
+      "pod_ip": "10.1.0.221",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:45:32Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/frontend-77ffb95f54"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-03T04:45:33Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "paymentservice-bc64f59b-gm8h8",
+      "service": "paymentservice",
+      "phase": "Running",
+      "pod_ip": "10.1.1.25",
+      "node": "docker-desktop",
+      "created": "2026-12-04T20:46:14Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/paymentservice-bc64f59b"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-04T20:46:15Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "productcatalogservice-66fdc58947-n9wxn",
+      "service": "productcatalogservice",
+      "phase": "Running",
+      "pod_ip": "10.1.1.17",
+      "node": "docker-desktop",
+      "created": "2026-12-04T08:49:12Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/productcatalogservice-66fdc58947"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-04T08:49:13Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "recommendationservice-5d48f77999-rvj7x",
+      "service": "recommendationservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.227",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:45:33Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/recommendationservice-5d48f77999"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-03T04:45:35Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "shippingservice-5454f646c8-8hrh8",
+      "service": "shippingservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.220",
+      "node": "docker-desktop",
+      "created": "2026-12-03T04:43:03Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/shippingservice-5454f646c8"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-12-03T04:43:04Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    }
+  ],
+  "pods_note": "Estado de pods = snapshot en snapshot_time (kubectl no guarda historial). Para el estado DENTRO de la ventana use metrics.json (kube-state-metrics con *_over_time).",
+  "events_grouped": [
+    {
+      "object_kind": "Pod",
+      "object_name": "productcatalogservice-66fdc58947-n9wxn",
+      "service": "productcatalogservice",
+      "reason": "Unhealthy",
+      "types": [
+        "Warning"
+      ],
+      "count": 12,
+      "first": "2026-12-04T09:51:05Z",
+      "last": "2026-12-05T07:00:52Z",
+      "messages_sample": [
+        "Readiness probe failed: timeout: health rpc did not complete within 1s",
+        "Liveness probe failed: timeout: health rpc did not complete within 1s"
+      ],
+      "first_phase": null,
+      "last_phase": null
+    },
+    {
+      "object_kind": "PodNetworkChaos",
+      "object_name": "productcatalogservice-66fdc58947-n9wxn",
+      "service": "productcatalogservice",
+      "reason": "Updated",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-12-05T06:55:27Z",
+      "last": "2026-12-05T06:55:27Z",
+      "messages_sample": [
+        "Successfully update ObservedGeneration and FailedMessage of resource"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    }
+  ],
+  "events_stats": {
+    "groups": 2,
+    "outside_window": 23,
+    "non_candidate": 47,
+    "events_ttl_seconds_assumed": 3600
+  }
+}

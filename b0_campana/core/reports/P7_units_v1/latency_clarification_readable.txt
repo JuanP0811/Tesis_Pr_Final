@@ -1,0 +1,18 @@
+Thanks for the careful look. The series comes from our collector script, which queried Prometheus after each experiment:
+
+```
+histogram_quantile(0.90,
+  sum(rate(istio_request_duration_milliseconds_bucket{destination_workload_namespace="default"}[1m]))
+  by (le, destination_workload)) / 1000
+```
+
+run via `/api/v1/query_range` with `step=1` over [injection − 12 min, injection + 12 min]. The Parquet column `ts-ui-dashboard_latency-90` is the `destination_workload="ts-ui-dashboard"` series (named `ts-ui-dashboard_istio-latency-90` in the Zenodo `metrics.csv`; values are identical).
+
+- **Units:** seconds (Istio records milliseconds; we divide by 1000).
+- **Aggregation / lookback:** p90 estimated by `histogram_quantile` from per-bucket `rate()` over a trailing 1-minute window. Istio's default buckets were used (…, 250, 500, 1000, 2500, … ms), and the quantile is linearly interpolated within a bucket. So a p90 around 0.6 s is interpolated between the 0.5 s and 1 s bounds, not an exact order statistic.
+- **Population:** every request recorded with destination workload `ts-ui-dashboard` in the `default` namespace, summed across all source workloads, response codes (errors included), paths and pods. There is no `reporter` or `response_code` filter.
+- **What it measures:** request duration as seen by the Envoy sidecar in the `ts-ui-dashboard` pod. `ts-ui-dashboard` is Train-Ticket's nginx entry gateway, so this is effectively ingress/user-request latency. It includes the downstream backend calls made while serving the request, but not the client-to-node network or the NodePort hop. It is not an application-side (in-process) measurement. A request is counted when it completes.
+- **Timestamps:** Unix epoch seconds for the PromQL evaluation instant. Prometheus scraped every 15s, so the underlying samples are 15s apart. Evaluating at 1s steps holds the value flat until a new scrape enters (or an old one leaves) the 1-minute window, which is why it moves every ~15s. Gaps in the 1s grid were filled with NaN, not forward-filled.
+- **Trailing only:** yes. A PromQL range selector at time *t* uses only samples in (t − 60s, t], so no future data enters any value. The queries were issued after each run finished, but the values match what a live query would have returned at *t*.
+
+For forecasting, we'd suggest downsampling to 15s (or treating the 1s series as step-held) and remembering that consecutive points share most of the same 1-minute window, so they are strongly autocorrelated.

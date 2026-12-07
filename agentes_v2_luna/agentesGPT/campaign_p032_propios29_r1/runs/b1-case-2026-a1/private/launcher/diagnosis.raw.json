@@ -1,0 +1,82 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-e1139786",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-2228aee7",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-1a67da1d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "impact"],
+      "evidence_id": "EV-9d0096e4",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-3ff1911e",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-12acc645",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-4f7684d6",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-74e16983",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "productcatalogservice es el origen más probable: sus llamadas de checkoutservice aumentan de 0.69/1.359 ms a 334.402/590.04 ms (p50/p90), las de frontend de 0.716/1.375 ms a 348.553/524.809 ms y las de recommendationservice de 1.65/3.178 ms a 322.246/399.731 ms. Todas registran cero errores.",
+    "Eventos de Kubernetes para productcatalogservice incluyen seis fallos de readiness/liveness por timeout entre 1796494294 y 1796494593, lo que coincide con la ventana POST y refuerza la localización. La fotografía posterior muestra el pod listo y no demuestra el estado durante toda la ventana.",
+    "Sus métricas de CPU y memoria bajan entre PRE y POST; no sostienen CPU ni presión de memoria como mecanismo. Las trazas y los timeouts no permiten distinguir una demora interna del servicio de una demora de red. La ausencia de logs medidos tampoco demuestra inactividad.",
+    "frontend y checkoutservice presentan latencias altas en llamadas que dependen del producto, pero las señales disponibles los sitúan principalmente como consumidores afectados. Sus puestos alternativos tienen menor sustento causal."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La latencia POST aumenta drásticamente en llamadas a productcatalogservice desde checkoutservice, frontend y recommendationservice, mientras las tres aristas registran cero errores. Los timeouts de probes de productcatalogservice durante POST refuerzan que allí se localiza el problema. La familia del fallo no queda establecida.",
+      "confidence": 0.96,
+      "evidence_ids": ["EV-e1139786", "EV-2228aee7", "EV-1a67da1d", "EV-9d0096e4", "EV-3ff1911e", "EV-12acc645"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa más débil porque su latencia de entrada sube notablemente en POST y presenta aumento en llamadas a productcatalogservice y recommendationservice. Sin embargo, el fuerte aumento compartido en las llamadas a productcatalogservice también explica el síntoma como propagación.",
+      "confidence": 0.19,
+      "evidence_ids": ["EV-4f7684d6", "EV-2228aee7"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "checkoutservice es otra alternativa débil: las llamadas de frontend a PlaceOrder se vuelven mucho más lentas en POST y sus llamadas a GetProduct hacia productcatalogservice también se demoran. La evidencia disponible no separa un problema propio de checkoutservice de la demora propagada desde productcatalogservice.",
+      "confidence": 0.13,
+      "evidence_ids": ["EV-74e16983", "EV-e1139786"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    }
+  ],
+  "status": "diagnosed"
+}

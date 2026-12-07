@@ -1,0 +1,7 @@
+    urllib.request.urlretrieve(url, output_file)
+    print(f"[OK] Archivo guardado exitosamente en: {output_file}")
+
+    
+    # Leer y mostrar una muestra de las métricas
+    print("\nCargando archivo parquet...")
+    df_metrics = pd.read_parquet(output_file)

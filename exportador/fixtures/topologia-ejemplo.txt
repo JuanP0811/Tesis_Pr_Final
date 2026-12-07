@@ -1,0 +1,17 @@
+cartservice -> redis-cart:6379
+checkoutservice -> paymentservice:50051
+checkoutservice -> productcatalogservice:3550
+checkoutservice -> shippingservice:50051
+checkoutservice -> emailservice:5000
+checkoutservice -> currencyservice:7000
+checkoutservice -> cartservice:7070
+frontend -> productcatalogservice:3550
+frontend -> currencyservice:7000
+frontend -> cartservice:7070
+frontend -> recommendationservice:8080
+frontend -> shippingservice:50051
+frontend -> checkoutservice:5050
+frontend -> adservice:9555
+frontend -> shoppingassistantservice:80
+loadgenerator -> frontend:80
+recommendationservice -> productcatalogservice:3550

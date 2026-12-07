@@ -1,0 +1,13 @@
+position,job,state,attempts,status,top1,top1_type,ranking,input_tokens,cached_input_tokens,output_tokens,tool_calls,seconds,forced_roles,usage_complete
+2,p1/case-0009,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontendservice""]",565712,413312,16098,95,392.894349,[],True
+4,p1/case-0008,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",639441,449024,15257,84,427.692077,[],True
+5,p1/case-0010,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontend""]",702664,545792,16948,90,485.033427,[],True
+8,p1/case-0001,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""shippingservice""]",605959,399872,16450,104,407.531769,[],True
+10,p1/case-0004,accepted,1,diagnosed,recommendationservice,memory,"[""recommendationservice"", ""productcatalogservice"", ""checkoutservice""]",690249,508160,14520,101,381.565315,[],True
+12,p1/case-0007,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""emailservice""]",695209,501632,18800,88,447.395512,[],True
+13,p1/case-0006,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""shippingservice"", ""paymentservice""]",641474,446208,17804,107,429.821659,[],True
+16,p1/case-0003,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""checkoutservice"", ""recommendationservice""]",722653,492416,19211,100,466.037246,[],True
+18,p1/case-0002,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""frontendservice"", ""currencyservice""]",656972,472192,15653,89,394.854603,[],True
+20,p1/case-0011,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",633322,430208,16838,77,395.448184,[],True
+22,p1/case-0012,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",647901,471168,18313,86,429.406677,[],True
+24,p1/case-0005,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""paymentservice""]",605776,431616,13615,90,342.960264,[],True

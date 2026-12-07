@@ -1,0 +1,21 @@
+{
+  "model_id": "fake-v0",
+  "accept_text_submission": true,
+  "empty_args_retries": 2,
+  "max_consecutive_failed_submissions": 4,
+  "max_consecutive_no_progress": 4,
+  "budget_warning_fraction": 0.25,
+  "strip_thought_from_history": true,
+  "ignore_unknown_fields": true,
+  "delivery_attempts_reserved": 2,
+  "dedupe_identical_calls": true,
+  "validation_error_max_chars": 900,
+  "parameters": {"temperature": 0, "top_p": 1, "seed": 17, "chat_template_kwargs": {"enable_thinking": false}},
+  "budget": {"llm_calls": 100, "tool_calls": 100, "tokens": 100000, "seconds": 120},
+  "fractions": {"metrics": 0.15, "logs": 0.15, "traces": 0.15, "k8s": 0.15, "rca": 0.4},
+  "diagnosis_policy": "diagnosis_policy.json",
+  "max_result_chars": 6000,
+  "provider_policy": {"max_retries": 4, "retry_base_seconds": 1, "retry_cap_seconds": 30, "failed_request_tokens_policy": "input_estimate"},
+  "findings_limits": {"observations": 20, "suspects": 10, "missing_signals": 20, "evidence_ids": 20, "text_chars": 240},
+  "inference_level": "direct"
+}

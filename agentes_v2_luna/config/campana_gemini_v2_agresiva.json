@@ -1,0 +1,6 @@
+{
+  "extends": "campana_gemini.json",
+  "prompts_dir": "prompts_especialistas_v2",
+  "findings_policy": {"omit_raw_evidence_for_clean_specialists": true},
+  "fractions": {"metrics": 0.16, "logs": 0.16, "traces": 0.16, "k8s": 0.16, "rca": 0.36}
+}

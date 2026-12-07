@@ -1,0 +1,19 @@
+{
+  "a_temporal": {
+    "ok": true,
+    "separacion_s": 1140,
+    "minimo_s": 420
+  },
+  "b_cluster": {
+    "ok": true
+  },
+  "c_senal": {
+    "ok": true,
+    "metricas_fuera_de_banda": []
+  },
+  "parametros": {
+    "pre_s": 300,
+    "cola_s": 120
+  },
+  "estado": "limpio"
+}

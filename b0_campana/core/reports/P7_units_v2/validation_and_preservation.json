@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "schema_valid": true,
+  "unique_fields": 81,
+  "field_occurrences": 313,
+  "physical_unit_status_counts": {
+    "proposed": 46,
+    "unknown": 33,
+    "confirmed": 1,
+    "not_applicable": 1
+  },
+  "operational_kind_counts": {
+    "primary_timestamp": 3,
+    "native_numeric_signal": 75,
+    "auxiliary_timestamp": 1,
+    "categorical_code": 1,
+    "unparsed_temporal_text": 1
+  },
+  "distinct_native_signal_occurrences": 289,
+  "new_physical_confirmations": 0,
+  "research_snapshots": 7,
+  "local_technical_snapshots": 4,
+  "protected_files": 136,
+  "protected_changes": [],
+  "historical_hashes": 38,
+  "historical_mismatch": [],
+  "parquet_values_read": false,
+  "original_artifacts_modified": false,
+  "runtime_activation": false,
+  "diagnosis_performed": false,
+  "isolation": "OS_ISOLATION_NOT_VERIFIED"
+}

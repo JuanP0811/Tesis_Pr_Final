@@ -1,0 +1,138 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r2\\runs\\p1-case-0003-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0003",
+  "case_id": "case-0003",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 375168,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "fault_identification",
+            "impact"
+          ],
+          "evidence_id": "EV-3ee271a2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-07baf3bc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "fault_identification",
+            "impact"
+          ],
+          "evidence_id": "EV-a7d62835",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "fault_identification",
+            "impact"
+          ],
+          "evidence_id": "EV-ae8aa816",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-1f901f03",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-dea7d3a8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-d74dac04",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "recommendationservice es el candidato con mayor sustento: su latencia aumenta marcadamente dentro del span servidor, mientras la llamada observada desde allí a productcatalogservice/ListProducts fue descrita por el especialista como estable. No se puede determinar el mecanismo ni atribuir una familia concreta.",
+        "productcatalogservice muestra un fuerte aumento en sus métricas agregadas, pero los spans de GetProduct miden poco cambio dentro del servidor. La gran diferencia en la perspectiva cliente puede estar en red, espera o en otro punto; las métricas no identifican cuál.",
+        "La latencia de checkoutservice aumenta, pero PlaceOrder incluye dependencias y su llamada cliente a productcatalogservice se vuelve muy lenta mientras la perspectiva servidor de esa dependencia cambia poco. No queda localizado el origen de toda la duración.",
+        "Las unidades de métricas y trazas no están certificadas; no hay datos de Kubernetes ni telemetría de red independiente. Las señales disponibles no establecen CPU, memoria, OOMKilled, CrashLoopBackOff, network_delay ni network_loss."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La duración de ListRecommendations aumenta fuertemente dentro del span servidor de recommendationservice, con un aumento concordante en la latencia cliente. La dependencia observada a productcatalogservice/ListProducts no presenta un cambio servidor comparable según el hallazgo citado, por lo que recommendationservice es el origen de servicio más sustentado; el mecanismo sigue sin identificarse.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-3ee271a2",
+            "EV-07baf3bc"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Las métricas propias de productcatalogservice muestran un gran aumento de latencia agregada. Sin embargo, la perspectiva servidor de GetProduct cambia poco mientras sus llamadores miden una demora cliente muy elevada. Es una alternativa plausible, aunque los datos no permiten localizar la demora dentro del servicio y podrían reflejar espera o red.",
+          "confidence": 0.61,
+          "evidence_ids": [
+            "EV-a7d62835",
+            "EV-ae8aa816",
+            "EV-dea7d3a8"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "El span servidor de PlaceOrder en checkoutservice aumenta marcadamente. Parte de la duración coincide con una gran demora cliente al llamar a productcatalogservice, cuyo tiempo servidor permanece casi estable; queda sustento para checkoutservice como alternativa, pero no se demuestra que el origen esté dentro del servicio.",
+          "confidence": 0.48,
+          "evidence_ids": [
+            "EV-d74dac04",
+            "EV-1f901f03"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 601025,
+    "output_tokens": 14054,
+    "ranking": [
+      "recommendationservice",
+      "productcatalogservice",
+      "checkoutservice"
+    ],
+    "seconds": 376.204193,
+    "status": "diagnosed",
+    "tool_calls": 87,
+    "top1": "recommendationservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

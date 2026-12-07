@@ -1,0 +1,14 @@
+{
+  "COMPLETED": "1c61bd37d45018f0207d9686ce6ae1cce85df23f310d7b42e72babc2b7d49592",
+  "completion_manifest.json": "674d1a5da31e4323f7f95ba8c675df30f82c5cba33a4de52602f3f7f765b3c89",
+  "cross_reference_audit_v2.json": "b62d7c296efa1fb712d6ca8525dff2ae8359236a66bd8638538e3bf670bed53f",
+  "diagnosis_v2.json": "0748bdfa371891e53cf8394329dfdb9a2b69fffb0acb1dc921277e52780212f2",
+  "evidence_audit_v2.json": "22b7c8e73738eefafa7d01aae850ed985767fe7783a49754655b670cf27dd38e",
+  "evidence_package.json": "d6532c64d889b0492cd536b804bb6a9f01e39e8277544ed06841b17502f69949",
+  "extraction_audit.json": "a42dcda9544c35a2fcb4af69b62ebe271f8f79a208d9f378d6ec97a8d6f55bde",
+  "facts.json": "cfcd20f90ae7597d5e85eb01c59698194c9caa5d5b8a89e88c111df2783bbc1e",
+  "heuristic_findings_v2.json": "d1ffa53ff78503aaa793540974da8a7e01f8024c6ef759b7196e8f9cd8a485e1",
+  "ranking_decision_v2.json": "7b8330d0e87bc8b4c37706aa8366804b805964981158004bfb6635823f14fd2b",
+  "run_report_v2.json": "265a72552d46de3ea6de9e42bb51736f7d88800f0cfd7c2e2cc5d0e3cb670b7a",
+  "series_observations_v2.json": "de0368f934ce567314a81035cb0f1aed8a2b0ba73868d077351d90278db9b8a9"
+}

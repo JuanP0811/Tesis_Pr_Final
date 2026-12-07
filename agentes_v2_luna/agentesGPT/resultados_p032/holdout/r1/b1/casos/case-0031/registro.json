@@ -1,0 +1,149 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0031-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0031",
+  "case_id": "case-0031",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 143872,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-17cafe9a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-64701c20",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-02dec3ca",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-56fd8df9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-3b131c87",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-195dd15a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-9ff2dcf5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-df5094c7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el candidato con mayor sustento: sus métricas propias muestran aumentos marcados de CPU, memoria y latencia entre PRE y POST. Sin embargo, las trazas de sus operaciones GetProduct y ListProducts muestran tiempos dentro del servidor casi estables o menores; la llamada ListProducts desde recommendationservice se alarga mucho en la perspectiva cliente. Esto apoya una relación con productcatalogservice, pero no determina si el mecanismo es saturación, espera o red, por lo que la familia queda como unknown.",
+        "recommendationservice presenta un aumento fuerte de la duración dentro del servicio y de su llamada cliente a productcatalogservice, mientras sus métricas de CPU y memoria no muestran un aumento comparable. Puede ser un servicio afectado aguas arriba o una alternativa causal débil.",
+        "checkoutservice muestra una latencia de aplicación muy elevada y una llamada cliente lenta a productcatalogservice, pero la perspectiva servidor de productcatalogservice para GetProduct permanece casi estable. Sus señales son compatibles con propagación y no bastan para localizar el origen allí.",
+        "No hay estado de Kubernetes recolectado, y la ausencia de logs para productcatalogservice limita la corroboración. Las métricas agregadas no permiten establecer OOMKilled ni CrashLoopBackOff, y no bastan para distinguir demora de red de saturación. Los cambios de workload y los conteos menores de llamadas también pueden influir en las comparaciones. "
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas propias de productcatalogservice cambian con fuerza: CPU sube de media 3.76 a 18.18, memoria de unos 10.8 MB a 116.6 MB y latency-50 de 0.0020 a 0.0528 (unidades no certificadas). Las operaciones servidor observadas en trazas no muestran un aumento equivalente, así que el servicio es el origen más probable, pero la evidencia no establece el mecanismo ni excluye esperas en la ruta.",
+          "confidence": 0.67,
+          "evidence_ids": [
+            "EV-17cafe9a",
+            "EV-64701c20",
+            "EV-02dec3ca",
+            "EV-56fd8df9",
+            "EV-3b131c87"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La duración del servidor en ListRecommendations aumenta mucho. Su llamada cliente a productcatalogservice también se demora, aunque la perspectiva servidor de productcatalogservice para ListProducts permanece baja; recommendationservice puede ser causa alternativa o estar acumulando el impacto de una dependencia.",
+          "confidence": 0.31,
+          "evidence_ids": [
+            "EV-195dd15a",
+            "EV-56fd8df9",
+            "EV-3b131c87"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "checkoutservice tiene un fuerte aumento de latencia propia y su llamada cliente GetProduct se vuelve lenta mientras la duración medida dentro de productcatalogservice se mantiene casi estable. Esto señala impacto y es una alternativa causal menos sustentada que productcatalogservice.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-9ff2dcf5",
+            "EV-df5094c7"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 189897,
+    "output_tokens": 3003,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 74.07800000000861,
+    "status": "diagnosed",
+    "tool_calls": 60,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

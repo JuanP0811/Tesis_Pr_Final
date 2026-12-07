@@ -1,0 +1,154 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0016-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0016",
+  "case_id": "case-0016",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 476032,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-640ed249",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-74fc42ae",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-569640a6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e714f042",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-f6668c73",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-e03f2580",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-cc8e3692",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-afce1c74",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-4a30e1d7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las métricas muestran aumentos propios grandes de CPU y memoria en checkoutservice, pero sus unidades no están certificadas y faltan límites y datos por pod; no determinan saturación, OOM ni una familia de fallo.",
+        "La operación PlaceOrder se ralentiza, pero su duración puede incluir espera en dependencias. En varias llamadas solo hay perspectiva cliente o spans sin emparejar, por lo que no se distingue entre servicio destino, llamador y red.",
+        "Kubernetes no fue recolectado. Esa ausencia no permite descartar reinicios, OOMKilled ni CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice concentra el mayor sustento: sus métricas propias de CPU y memoria cambian marcadamente y la duración de PlaceOrder también aumenta con volumen ligeramente mayor. Esto señala al servicio como origen más probable, aunque no identifica el mecanismo ni separa su trabajo de la espera en dependencias.",
+          "confidence": 0.84,
+          "evidence_ids": [
+            "EV-640ed249",
+            "EV-74fc42ae",
+            "EV-569640a6",
+            "EV-e714f042",
+            "EV-f6668c73"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "cartservice es una alternativa posible porque las llamadas GetCart y EmptyCart observadas desde checkoutservice muestran aumentos de duración, especialmente en sus colas altas. Al no haber spans servidor emparejados, no se puede atribuir ese tiempo al destino frente al llamador o la red.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-e03f2580",
+            "EV-cc8e3692"
+          ],
+          "failure_type": "unknown",
+          "service": "cartservice"
+        },
+        {
+          "causal_explanation": "shippingservice es otra alternativa: las llamadas GetQuote y ShipOrder observadas desde checkoutservice aumentan de duración. Son mediciones sin perspectiva servidor emparejada, así que constituyen una señal de llamada y no localizan por sí solas el origen en shippingservice.",
+          "confidence": 0.16,
+          "evidence_ids": [
+            "EV-afce1c74",
+            "EV-4a30e1d7"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 661903,
+    "output_tokens": 17087,
+    "ranking": [
+      "checkoutservice",
+      "cartservice",
+      "shippingservice"
+    ],
+    "seconds": 402.546506,
+    "status": "diagnosed",
+    "tool_calls": 109,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

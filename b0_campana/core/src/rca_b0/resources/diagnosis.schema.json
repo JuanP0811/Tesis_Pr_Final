@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rca-b0:diagnosis:1.0.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["diagnosis_version", "pipeline_version", "run_id", "case_id", "status", "strategy", "selected_service", "abstention_reason", "abstention_reasons", "abstention_refs", "observable_class", "fault_family", "mechanism_claim_status", "candidate_services", "candidate_evidence", "alternatives", "presentation", "evidence_refs", "selection_evidence_refs", "rule_run_analytical_sha256", "ranking_decision_analytical_sha256", "rules_configuration_sha256", "ranking_policy_sha256", "export_policy_sha256"],
+  "properties": {
+    "diagnosis_version": {"const": "1.0.0"}, "pipeline_version": {"const": "0.1.0-p73"},
+    "run_id": {"type": "string", "pattern": "^run-[a-f0-9-]{36}$"}, "case_id": {"type": "string", "pattern": "^case-[0-9]{4,8}$"},
+    "status": {"enum": ["hypothesis", "abstained"]}, "strategy": {"const": "sufficiency_gated_groups_v2"},
+    "selected_service": {"$ref": "urn:rca-b0:ranking-decision:1.0.0#/$defs/nullableService"},
+    "abstention_reason": {"anyOf": [{"$ref": "urn:rca-b0:ranking-decision:1.0.0#/$defs/reason"}, {"type": "null"}]},
+    "abstention_reasons": {"type": "array", "uniqueItems": true, "items": {"$ref": "urn:rca-b0:ranking-decision:1.0.0#/$defs/reason"}},
+    "abstention_refs": {"$ref": "#/$defs/refs"}, "observable_class": {"type": "array", "uniqueItems": true, "items": {"enum": ["local_observable_anomaly", "perspective_mismatch_observed", "functional_failure", "communication_failure"]}},
+    "fault_family": {"const": "unknown"}, "mechanism_claim_status": {"const": "not_established"},
+    "candidate_services": {"type": "array", "items": {"$ref": "urn:rca-b0:ranking-decision:1.0.0#/$defs/candidate"}},
+    "candidate_evidence": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["candidate_id", "evidence_refs"], "properties": {"candidate_id": {"type": "string"}, "evidence_refs": {"$ref": "#/$defs/refs"}}}},
+    "alternatives": {"type": "array", "items": {"$ref": "urn:rca-b0:ranking-decision:1.0.0#/$defs/alternative"}},
+    "presentation": {"$ref": "urn:rca-b0:ranking-decision:1.0.0#/properties/analytical/properties/presentation"},
+    "evidence_refs": {"$ref": "#/$defs/refs"}, "selection_evidence_refs": {"$ref": "#/$defs/refs"},
+    "rule_run_analytical_sha256": {"$ref": "#/$defs/hash"}, "ranking_decision_analytical_sha256": {"$ref": "#/$defs/hash"},
+    "rules_configuration_sha256": {"$ref": "#/$defs/hash"}, "ranking_policy_sha256": {"$ref": "#/$defs/hash"}, "export_policy_sha256": {"$ref": "#/$defs/hash"}
+  },
+  "allOf": [{"if": {"properties": {"selected_service": {"type": "null"}}}, "then": {"properties": {"status": {"const": "abstained"}, "selection_evidence_refs": {"maxItems": 0}}}, "else": {"properties": {"status": {"const": "hypothesis"}, "abstention_reason": {"type": "null"}, "abstention_reasons": {"maxItems": 0}, "selection_evidence_refs": {"minItems": 1}}}}],
+  "$defs": {"hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}
+}

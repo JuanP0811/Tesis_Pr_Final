@@ -1,0 +1,215 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0033-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0033",
+  "case_id": "case-0033",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 477952,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d9a6e445",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-70763efc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-c6968554",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-568d57d7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-6b230e59",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-51af8b4f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-da601828",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-3490baff",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3c9eaf9d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-a479841b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-93eda4ca",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-f9240ad4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-c2ed5bc5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-ed1554b1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-2736e6a3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La demora de GetProduct aparece desde más de un llamador, pero la duración de servidor de productcatalogservice cambia poco frente al aumento de la duración cliente. Esto localiza la anomalía en el tiempo fuera del span de servidor; no permite distinguir red, espera previa a atender o una causa en otro extremo.",
+        "checkoutservice también presenta un aumento propio en PlaceOrder. La llamada a productcatalogservice podría explicar parte de ese aumento, pero las trazas no establecen cuánto; las unidades de duración no están certificadas.",
+        "No hay datos de Kubernetes ni métricas por pod. Las observaciones disponibles no bastan para establecer una familia de fallo; se usa unknown."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las llamadas GetProduct desde frontendservice y checkoutservice se alargan de forma muy marcada, mientras las perspectivas servidor de productcatalogservice permanecen relativamente estables. Junto con el fuerte aumento de sus métricas de latencia, esto hace de productcatalogservice el servicio más probable asociado al origen de la demora. La evidencia no decide si se origina en el servicio, en la espera previa o en la red.",
+          "confidence": 0.69,
+          "evidence_ids": [
+            "EV-d9a6e445",
+            "EV-70763efc",
+            "EV-c6968554",
+            "EV-568d57d7",
+            "EV-6b230e59",
+            "EV-51af8b4f",
+            "EV-da601828",
+            "EV-3490baff"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "PlaceOrder presenta un aumento grande en la duración servidor y en las métricas de latencia de checkoutservice. La demora de GetProduct puede contribuir, pero no explica necesariamente todo el aumento, así que checkoutservice queda como alternativa causal plausible.",
+          "confidence": 0.4,
+          "evidence_ids": [
+            "EV-3c9eaf9d",
+            "EV-a479841b",
+            "EV-93eda4ca",
+            "EV-f9240ad4",
+            "EV-c2ed5bc5"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "frontendservice observa un aumento grande en la duración cliente de PlaceOrder. Es una alternativa débil porque esa duración incluye el tiempo en checkoutservice y la red, y no hay una medición propia de frontendservice que permita separar su contribución.",
+          "confidence": 0.19,
+          "evidence_ids": [
+            "EV-ed1554b1",
+            "EV-2736e6a3"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 685836,
+    "output_tokens": 16598,
+    "ranking": [
+      "productcatalogservice",
+      "checkoutservice",
+      "frontendservice"
+    ],
+    "seconds": 409.237601,
+    "status": "diagnosed",
+    "tool_calls": 93,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

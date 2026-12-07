@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:rca-b0:v2:multimodal:2.0.0-i4",
+  "$defs":{
+    "observations":{
+      "type":"object","additionalProperties":false,
+      "required":["analytical","audit","analytical_sha256","document_id"],
+      "properties":{
+        "analytical_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"document_id":{"type":"string"},"audit":{"type":"object"},
+        "analytical":{"type":"object","additionalProperties":false,
+          "required":["version","metrics","units_context_sha256","unit_references","observations","evaluations","invalidations","edges","source_qa"],
+          "properties":{"version":{"const":"2.0.0-i4"},"metrics":{"type":"object"},
+            "units_context_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"unit_references":{"type":"array"},
+            "observations":{"type":"array","items":{"type":"object","required":["observation_id","source_fact_refs","basis","recipe","phases"]}},
+            "evaluations":{"type":"array","items":{"type":"object","required":["finding_id","family","status","fact_refs","derived_refs"],"properties":{"family":{"enum":["R-LA","R-CF","R-PS"]},"status":{"enum":["triggered","not_triggered","not_assessable"]}}}},
+            "invalidations":{"type":"array"},"edges":{"type":"array"},"source_qa":{"type":"array"}}
+        }
+      }
+    },
+    "findings":{
+      "type":"object","additionalProperties":false,
+      "required":["version","metrics","evaluations","findings","invalidations","source_qa","analytical_sha256","document_id"],
+      "properties":{"version":{"const":"2.0.0-i4"},"metrics":{"type":"object"},"evaluations":{"type":"array"},"findings":{"type":"array"},
+        "invalidations":{"type":"array"},"source_qa":{"type":"array"},"analytical_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"document_id":{"type":"string"}}
+    }
+  }
+}

@@ -1,0 +1,316 @@
+## P1_rank
+
+            B1  P1 v4     B1 por rep     P1 por rep  dif B1-P1  IC95 bajo  IC95 alto
+métrica                                                                             
+top1     0.896  0.458  0.833 / 0.958  0.583 / 0.333      0.438      0.250      0.625
+top3     0.896  0.854  0.833 / 0.958  0.917 / 0.792      0.042     -0.062      0.146
+rr       0.896  0.656  0.833 / 0.958  0.750 / 0.562      0.240      0.094      0.375
+raw_top1 0.979  0.583  0.958 / 1.000  0.625 / 0.542      0.396      0.229      0.562
+accepted 0.896  0.875  0.833 / 0.958  0.958 / 0.792      0.021     -0.083      0.125
+
+## P1_evidencia
+
+                              B1     P1
+aceptadas                 43.000 42.000
+cita la verdad (todas)     1.000  0.881
+cita la verdad (aciertos)  1.000  1.000
+pertinencia en aciertos    0.767  0.862
+precisión de evidencia     0.767  0.540
+interpretación directa     0.914  1.000
+citas promedio             5.047  5.190
+
+## P1_estabilidad_por_caso
+
+           b1  p1             gt_service gt_fault  p032_P1_de3  p032_B1_de3
+case                                                                       
+case-0013   2   2        checkoutservice      cpu            2            3
+case-0014   2   2        checkoutservice      cpu            3            3
+case-0015   2   1        checkoutservice      mem            3            3
+case-0016   2   1        checkoutservice      mem            3            3
+case-0017   1   2        checkoutservice    delay            2            3
+case-0018   1   1        checkoutservice    delay            3            2
+case-0019   1   2        checkoutservice     loss            3            3
+case-0020   2   2        checkoutservice     loss            3            3
+case-0021   2   0        currencyservice      cpu            1            3
+case-0022   2   0        currencyservice      cpu            2            3
+case-0023   2   0        currencyservice      mem            0            3
+case-0024   2   1        currencyservice      mem            2            3
+case-0025   2   0        currencyservice    delay            0            3
+case-0026   2   0        currencyservice    delay            2            3
+case-0027   2   0        currencyservice     loss            1            3
+case-0028   2   0        currencyservice     loss            0            3
+case-0029   1   0  productcatalogservice      cpu            3            3
+case-0030   2   2  productcatalogservice      cpu            1            3
+case-0031   2   1  productcatalogservice      mem            2            3
+case-0032   2   1  productcatalogservice      mem            2            3
+case-0033   2   1  productcatalogservice    delay            3            3
+case-0034   2   2  productcatalogservice    delay            3            2
+case-0035   1   1  productcatalogservice     loss            2            3
+case-0036   2   0  productcatalogservice     loss            2            2
+
+## P1_estabilidad_resumen
+
+     b1  p1
+0/2   0   9
+1/2   5   8
+2/2  19   7
+
+## P1_estados
+
+state       accepted  quality_failure
+method rep                           
+b1     1          20                4
+       2          23                1
+p1     1          23                1
+       2          19                5
+
+## sec_tipo_falla
+
+method                             b1  p1
+corridas                           48  48
+tipo emitido (≠unknown)            17   2
+tipo correcto                      12   1
+aciertos de servicio               43  22
+tipo correcto | servicio correcto  12   1
+
+## sec_por_servicio
+
+                       top1        top3      
+method                   b1    p1    b1    p1
+gt_service                                   
+checkoutservice       0.812 0.812 0.812 0.812
+currencyservice       1.000 0.062 1.000 0.812
+productcatalogservice 0.875 0.500 0.875 0.938
+
+## sec_por_falla
+
+          top1        top3      
+method      b1    p1    b1    p1
+gt_fault                        
+cpu      0.917 0.500 0.917 0.750
+delay    0.833 0.500 0.833 0.917
+loss     0.833 0.417 0.833 0.917
+mem      1.000 0.417 1.000 0.833
+
+## sec_abstenciones
+
+Empty DataFrame
+Columns: [abstenciones]
+Index: []
+
+## sec_confusion_b1
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice
+gt_service                                                                                 
+checkoutservice                  3               13                0                      0
+currencyservice                  0                0               16                      0
+productcatalogservice            2                0                0                     14
+
+## sec_confusion_p1
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice  recommendationservice
+gt_service                                                                                                        
+checkoutservice                  3               13                0                      0                      0
+currencyservice                  2               13                1                      0                      0
+productcatalogservice            1                1                0                      8                      6
+
+## P2_uso
+
+                                                  valor
+corridas P1                                      48.000
+aceptadas                                        42.000
+aceptadas con consultas                          39.000
+consultas aceptadas por corrida aceptada (media)  1.690
+rondas con consultas (media)                      1.690
+consultas rechazadas (total)                      0.000
+rca_fallback                                      0.000
+especialistas forzados                            0.000
+controles ejecutados                             39.000
+
+## P2_destinos_veredictos
+
+veredicto  ambas  apoya_a  apoya_b  ninguna  All
+para                                            
+logs           1        0        0        3    4
+metrics        3       25        4        1   33
+traces         1       28       14        1   44
+All            5       53       18        5   81
+
+## P2_verdad_en_hipotesis
+
+verdad_en   a   b  ninguna  All
+para                           
+logs        3   1        0    4
+metrics    28   5        0   33
+traces     19  20        5   44
+All        50  26        5   81
+
+## P2_transicion_final
+
+                 r0 → final
+acierto→acierto          18
+acierto→error             7
+error→acierto             1
+error→error              13
+efecto neto              -6
+n                        39
+
+## P2_transicion_vs_control
+
+                 r0 → final (P1 v4)  r0 → control (sin respuestas)
+acierto→acierto                  18                             23
+acierto→error                     7                              2
+error→acierto                     1                              4
+error→error                      13                             10
+efecto neto                      -6                              2
+n                                39                             39
+
+## P2_transicion_todas_aceptadas
+
+                 r0 → final, todas las aceptadas
+acierto→acierto                               21
+acierto→error                                  7
+error→acierto                                  1
+error→error                                   13
+efecto neto                                   -6
+n                                             42
+
+## P2_top1_global
+
+                                     valor
+Top-1 ronda 0, las 48 corridas P1    0.688
+Top-1 final P1 v4 (rechazo = fallo)  0.458
+Top-1 ronda 0, solo aceptadas        0.667
+Top-1 final, solo aceptadas          0.524
+Top-1 control, corridas con control  0.692
+Top-1 ronda 0, corridas con control  0.641
+Top-1 final, corridas con control    0.487
+
+## P2_rechazadas
+
+    rep       case             gt_service                                       top1_por_ronda  n_rondas  r0_acierta  raw_final_acierta
+33    1  case-0022        currencyservice  [currencyservice, currencyservice, currencyservice]     3.000        True               True
+74    2  case-0015        checkoutservice                   [checkoutservice, checkoutservice]     2.000        True               True
+75    2  case-0016        checkoutservice  [checkoutservice, checkoutservice, checkoutservice]     3.000        True               True
+77    2  case-0018        checkoutservice  [checkoutservice, checkoutservice, checkoutservice]     3.000        True               True
+80    2  case-0021        currencyservice  [checkoutservice, checkoutservice, currencyservice]     3.000       False               True
+88    2  case-0029  productcatalogservice       [productcatalogservice, productcatalogservice]     2.000        True               True
+
+## P2_fiabilidad
+
+                                          logs  metrics  traces  todos
+preguntas con la verdad en una hipótesis 4.000   33.000  39.000 76.000
+respondidas                              4.000   33.000  39.000 76.000
+apoya la verdad                          0.000   28.000   6.000 34.000
+apoya la falsa                           0.000    1.000  32.000 33.000
+ambas/ninguna/no_observable              4.000    4.000   1.000  9.000
+fiabilidad (sobre respondidas)           0.000    0.848   0.154  0.447
+fiabilidad (sobre veredictos A/B)          NaN    0.966   0.158  0.507
+
+## P2_seguimiento
+
+                                    metrics  traces  todos
+veredictos A/B con ronda siguiente   29.000  42.000 71.000
+Top-1 siguiente = apoyado            26.000  35.000 61.000
+seguimiento                           0.897   0.833  0.859
+apoyado ≠ Top-1 previo                5.000  14.000 19.000
+de esos, el rca cambia al apoyado     3.000   7.000 10.000
+
+## P2_origen_no_extraido
+
+                                     n
+hipótesis sin origen reconocido      0
+preguntas con mismo origen en A y B  0
+
+## P3_costo_mediana
+
+method                      b1          p1
+input_tokens        225743.000 1426279.500
+cached_input_tokens 158848.000 1083328.000
+output_tokens         4740.000   29062.500
+tool_calls              43.000     127.500
+seconds                 99.719     738.025
+
+## P3_costo_total
+
+method                 b1           p1
+input_tokens  9938758.000 57482787.000
+output_tokens  188020.000  1184699.000
+seconds          4084.613    30647.387
+
+## P3_por_ronda_media
+
+      input_tokens       output_tokens       tool_calls       seconds      
+              mean count          mean count       mean count    mean count
+ronda                                                                      
+0       719518.095    42     17120.738    42    101.000    42 374.645    42
+1       387543.615    39      6590.000    39     16.359    39 151.754    39
+2       379650.812    32      6519.312    32     17.719    32 150.527    32
+
+## P3_por_rol_y_ronda
+
+               input_tokens  seconds
+ronda rol                           
+0     k8s                 0    0.000
+      logs          5603093 2963.955
+      metrics       6470599 3864.731
+      rca          11081931 4441.622
+      traces        7064137 4464.765
+1     logs            58769   38.985
+      metrics        752840  428.501
+      rca          11776853 4130.623
+      traces        2525739 1320.299
+2     logs           159717  104.813
+      metrics       1008207  601.702
+      rca           9322923 3157.719
+      traces        1657979  952.642
+
+## P3_control
+
+       control_input_tokens  control_seconds
+count                39.000           39.000
+mean             274019.538          104.611
+std               70445.098           19.108
+min               98776.000           73.547
+25%              228429.500           90.141
+50%              265934.000          101.297
+75%              325819.000          117.961
+max              475262.000          139.140
+
+## exploratorio_vs_p032
+
+          p1-0.3.2 (3 rep)  p1-0.4.0 (2 rep)
+B1 Top-1             0.958             0.896
+P1 Top-1             0.667             0.458
+B1 Top-3             0.972             0.896
+P1 Top-3             0.903             0.854
+
+## exploratorio_por_caso_p1
+
+           P1 0.3.2  P1 v4 ronda 0  P1 v4 final             gt_service gt_fault
+case                                                                           
+case-0013     0.667          1.000        1.000        checkoutservice      cpu
+case-0014     1.000          1.000        1.000        checkoutservice      cpu
+case-0015     1.000          1.000        0.500        checkoutservice      mem
+case-0016     1.000          1.000        0.500        checkoutservice      mem
+case-0017     0.667          1.000        1.000        checkoutservice    delay
+case-0018     1.000          1.000        0.500        checkoutservice    delay
+case-0019     1.000          1.000        1.000        checkoutservice     loss
+case-0020     1.000          1.000        1.000        checkoutservice     loss
+case-0021     0.333          0.000        0.000        currencyservice      cpu
+case-0022     0.667          0.500        0.000        currencyservice      cpu
+case-0023     0.000          0.000        0.000        currencyservice      mem
+case-0024     0.667          0.500        0.500        currencyservice      mem
+case-0025     0.000          1.000        0.000        currencyservice    delay
+case-0026     0.667          0.000        0.000        currencyservice    delay
+case-0027     0.333          0.500        0.000        currencyservice     loss
+case-0028     0.000          0.000        0.000        currencyservice     loss
+case-0029     1.000          0.500        0.000  productcatalogservice      cpu
+case-0030     0.333          0.500        1.000  productcatalogservice      cpu
+case-0031     0.667          1.000        0.500  productcatalogservice      mem
+case-0032     0.667          1.000        0.500  productcatalogservice      mem
+case-0033     1.000          1.000        0.500  productcatalogservice    delay
+case-0034     1.000          1.000        1.000  productcatalogservice    delay
+case-0035     0.667          0.500        0.500  productcatalogservice     loss
+case-0036     0.667          0.500        0.000  productcatalogservice     loss
+

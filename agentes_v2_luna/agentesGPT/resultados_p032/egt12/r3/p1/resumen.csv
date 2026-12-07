@@ -1,0 +1,13 @@
+position,job,state,attempts,status,top1,top1_type,ranking,input_tokens,cached_input_tokens,output_tokens,tool_calls,seconds,forced_roles,usage_complete
+1,p1/case-0010,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",802574,603008,17203,88,457.048198,[],True
+3,p1/case-0011,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""frontend""]",706566,538624,14349,101,383.116105,[],True
+5,p1/case-0004,accepted,1,diagnosed,recommendationservice,unknown,"[""recommendationservice"", ""productcatalogservice"", ""checkoutservice""]",795051,583296,15539,113,393.033289,[],True
+7,p1/case-0003,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",799972,598272,18050,96,437.42418,[],True
+10,p1/case-0008,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontendservice""]",700073,530816,17988,126,432.6108,[],True
+11,p1/case-0007,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""shippingservice""]",660397,410624,13615,105,373.458431,[],True
+13,p1/case-0009,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",679652,512128,15846,110,398.268517,[],True
+15,p1/case-0001,quality_failure,1,,,,,,,,,,,
+17,p1/case-0012,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",711045,493440,22742,87,529.413278,[],True
+19,p1/case-0006,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""shippingservice"", ""cartservice""]",708088,501632,15681,84,435.126479,[],True
+21,p1/case-0005,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""paymentservice"", ""emailservice""]",729891,512256,14362,114,380.020211,[],True
+23,p1/case-0002,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""recommendationservice""]",595217,431872,16797,110,409.659713,[],True

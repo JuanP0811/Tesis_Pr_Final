@@ -1,0 +1,602 @@
+{
+  "snapshot_time": "2026-11-06T01:00:19.703594Z",
+  "namespace": "online-boutique",
+  "window": {
+    "start": "2026-11-06T00:00:17Z",
+    "t_inject": "2026-11-06T00:02:17Z",
+    "end": "2026-11-06T00:06:17Z",
+    "pre_seconds": 120,
+    "post_seconds": 240,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "pods": [
+    {
+      "pod": "adservice-7dd46d9b8d-h6nnk",
+      "service": "adservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.23",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:02Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/adservice-7dd46d9b8d"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:25:07Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "cartservice-7ffdf988dc-ssv9v",
+      "service": "cartservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.22",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:02Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/cartservice-7ffdf988dc"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:25:04Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "checkoutservice-57476b54bd-5vrs5",
+      "service": "checkoutservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.58",
+      "node": "docker-desktop",
+      "created": "2026-11-06T00:19:14Z",
+      "created_after_window_end": true,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/checkoutservice-57476b54bd"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-06T00:19:14Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.56",
+      "node": "docker-desktop",
+      "created": "2026-11-06T00:05:57Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/currencyservice-54c485654c"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-06T00:05:58Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "emailservice-66c94495b-ng5m6",
+      "service": "emailservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.46",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/emailservice-66c94495b"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T22:39:11Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "frontend-77ffb95f54-q6vbn",
+      "service": "frontend",
+      "phase": "Running",
+      "pod_ip": "10.1.0.43",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/frontend-77ffb95f54"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T22:39:11Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "paymentservice-54748fdc4-6tbhs",
+      "service": "paymentservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.47",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/paymentservice-54748fdc4"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T22:39:12Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "productcatalogservice-66fc56c74f-lzf45",
+      "service": "productcatalogservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.52",
+      "node": "docker-desktop",
+      "created": "2026-11-05T23:46:39Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/productcatalogservice-66fc56c74f"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T23:46:40Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "recommendationservice-5d48f77999-vqgf6",
+      "service": "recommendationservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.49",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:09Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/recommendationservice-5d48f77999"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T22:39:13Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "shippingservice-5454f646c8-vw9gc",
+      "service": "shippingservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.33",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:04Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/shippingservice-5454f646c8"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:26:05Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    }
+  ],
+  "pods_note": "Estado de pods = snapshot en snapshot_time (kubectl no guarda historial). Para el estado DENTRO de la ventana use metrics.json (kube-state-metrics con *_over_time).",
+  "events_grouped": [
+    {
+      "object_kind": "Deployment",
+      "object_name": "currencyservice",
+      "service": "currencyservice",
+      "reason": "ScalingReplicaSet",
+      "types": [
+        "Normal"
+      ],
+      "count": 7,
+      "first": "2026-11-05T22:39:08Z",
+      "last": "2026-11-06T00:06:09Z",
+      "messages_sample": [
+        "Scaled up replica set currencyservice-54c485654c from 0 to 1",
+        "Scaled down replica set currencyservice-54c485654c from 1 to 0",
+        "Scaled up replica set currencyservice-5cc6d46b5d from 0 to 1"
+      ],
+      "first_phase": null,
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "currencyservice-54c485654c",
+      "service": "currencyservice",
+      "reason": "SuccessfulDelete",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:02:11Z",
+      "last": "2026-11-06T00:02:11Z",
+      "messages_sample": [
+        "Deleted pod: currencyservice-54c485654c-vxlsq"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-vxlsq",
+      "service": "currencyservice",
+      "reason": "Killing",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:02:11Z",
+      "last": "2026-11-06T00:02:11Z",
+      "messages_sample": [
+        "Stopping container server"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Scheduled",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:02:17.210547Z",
+      "last": "2026-11-06T00:02:17.210547Z",
+      "messages_sample": [
+        "Successfully assigned online-boutique/currencyservice-5cc6d46b5d-6vj69 to docker-desktop"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "currencyservice-5cc6d46b5d",
+      "service": "currencyservice",
+      "reason": "SuccessfulCreate",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:02:17Z",
+      "last": "2026-11-06T00:02:17Z",
+      "messages_sample": [
+        "Created pod: currencyservice-5cc6d46b5d-6vj69"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Created",
+      "types": [
+        "Normal"
+      ],
+      "count": 6,
+      "first": "2026-11-06T00:02:17Z",
+      "last": "2026-11-06T00:05:28Z",
+      "messages_sample": [
+        "Container created"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Pulled",
+      "types": [
+        "Normal"
+      ],
+      "count": 6,
+      "first": "2026-11-06T00:02:17Z",
+      "last": "2026-11-06T00:05:28Z",
+      "messages_sample": [
+        "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.4\" already present on machine and can be accessed by the pod"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Started",
+      "types": [
+        "Normal"
+      ],
+      "count": 6,
+      "first": "2026-11-06T00:02:17Z",
+      "last": "2026-11-06T00:05:28Z",
+      "messages_sample": [
+        "Container started"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Unhealthy",
+      "types": [
+        "Warning"
+      ],
+      "count": 16,
+      "first": "2026-11-06T00:02:18Z",
+      "last": "2026-11-06T00:05:30Z",
+      "messages_sample": [
+        "Readiness probe failed: timeout: failed to connect service \"10.1.0.55:7000\" within 1s: context deadline exceeded",
+        "Liveness probe failed: timeout: failed to connect service \"10.1.0.55:7000\" within 1s: context deadline exceeded"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "BackOff",
+      "types": [
+        "Warning"
+      ],
+      "count": 9,
+      "first": "2026-11-06T00:02:25Z",
+      "last": "2026-11-06T00:05:32Z",
+      "messages_sample": [
+        "Back-off restarting failed container server in pod currencyservice-5cc6d46b5d-6vj69_online-boutique(2358251a-2f04-4888-b8f9-58e9dc07777c)"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-5cc6d46b5d-6vj69",
+      "service": "currencyservice",
+      "reason": "Killing",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:03:58Z",
+      "last": "2026-11-06T00:03:58Z",
+      "messages_sample": [
+        "Container server failed liveness probe, will be restarted"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "reason": "Scheduled",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:05:57.668158Z",
+      "last": "2026-11-06T00:05:57.668158Z",
+      "messages_sample": [
+        "Successfully assigned online-boutique/currencyservice-54c485654c-jhsqm to docker-desktop"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "currencyservice-54c485654c",
+      "service": "currencyservice",
+      "reason": "SuccessfulCreate",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:05:57Z",
+      "last": "2026-11-06T00:05:57Z",
+      "messages_sample": [
+        "Created pod: currencyservice-54c485654c-jhsqm"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "reason": "Created",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:05:58Z",
+      "last": "2026-11-06T00:05:58Z",
+      "messages_sample": [
+        "Container created"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "reason": "Pulled",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:05:58Z",
+      "last": "2026-11-06T00:05:58Z",
+      "messages_sample": [
+        "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.4\" already present on machine and can be accessed by the pod"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "reason": "Started",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:05:58Z",
+      "last": "2026-11-06T00:05:58Z",
+      "messages_sample": [
+        "Container started"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "currencyservice-54c485654c-jhsqm",
+      "service": "currencyservice",
+      "reason": "Unhealthy",
+      "types": [
+        "Warning"
+      ],
+      "count": 2,
+      "first": "2026-11-06T00:05:59Z",
+      "last": "2026-11-06T00:06:00Z",
+      "messages_sample": [
+        "Readiness probe failed: timeout: failed to connect service \"10.1.0.56:7000\" within 1s: context deadline exceeded"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "currencyservice-5cc6d46b5d",
+      "service": "currencyservice",
+      "reason": "SuccessfulDelete",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-06T00:06:09Z",
+      "last": "2026-11-06T00:06:09Z",
+      "messages_sample": [
+        "Deleted pod: currencyservice-5cc6d46b5d-6vj69"
+      ],
+      "first_phase": "POST",
+      "last_phase": "POST"
+    }
+  ],
+  "events_stats": {
+    "groups": 18,
+    "outside_window": 20,
+    "non_candidate": 0,
+    "events_ttl_seconds_assumed": 3600
+  }
+}

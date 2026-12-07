@@ -1,0 +1,27 @@
+[
+  {
+    "mode": "normal",
+    "command": [
+      "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\b0_campana\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "core/tests",
+      "-q"
+    ],
+    "returncode": 1,
+    "log": "campaign_pytest_normal.log"
+  },
+  {
+    "mode": "optimized",
+    "command": [
+      "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\b0_campana\\.venv\\Scripts\\python.exe",
+      "-O",
+      "-m",
+      "pytest",
+      "core/tests",
+      "-q"
+    ],
+    "returncode": 1,
+    "log": "campaign_pytest_optimized.log"
+  }
+]

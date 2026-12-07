@@ -1,0 +1,25 @@
+position,job,state,attempts,status,top1,top1_type,ranking,input_tokens,cached_input_tokens,output_tokens,tool_calls,seconds,forced_roles,usage_complete
+2,p1/case-0023,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""adservice""]",973788,783616,18692,90,441.103442,[],True
+4,p1/case-0026,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontendservice""]",526847,395520,13762,143,341.869678,[],True
+5,p1/case-0016,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""shippingservice""]",661903,476032,17087,109,402.546506,[],True
+8,p1/case-0019,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""shippingservice""]",550381,397952,13518,98,332.778634,[],True
+10,p1/case-0025,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontendservice""]",540577,383104,11381,73,305.415061,[],True
+12,p1/case-0024,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""recommendationservice""]",700719,554112,19512,85,444.539515,[],True
+13,p1/case-0027,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontend""]",840267,669184,18209,98,432.207314,[],True
+16,p1/case-0014,accepted,1,diagnosed,checkoutservice,cpu,"[""checkoutservice"", ""shippingservice"", ""cartservice""]",695560,515712,17320,148,416.283746,[],True
+17,p1/case-0034,accepted,1,diagnosed,productcatalogservice,network_delay,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",556502,398336,17638,94,410.543222,[],True
+20,p1/case-0015,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""shippingservice""]",633086,469120,18575,93,433.802869,[],True
+22,p1/case-0036,quality_failure,1,,,,,,,,,,,
+23,p1/case-0028,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""frontendservice"", ""recommendationservice""]",612173,436480,17916,97,445.733258,[],True
+26,p1/case-0021,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""currencyservice"", ""frontend""]",566353,393984,15582,139,389.966974,[],True
+27,p1/case-0031,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",597955,410880,17005,99,419.300118,[],True
+30,p1/case-0035,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""checkoutservice"", ""recommendationservice""]",898820,680576,17093,86,419.861169,[],True
+32,p1/case-0033,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""checkoutservice"", ""frontendservice""]",685836,477952,16598,93,409.237601,[],True
+34,p1/case-0030,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",627087,422656,18654,80,453.279056,[],True
+35,p1/case-0020,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""frontend""]",526951,329600,17240,91,418.046047,[],True
+38,p1/case-0029,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""frontend""]",585770,389120,14560,96,390.724982,[],True
+40,p1/case-0017,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""shippingservice"", ""cartservice""]",889503,629632,17021,90,437.548493,[],True
+41,p1/case-0013,quality_failure,1,,,,,,,,,,,
+43,p1/case-0022,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",1223178,1015424,20045,133,476.476174,[],True
+45,p1/case-0032,accepted,1,diagnosed,recommendationservice,unknown,"[""recommendationservice"", ""checkoutservice"", ""productcatalogservice""]",608155,457088,17667,96,428.582321,[],True
+48,p1/case-0018,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""paymentservice""]",569487,372736,13959,76,351.808461,[],True

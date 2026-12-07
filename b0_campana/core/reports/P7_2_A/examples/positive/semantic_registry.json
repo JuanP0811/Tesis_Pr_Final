@@ -1,0 +1,604 @@
+{
+  "entries": [
+    {
+      "entry_id": "entry-e08445864f599bd8390b2f3ba93881e77d11e91f3df48334cbe4db1559a0c222",
+      "kind": "comparability",
+      "payload": {
+        "key": "comparison-886fc6d3ca198c8ae22d5c2a1f5cfdae0430ef0be4f7fe6542e8561cf511edbd",
+        "population_basis": "captured_records",
+        "stable_aggregation": true,
+        "stable_filters": true,
+        "stable_population": true,
+        "stable_scale": true,
+        "stable_transform": true
+      },
+      "proof_refs": [
+        "proof-0e22497cddf4d5d0690368d09bc2ffa47b6d8bf08d3e48a3220ffa19bbc863bf"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-e63486fe0a4fbe8f8287c0eacf6301cf01a03441c93bf1190df5d39aea07a011",
+      "kind": "measurement",
+      "payload": {
+        "key": "comparison-886fc6d3ca198c8ae22d5c2a1f5cfdae0430ef0be4f7fe6542e8561cf511edbd",
+        "metric_kind": "duration",
+        "owner_kind": "service",
+        "ownership": "own",
+        "physical_status": "confirmed",
+        "physical_unit": "ms",
+        "purpose": "business"
+      },
+      "proof_refs": [
+        "proof-e81ef15821b0a139b3d138ebb8b12085a5bc29fedf735addbc7f28c3783bf34a"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-f15944a59abc9ab259b2b8aa4ed835932538e8eca541c8cc540ab3a4ba6a4126",
+      "kind": "comparability",
+      "payload": {
+        "key": "comparison-dd6f77a555394a698a4702058ce35107f6b66d983f3229c7c2936f48fcd3a1e3",
+        "population_basis": "captured_records",
+        "stable_aggregation": true,
+        "stable_filters": true,
+        "stable_population": true,
+        "stable_scale": true,
+        "stable_transform": true
+      },
+      "proof_refs": [
+        "proof-ca894101ddfab854a6d24de5cf820ecfe3d15e132373bf72c4fbf451ccf19e87"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-e2680dd0fed3c00a2d0785cf6e3924337d9825f3ed4aeb9a30a9d1af2f56abcc",
+      "kind": "measurement",
+      "payload": {
+        "key": "comparison-dd6f77a555394a698a4702058ce35107f6b66d983f3229c7c2936f48fcd3a1e3",
+        "metric_kind": "duration",
+        "owner_kind": "service",
+        "ownership": "remote",
+        "physical_status": "confirmed",
+        "physical_unit": "ms",
+        "purpose": "business"
+      },
+      "proof_refs": [
+        "proof-5089bfd6559ab0ed8e3d9b02480d7d447f1b2b59f5947c19bc11b18b81c0001c"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-70b1934e14777f0cea0c7f95764f466233e01826af5375512be98a7ff0f30e4f",
+      "kind": "comparability",
+      "payload": {
+        "key": "comparison-ad949a0e5bb9101435a2d09a05dcbb7eb880f6b8ecac4ba7d24754a0afa5e31b",
+        "population_basis": "captured_records",
+        "stable_aggregation": true,
+        "stable_filters": true,
+        "stable_population": true,
+        "stable_scale": true,
+        "stable_transform": true
+      },
+      "proof_refs": [
+        "proof-94a16f601ff282ff1600ca266f8cc88bb2fbb21caac28a2612fb8cbd0c13ed60"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-4b5b0e9edab8d3dd339702cb673a2610d47133d99423cac6ff1405c15c324a6c",
+      "kind": "measurement",
+      "payload": {
+        "key": "comparison-ad949a0e5bb9101435a2d09a05dcbb7eb880f6b8ecac4ba7d24754a0afa5e31b",
+        "metric_kind": "duration",
+        "owner_kind": "service",
+        "ownership": "remote",
+        "physical_status": "confirmed",
+        "physical_unit": "ms",
+        "purpose": "business"
+      },
+      "proof_refs": [
+        "proof-ca2918368029ebdcf37d13e44703f4bb92edd0356ffd68fea2d3bf374b1fefbd"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-4d09b5c8bdc8348f916e3704df5369c74c50dc2934c426e7a74095332d40f0ad",
+      "kind": "protocol",
+      "payload": {
+        "attribute": "statusCode",
+        "key": "comparison-ad949a0e5bb9101435a2d09a05dcbb7eb880f6b8ecac4ba7d24754a0afa5e31b",
+        "mapping": {
+          "0": "success",
+          "14": "communication_failure"
+        },
+        "perspective": "unknown",
+        "protocol": "grpc",
+        "purpose": "business",
+        "terminal": true
+      },
+      "proof_refs": [
+        "proof-9e9daaf9f204da5c497e415a168c1d0735db34cfcf36edf9a4cb2a7b86323347"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-abaaf4591337d742bdc79f985b1bb53052b829ad957541d2d7db44ff9a0a86cf",
+      "kind": "comparability",
+      "payload": {
+        "key": "comparison-4257a6d624160ec08a104390cec92ed441b665a34c0b6a104961b312ce43bb43",
+        "population_basis": "captured_records",
+        "stable_aggregation": true,
+        "stable_filters": true,
+        "stable_population": true,
+        "stable_scale": true,
+        "stable_transform": true
+      },
+      "proof_refs": [
+        "proof-f481f695775459ec7381e66e31b06607cbc06b6420818b395add725cc370e5a1"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-38e104b9734a22d84e8bfeb9df1815fa986956dd24cead34aba56066735413db",
+      "kind": "measurement",
+      "payload": {
+        "key": "comparison-4257a6d624160ec08a104390cec92ed441b665a34c0b6a104961b312ce43bb43",
+        "metric_kind": "duration",
+        "owner_kind": "service",
+        "ownership": "own",
+        "physical_status": "confirmed",
+        "physical_unit": "ms",
+        "purpose": "business"
+      },
+      "proof_refs": [
+        "proof-bd4f1d932c99bc17f9895a856fb6283bb0cfd43f39c80b8eec4da32dcc03f3a4"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-6c486b4e3eb8df4c9a786a35a84f425aba5a00cb337bf43fd5e6b7383100786a",
+      "kind": "protocol",
+      "payload": {
+        "attribute": "statusCode",
+        "key": "comparison-4257a6d624160ec08a104390cec92ed441b665a34c0b6a104961b312ce43bb43",
+        "mapping": {
+          "0": "success",
+          "14": "communication_failure"
+        },
+        "perspective": "unknown",
+        "protocol": "grpc",
+        "purpose": "business",
+        "terminal": true
+      },
+      "proof_refs": [
+        "proof-6fbbe5b3fd8633f87bfb9c3c7d09c538e895f3ba2ac49339457801ce51b7e5f6"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-a8dc5f2b17db3c37d086d651e8499e8cc21d87099ba36ba2561c7b81bd2450d4",
+      "kind": "comparability",
+      "payload": {
+        "key": "comparison-0113c527941eb7ffd1b87658857becf24ee1a59a3c2f9139e0215da8176b7065",
+        "population_basis": "captured_records",
+        "stable_aggregation": true,
+        "stable_filters": true,
+        "stable_population": true,
+        "stable_scale": true,
+        "stable_transform": true
+      },
+      "proof_refs": [
+        "proof-3193b0b9643527b018e885529494eaa7f062af694659dc92d2f5b944ec889f7f"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-aeb0398779f2f41af4d8595e6ff9fc121209cad2f10befa1bac135411d8deb5a",
+      "kind": "measurement",
+      "payload": {
+        "key": "comparison-0113c527941eb7ffd1b87658857becf24ee1a59a3c2f9139e0215da8176b7065",
+        "metric_kind": "duration",
+        "owner_kind": "service",
+        "ownership": "remote",
+        "physical_status": "confirmed",
+        "physical_unit": "ms",
+        "purpose": "business"
+      },
+      "proof_refs": [
+        "proof-e13623308428e551d755ae68c1e5960d47a7170134db8dfa24089293d678bbca"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-694d61811348dc166b18edbc12ef980a2da5f1ebe1c673394e4e201d1536a338",
+      "kind": "roles",
+      "payload": {
+        "column": "role",
+        "mapping": {
+          "CLIENT": "CLIENT",
+          "SERVER": "SERVER"
+        },
+        "source_alias": "src-b5ac69fc467c"
+      },
+      "proof_refs": [
+        "proof-f19e82a4e77172801c2167ac665051fd4e641e6d5886b1b1102cce8ba6c5b6af"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-7b9d0a4d3d64964f1b4c4386a0136ff97dd7500a88c76c7e5cbd3727d5bce6ce",
+      "kind": "dependency",
+      "payload": {
+        "level": 3,
+        "relation_fact_id": "fact-03f2bc484d68e79fd56e2ed2"
+      },
+      "proof_refs": [
+        "proof-69dd587eb5895b41a7be1ee6a5e463d6594c7895e69342bd1716cf8058f6dac2"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-9ba496bb7c6b74f66fcebc167161a7a10dcdab8b774add3633674bdbd07ed298",
+      "kind": "pairing",
+      "payload": {
+        "pair_key": "pair-group-0e7d4b04138e32c54b78e1f82f552ee19aadbcc58dfa44e5c2780f97cb86db64"
+      },
+      "proof_refs": [
+        "proof-e988f1871869c33f9f2610241ac8b5fcf6f5e492f45790ec3276aa6b5c10171f"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    },
+    {
+      "entry_id": "entry-1bcf5bd66fc116e35a5a9ed34743306456b57888ac2c718ac7d81f8f9a6fe797",
+      "kind": "dependency",
+      "payload": {
+        "level": 3,
+        "relation_fact_id": "fact-2ce8003cfe720b132098a067"
+      },
+      "proof_refs": [
+        "proof-b30c52d07c7f44450d6331d545cc6173db4f819710ba4dcff9444a308cd8b9a9"
+      ],
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      },
+      "status": "verified",
+      "version": "1.0.0"
+    }
+  ],
+  "proofs": [
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "e08445864f599bd8390b2f3ba93881e77d11e91f3df48334cbe4db1559a0c222",
+      "evidence_sha256": "c8a81bf0bdbd0c8f9c5db35f4f5b341e396e0d7baf09e77d98a44ebc9104506c",
+      "kind": "comparability",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-0e22497cddf4d5d0690368d09bc2ffa47b6d8bf08d3e48a3220ffa19bbc863bf",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "e63486fe0a4fbe8f8287c0eacf6301cf01a03441c93bf1190df5d39aea07a011",
+      "evidence_sha256": "6a5cb4412d40d512b19d750a6c40d72337d83bfa7315bee95819a011d5412b56",
+      "kind": "measurement",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-e81ef15821b0a139b3d138ebb8b12085a5bc29fedf735addbc7f28c3783bf34a",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "f15944a59abc9ab259b2b8aa4ed835932538e8eca541c8cc540ab3a4ba6a4126",
+      "evidence_sha256": "b6686edba5812a7798654aefcb0de000d78dfbef03ad7ec3bf31238dda48fc9d",
+      "kind": "comparability",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-ca894101ddfab854a6d24de5cf820ecfe3d15e132373bf72c4fbf451ccf19e87",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "e2680dd0fed3c00a2d0785cf6e3924337d9825f3ed4aeb9a30a9d1af2f56abcc",
+      "evidence_sha256": "34522eedb2a813e8fabccb1809e08a84c094fa8877ff8a90139debe3f371845f",
+      "kind": "measurement",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-5089bfd6559ab0ed8e3d9b02480d7d447f1b2b59f5947c19bc11b18b81c0001c",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "70b1934e14777f0cea0c7f95764f466233e01826af5375512be98a7ff0f30e4f",
+      "evidence_sha256": "34076995e31cbd1d9211ef9beb4421d57cd565775e4b9535fe2e55423d595536",
+      "kind": "comparability",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-94a16f601ff282ff1600ca266f8cc88bb2fbb21caac28a2612fb8cbd0c13ed60",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "4b5b0e9edab8d3dd339702cb673a2610d47133d99423cac6ff1405c15c324a6c",
+      "evidence_sha256": "5ad9753fabab4e4e02eb57a3087857b0d6594d887aaad9e0b5c76217718e1155",
+      "kind": "measurement",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-ca2918368029ebdcf37d13e44703f4bb92edd0356ffd68fea2d3bf374b1fefbd",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "4d09b5c8bdc8348f916e3704df5369c74c50dc2934c426e7a74095332d40f0ad",
+      "evidence_sha256": "fe4f43949860714a009225b2dd353c643c5d8ea8c1bde6aa9541f3e5b6b80b99",
+      "kind": "protocol",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-9e9daaf9f204da5c497e415a168c1d0735db34cfcf36edf9a4cb2a7b86323347",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "abaaf4591337d742bdc79f985b1bb53052b829ad957541d2d7db44ff9a0a86cf",
+      "evidence_sha256": "b901b1d24f68ed6b02eda74879c14f18f6d03e64810f4613713292e406134916",
+      "kind": "comparability",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-f481f695775459ec7381e66e31b06607cbc06b6420818b395add725cc370e5a1",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "38e104b9734a22d84e8bfeb9df1815fa986956dd24cead34aba56066735413db",
+      "evidence_sha256": "17a0580056c9487b2e8b82df6269b2aa2a86b2d856d335b482861b780045a9c5",
+      "kind": "measurement",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-bd4f1d932c99bc17f9895a856fb6283bb0cfd43f39c80b8eec4da32dcc03f3a4",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "6c486b4e3eb8df4c9a786a35a84f425aba5a00cb337bf43fd5e6b7383100786a",
+      "evidence_sha256": "99ef0fa860dce7d92ec5c115deb6a9ff568f75b9aa681f60d257c6f963a47310",
+      "kind": "protocol",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-6fbbe5b3fd8633f87bfb9c3c7d09c538e895f3ba2ac49339457801ce51b7e5f6",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "a8dc5f2b17db3c37d086d651e8499e8cc21d87099ba36ba2561c7b81bd2450d4",
+      "evidence_sha256": "dcf70af520ac8a2210d2264019a80d8a87d20b8c2723288a7bf562e2aca722d4",
+      "kind": "comparability",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-3193b0b9643527b018e885529494eaa7f062af694659dc92d2f5b944ec889f7f",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "aeb0398779f2f41af4d8595e6ff9fc121209cad2f10befa1bac135411d8deb5a",
+      "evidence_sha256": "a6d482a276ec8765c5a2361b46e9b888444d709a497ae5b606f14f510ba0d7cc",
+      "kind": "measurement",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-e13623308428e551d755ae68c1e5960d47a7170134db8dfa24089293d678bbca",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "694d61811348dc166b18edbc12ef980a2da5f1ebe1c673394e4e201d1536a338",
+      "evidence_sha256": "d235ac9661b9e3974734c24ea4bdff834edc6de9451fdc5101a856aee4ba7635",
+      "kind": "roles",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-f19e82a4e77172801c2167ac665051fd4e641e6d5886b1b1102cce8ba6c5b6af",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "7b9d0a4d3d64964f1b4c4386a0136ff97dd7500a88c76c7e5cbd3727d5bce6ce",
+      "evidence_sha256": "fb4a5c66d7ccc9968505771ed7aa81ff00e3bd3e4b2cb591def50c0481378ced",
+      "kind": "dependency",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-69dd587eb5895b41a7be1ee6a5e463d6594c7895e69342bd1716cf8058f6dac2",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "9ba496bb7c6b74f66fcebc167161a7a10dcdab8b774add3633674bdbd07ed298",
+      "evidence_sha256": "d6f5687f2cda7ad89b80da07b9429da2b9d2dcee136343fa30e6d5bcbd34b657",
+      "kind": "pairing",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-e988f1871869c33f9f2610241ac8b5fcf6f5e492f45790ec3276aa6b5c10171f",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    },
+    {
+      "basis": "Synthetic instrumentation contract, fixed by fixture construction, not a cause label.",
+      "claim_sha256": "1bcf5bd66fc116e35a5a9ed34743306456b57888ac2c718ac7d81f8f9a6fe797",
+      "evidence_sha256": "b32aaaddcf309045de64570d3e2c15a91c1e40f98316f6a16ffe9dddc4a09a25",
+      "kind": "dependency",
+      "origin": "synthetic_fixture",
+      "proof_id": "proof-b30c52d07c7f44450d6331d545cc6173db4f819710ba4dcff9444a308cd8b9a9",
+      "scope": {
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "source_aliases": [
+          "src-b5ac69fc467c"
+        ]
+      }
+    }
+  ],
+  "registry_version": "1.0.0"
+}

@@ -1,0 +1,121 @@
+{
+  "config_version": "1.0.0",
+  "profiles": [
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-LA",
+      "parameters": {
+        "coverage_basis": "documented_population",
+        "direction": "increase",
+        "min_relative_effect": 0.5,
+        "min_standardized_effect": 2.0,
+        "min_valid_fraction": 1.0,
+        "min_valid_samples": 2,
+        "reference_guard": "native_only",
+        "statistic": "mean"
+      },
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "native-change",
+      "variant": "N"
+    },
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-CF",
+      "parameters": {
+        "coverage_basis": "documented_population",
+        "min_valid_fraction": 1.0,
+        "min_valid_samples": 2
+      },
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "functional-record",
+      "variant": "E"
+    },
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-IM",
+      "parameters": {},
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "parent-child-context",
+      "variant": "C"
+    },
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-PS",
+      "parameters": {
+        "coverage_basis": "documented_population",
+        "direction": "increase",
+        "equivalence_tolerance": 0.0,
+        "min_paired_fraction": 1.0,
+        "min_relative_effect": 0.5,
+        "min_standardized_effect": 2.0,
+        "min_valid_fraction": 1.0,
+        "min_valid_samples": 2,
+        "pairing_coverage_scope": "source_phase",
+        "reference_guard": "native_only",
+        "statistic": "mean"
+      },
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "paired-perspectives",
+      "variant": "client_change_server_equivalent"
+    },
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-HC",
+      "parameters": {
+        "coverage_basis": "documented_population",
+        "hypothesis_id": "captured-tail-increase",
+        "min_valid_fraction": 1.0,
+        "min_valid_samples": 2,
+        "predicate": {
+          "left": {
+            "slot": "post",
+            "statistic": "p90"
+          },
+          "op": "le",
+          "right": {
+            "slot": "pre",
+            "statistic": "p90"
+          }
+        },
+        "premise_id": "tail-change",
+        "require_physical_unit": false
+      },
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "scoped-tail-refutation",
+      "variant": "refutation"
+    },
+    {
+      "approval_status": "fixture_defined",
+      "depends_on": [],
+      "enabled": true,
+      "family": "R-QA",
+      "parameters": {
+        "dimensions": [
+          "availability",
+          "input_quality",
+          "rule_eligibility"
+        ]
+      },
+      "profile_version": "1.0.0",
+      "required": true,
+      "rule_id": "scope-quality",
+      "variant": "scope"
+    }
+  ],
+  "purpose": "synthetic_only"
+}

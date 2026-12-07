@@ -1,0 +1,156 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0019-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0019",
+  "case_id": "case-0019",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 151936,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-ed353d81",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-d1259240",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-fd178c42",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-9943563f",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-711cc9a1",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-2f9d4c26",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-45e779e0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-d04860b6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-a7e137a6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La latencia propia de checkoutservice aumenta marcadamente entre PRE y POST, y PlaceOrder también se alarga dentro del servicio. Varias llamadas salientes del checkout muestran p90 muy elevado mientras las perspectivas servidor disponibles de sus destinos se mantienen estables y sin errores; esto favorece una demora en el camino de las llamadas, pero no demuestra su mecanismo ni descarta por completo un problema interno de checkoutservice.",
+        "cartservice y shippingservice no emiten spans propios en este conjunto. Sus llamadas aparecen lentas desde checkoutservice, pero sus métricas agregadas de latencia no presentan un cambio comparable; por ello son alternativas débiles y no se puede separar el tiempo de servicio del tiempo de red para esas llamadas.",
+        "No se recolectó estado de Kubernetes; las métricas agregadas no informan reinicios, terminaciones ni límites de recursos."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato principal: su latencia propia sube con fuerza y la duración servidor de PlaceOrder se dispara. A la vez, varias llamadas salientes se alargan desde el cliente mientras la duración dentro de destinos trazados permanece casi estable y sus estados siguen en éxito. El patrón es más compatible con network_delay en las llamadas de salida que con una familia de recursos demostrada; el origen exacto sigue incierto.",
+          "confidence": 0.72,
+          "evidence_ids": [
+            "EV-ed353d81",
+            "EV-d1259240",
+            "EV-fd178c42",
+            "EV-9943563f",
+            "EV-711cc9a1"
+          ],
+          "failure_type": "network_delay",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "cartservice es una alternativa débil porque la llamada EmptyCart observada desde checkoutservice tiene una demora p90 marcada. Sin embargo, su métrica propia de latencia apenas cambia, así que la evidencia no localiza la demora dentro de cartservice.",
+          "confidence": 0.17,
+          "evidence_ids": [
+            "EV-2f9d4c26",
+            "EV-45e779e0"
+          ],
+          "failure_type": "unknown",
+          "service": "cartservice"
+        },
+        {
+          "causal_explanation": "shippingservice es otra alternativa débil: la llamada GetQuote vista desde checkoutservice presenta un p90 muy elevado, pero la latencia agregada propia de shippingservice se mantiene estable. Como no hay spans servidor de ese destino, no se puede confirmar que el servicio sea el origen.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-d04860b6",
+            "EV-a7e137a6"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 203676,
+    "output_tokens": 5862,
+    "ranking": [
+      "checkoutservice",
+      "cartservice",
+      "shippingservice"
+    ],
+    "seconds": 152.93799999999464,
+    "status": "diagnosed",
+    "tool_calls": 74,
+    "top1": "checkoutservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

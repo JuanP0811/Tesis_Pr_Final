@@ -1,0 +1,12 @@
+{
+  "extends": "piloto_mistral_600k.json",
+  "model_id": "gemini-3.5-flash-lite",
+  "parameters_remove": ["seed", "chat_template_kwargs"],
+  "http": {
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "key_env": "GEMINI_API_KEY",
+    "output_limit_parameter": "max_tokens",
+    "allowed_parameters": ["temperature", "top_p"],
+    "preserve_tool_call_fields": ["extra_content"]
+  }
+}

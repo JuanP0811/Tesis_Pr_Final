@@ -1,0 +1,7 @@
+{
+  "extends": "piloto_mistral.json",
+  "request_timeout_floor_seconds": 240,
+  "request_timeout_cap_seconds": 900,
+  "budget": {"llm_calls": 120, "tool_calls": 200, "tokens": 600000, "seconds": 36000},
+  "batch_limits": {"max_total_tokens": 800000, "max_total_llm_calls": 200, "max_total_seconds": 60000}
+}

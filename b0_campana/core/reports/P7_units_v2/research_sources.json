@@ -1,0 +1,42 @@
+[
+  {
+    "id": "author_repositories_page_1",
+    "url": "https://api.github.com/users/phamquiluan/repos?per_page=100&page=1",
+    "path": "sources/author_repositories_page_1.json",
+    "sha256": "a7511d9663032626f4acd149cf618bbed62b4622c306b9f21027d06eb60d174e",
+    "bytes": 252683,
+    "status": "retrieved",
+    "recovered_from_partial_attempt": true,
+    "snapshot_mtime_utc": "2026-10-25T22:38:34.442339+00:00"
+  },
+  {
+    "id": "rcaeval_tree_www25",
+    "url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/www25?recursive=1",
+    "resolved_url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/www25?recursive=1",
+    "path": "sources/rcaeval_tree_www25.json",
+    "sha256": "28d718fa0ffcf804ddc9db809b3abb03c21e9611ab0daca2f9548bbc590ee307",
+    "bytes": 28898,
+    "retrieved_utc": "2026-10-25T22:38:50.622292+00:00",
+    "status": "retrieved"
+  },
+  {
+    "id": "rcaeval_tree_ase24",
+    "url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/ase24?recursive=1",
+    "resolved_url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/ase24?recursive=1",
+    "path": "sources/rcaeval_tree_ase24.json",
+    "sha256": "b5010e5b8af6012daad33419a30de6da6cbd74e96122e9fbd257d10378c5c385",
+    "bytes": 38391,
+    "retrieved_utc": "2026-10-25T22:38:51.174714+00:00",
+    "status": "retrieved"
+  },
+  {
+    "id": "rcaeval_tree_fse26",
+    "url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/fse26?recursive=1",
+    "resolved_url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/fse26?recursive=1",
+    "path": "sources/rcaeval_tree_fse26.json",
+    "sha256": "82f42e9fc8bd258e08b73a4af45bb2a3c49e24b4100057a32dd538cb1873ae12",
+    "bytes": 32392,
+    "retrieved_utc": "2026-10-25T22:38:51.633271+00:00",
+    "status": "retrieved"
+  }
+]

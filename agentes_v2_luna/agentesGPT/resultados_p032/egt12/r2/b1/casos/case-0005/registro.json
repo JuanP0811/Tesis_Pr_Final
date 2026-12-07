@@ -1,0 +1,148 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_egt12_r2\\runs\\b1-case-0005-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0005",
+  "case_id": "case-0005",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 181504,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-2e3980d3",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-e460ba63",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d4e3727b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-922b542c",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-391f0dfb",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-4dae5b02",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-931cb75b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-eaf5859e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La hipótesis principal es una demora en las llamadas salientes de checkoutservice: la duración cliente hacia varios destinos aumenta bruscamente, mientras que la duración dentro de currencyservice se mantiene casi igual y las llamadas registradas conservan estado exitoso. PlaceOrder también presenta una fuerte subida de duración en POST.",
+        "Las trazas cliente incluyen red, colas y tiempo en destino; por sí solas no identifican cuál de esos componentes introduce la demora. La similitud de las demoras en varias dependencias localiza el impacto en el camino de llamadas de checkoutservice, pero no demuestra el mecanismo ni descarta una causa local en ese servicio.",
+        "shippingservice y emailservice muestran cambios en la cola alta de latencia propia, pero las señales disponibles no establecen que sean el origen común. No hay estado de Kubernetes ni métricas de red; las métricas de recursos no aportan por sí solas evidencia suficiente para atribuir CPU, memoria, OOM o reinicios."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato más sustentado: PlaceOrder se vuelve mucho más lento y varias de sus llamadas salientes muestran aumentos grandes de duración cliente. La duración servidor de currencyservice permanece estable, lo que favorece una demora en el trayecto cliente o en la espera de llamadas de checkoutservice frente a una degradación interna de ese destino. No se puede precisar más el mecanismo.",
+          "confidence": 0.76,
+          "evidence_ids": [
+            "EV-2e3980d3",
+            "EV-e460ba63",
+            "EV-d4e3727b",
+            "EV-922b542c"
+          ],
+          "failure_type": "network_delay",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "shippingservice es una alternativa menos probable: su latencia-90 aumenta y la llamada ShipOrder desde checkoutservice también aparece muy demorada. Sin embargo, esa operación no tiene una perspectiva servidor emparejada que permita determinar si el aumento ocurre dentro del servicio o en el trayecto.",
+          "confidence": 0.13,
+          "evidence_ids": [
+            "EV-391f0dfb",
+            "EV-4dae5b02"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "emailservice es otra alternativa débil porque su métrica de latencia-90 aumenta. En cambio, el span servidor de SendOrderConfirmation permanece prácticamente igual entre ventanas, por lo que la evidencia disponible no lo señala como origen interno de la demora.",
+          "confidence": 0.07,
+          "evidence_ids": [
+            "EV-931cb75b",
+            "EV-eaf5859e"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 245130,
+    "output_tokens": 3898,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "emailservice"
+    ],
+    "seconds": 83.51500000001397,
+    "status": "diagnosed",
+    "tool_calls": 51,
+    "top1": "checkoutservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

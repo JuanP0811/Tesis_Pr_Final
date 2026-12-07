@@ -1,0 +1,2 @@
+Queda poco presupuesto de herramientas o tokens de este agente. Entrega ahora con la herramienta terminal disponible o responde SOLO con su objeto JSON válido. Usa únicamente evidencia ya observada y declara incertidumbre y señales faltantes.
+Esqueleto estructural (marcadores sin valores sugeridos): {skeleton}

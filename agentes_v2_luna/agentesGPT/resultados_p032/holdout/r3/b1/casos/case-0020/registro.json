@@ -1,0 +1,147 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0020-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0020",
+  "case_id": "case-0020",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 126720,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-f734094c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fbcd10d3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-6d903853",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-ae01b959",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-5665abc2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-1729e9e4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-6ed04000",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-5f30f054",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el servicio con mayor sustento: su latencia p90 de aplicación aumenta de 0.2275 a 8 y el tiempo p90 del span servidor PlaceOrder sube de aproximadamente 126 mil a 3.82 millones. A la vez, los spans cliente desde checkoutservice hacia varios destinos se alargan mucho, mientras los tiempos servidor de currencyservice y paymentservice permanecen estables o disminuyen. Esto señala a checkoutservice como principal candidato, pero no determina si el mecanismo es interno, espera o red.",
+        "emailservice y paymentservice son alternativas débiles: sus llamadas cliente desde checkoutservice empeoran, pero sus tiempos servidor cambian poco o bajan. No hay señal suficiente para atribuirles el origen.",
+        "Las unidades de métricas y trazas no están certificadas. No se recolectó estado Kubernetes, reinicios ni motivos de terminación; por ello no se puede sustentar OOMKilled o CrashLoopBackOff. Las señales disponibles tampoco establecen una familia de fallo ni prueban una causa de red."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia propia de checkoutservice y la duración servidor de PlaceOrder aumentan marcadamente. Las llamadas cliente salientes también se alargan frente a destinos cuyo tiempo servidor permanece estable, por lo que checkoutservice es el origen más probable del deterioro observado; los datos no identifican el mecanismo.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-f734094c",
+            "EV-fbcd10d3",
+            "EV-6d903853",
+            "EV-ae01b959"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Las llamadas cliente desde checkoutservice a emailservice se alargan y el tiempo servidor de emailservice aumenta ligeramente. El cambio servidor es pequeño frente al aumento cliente, así que emailservice queda como alternativa menos sustentada.",
+          "confidence": 0.19,
+          "evidence_ids": [
+            "EV-5665abc2",
+            "EV-1729e9e4"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "La duración cliente de Charge desde checkoutservice aumenta, aunque el tiempo servidor de paymentservice se mantiene estable o baja. Es una alternativa plausible por la llamada afectada, con poco sustento como origen.",
+          "confidence": 0.14,
+          "evidence_ids": [
+            "EV-6ed04000",
+            "EV-5f30f054"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 182216,
+    "output_tokens": 3866,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "paymentservice"
+    ],
+    "seconds": 83.39100000000326,
+    "status": "diagnosed",
+    "tool_calls": 70,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

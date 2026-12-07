@@ -1,0 +1,143 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0015-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0015",
+  "case_id": "case-0015",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 156160,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-dad442f6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-53cddf2a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-dc6b2a79",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-dcc07edd",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-d659abb9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-c32b966c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-862ded22",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-6836d8ea",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice presenta cambios propios marcados de CPU, memoria y latencia, además de mayor duración dentro del servicio al atender PlaceOrder; esto lo distingue como origen más probable. Sin embargo, las unidades de métricas no están certificadas y estos cambios no determinan por sí solos una familia de fallo.",
+        "Las duraciones de cliente hacia paymentservice y emailservice incluyen red, colas y ejecución en el destino. Sus duraciones servidor cambian poco, así que no se puede atribuir con certeza el aumento de latencia de esas llamadas a los destinos ni distinguir retraso de red de espera en checkoutservice.",
+        "No hay estado de Kubernetes, límites de recursos ni señales de terminación o reinicio; no se puede establecer OOMKilled ni CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato mejor sustentado: su CPU y memoria aumentan marcadamente frente a PRE, su latencia-90 también crece y la duración servidor de PlaceOrder aumenta mucho. El volumen de solicitudes de checkout se mantiene aproximadamente estable. Las duraciones servidor de sus dependencias cambian poco, lo que favorece un origen en checkoutservice, aunque no demuestra el mecanismo.",
+          "confidence": 0.87,
+          "evidence_ids": [
+            "EV-dad442f6",
+            "EV-53cddf2a",
+            "EV-dc6b2a79",
+            "EV-dcc07edd"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa menos sustentada: la duración cliente de Charge aumenta mucho y la duración dentro de paymentservice sube ligeramente. La métrica de latencia propia también aumenta algo, pero CPU y memoria no muestran un aumento comparable al de checkoutservice; la perspectiva cliente no separa el destino de la red y las colas.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-d659abb9",
+            "EV-c32b966c"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: la duración cliente de SendOrderConfirmation aumenta, sobre todo en p90, pero el tiempo servidor dentro de emailservice permanece parecido. Esto deja abierta una contribución del destino, la red o la espera en checkoutservice, sin localizarla en emailservice.",
+          "confidence": 0.11,
+          "evidence_ids": [
+            "EV-862ded22",
+            "EV-6836d8ea"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 201234,
+    "output_tokens": 4458,
+    "ranking": [
+      "checkoutservice",
+      "paymentservice",
+      "emailservice"
+    ],
+    "seconds": 92.96899999999732,
+    "status": "diagnosed",
+    "tool_calls": 31,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

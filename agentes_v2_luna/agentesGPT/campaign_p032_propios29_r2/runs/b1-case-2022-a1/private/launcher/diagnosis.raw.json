@@ -1,0 +1,88 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-31d5ff43",
+      "inference_level": "inferred",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-a6f66378",
+      "inference_level": "inferred",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization", "exclusion"],
+      "evidence_id": "EV-4af8e6bb",
+      "inference_level": "inferred",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["context", "fault_identification"],
+      "evidence_id": "EV-57bf53c7",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-83a628f4",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-d59036e8",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-32a3a4f5",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-822842c3",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-2a259ca8",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    }
+  ],
+  "limitations": [
+    "Las llamadas de frontend y checkoutservice a currencyservice muestran un gran aumento de latencia POST, mientras que la traza raíz de procesamiento de Convert en currencyservice permanece rápida. Esto apunta a demora en la ruta hacia el servicio o en su respuesta observada por los clientes, pero los agregados no separan ambas posibilidades.",
+    "La fotografía Kubernetes registra timeouts de probes de currencyservice, aunque el grupo de eventos empieza antes de PRE y termina después de POST; no establece cuándo aumentó su frecuencia.",
+    "La latencia elevada de checkoutservice y de la llamada checkoutservice→cartservice puede ser propagación o una causa adicional. cartservice no tiene trazas disponibles para contrastar su procesamiento interno.",
+    "Las métricas de CPU de currencyservice bajan ligeramente entre ventanas y su memoria aumenta modestamente; estas señales no sostienen una atribución a CPU o memoria. La fuente no mide tráfico ni pérdidas de red."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "currencyservice es el candidato principal: dos llamadores distintos presentan fuertes aumentos POST de latencia en sus llamadas al servicio, pero la traza raíz de Convert muestra procesamiento local rápido. Los timeouts de probes aportan contexto compatible con problemas de respuesta, aunque su intervalo cruza ambas ventanas. La familia más sustentada es network_delay, con incertidumbre sobre si ocurre en el servicio o en la ruta.",
+      "confidence": 0.8,
+      "evidence_ids": ["EV-31d5ff43", "EV-a6f66378", "EV-4af8e6bb", "EV-57bf53c7", "EV-32a3a4f5", "EV-822842c3", "EV-2a259ca8"],
+      "failure_type": "network_delay",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "checkoutservice registra un aumento marcado de latencia en PlaceOrder y puede ser un origen alternativo. Sin embargo, las llamadas salientes lentas a currencyservice y cartservice también permiten explicar esa latencia como propagación; las señales no identifican un fallo propio del servicio.",
+      "confidence": 0.25,
+      "evidence_ids": ["EV-83a628f4", "EV-a6f66378", "EV-d59036e8"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "La llamada checkoutservice→cartservice tiene un aumento extremo de p90, lo que deja a cartservice como alternativa plausible. La llamada frontend→cartservice no presenta el mismo cambio y no hay trazas de cartservice para distinguir latencia interna de demora específica de esa ruta.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-d59036e8"],
+      "failure_type": "unknown",
+      "service": "cartservice"
+    }
+  ],
+  "status": "diagnosed"
+}

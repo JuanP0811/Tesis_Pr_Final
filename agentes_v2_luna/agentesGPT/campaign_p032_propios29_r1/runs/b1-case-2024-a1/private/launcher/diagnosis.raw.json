@@ -1,0 +1,92 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-b288fa71",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-3256b20a",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-4fbb29ea",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-05a44a9f",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-0de92462",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-4d3423a9",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-c745c9e7",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "impact"],
+      "evidence_id": "EV-255ca640",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "Productcatalogservice es el foco más probable: varias llamadas desde frontend y checkoutservice muestran grandes aumentos de latencia POST, y se registraron fallos de probes dentro de POST. Esto localiza el servicio afectado, pero las trazas agregadas no permiten distinguir demora interna de demora de red.",
+    "Las métricas de CPU y memoria de productcatalogservice no aumentaron entre PRE y POST; no sustentan una atribución a CPU o memoria. Los eventos de Kubernetes son una fotografía posterior, aunque sus fallos de probes ocurrieron durante POST.",
+    "La latencia de PlaceOrder en checkoutservice puede ser propagación de la demora de productcatalogservice. Frontend también muestra efectos en llamadas al catálogo, por lo que su señal no identifica por sí sola el origen."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Las llamadas de frontend y checkoutservice a productcatalogservice presentan grandes aumentos de p90 en POST; además, Kubernetes registró fallos de probes de ese servicio durante POST. Las señales apuntan a productcatalogservice como el foco más probable, pero no establecen si la demora es interna o de red.",
+      "confidence": 0.82,
+      "evidence_ids": [
+        "EV-b288fa71",
+        "EV-3256b20a",
+        "EV-4fbb29ea",
+        "EV-05a44a9f",
+        "EV-0de92462",
+        "EV-4d3423a9"
+      ],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "PlaceOrder desde frontend tuvo mayor p90 y un error en POST, así que checkoutservice es una alternativa plausible. Sin embargo, checkoutservice también llama a productcatalogservice, cuyas demoras observadas ofrecen una explicación de propagación; sus señales propias no identifican un fallo causal.",
+      "confidence": 0.13,
+      "evidence_ids": [
+        "EV-c745c9e7"
+      ],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "Frontend observa latencia elevada en PlaceOrder y en llamadas al catálogo, por lo que podría parecer un origen alternativo. Las señales de llamadas compartidas a productcatalogservice hacen más plausible que frontend esté reportando efectos.",
+      "confidence": 0.05,
+      "evidence_ids": [
+        "EV-255ca640"
+      ],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "status": "diagnosed"
+}

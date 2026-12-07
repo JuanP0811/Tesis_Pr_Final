@@ -1,0 +1,159 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0033-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0033",
+  "case_id": "case-0033",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 167552,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-d362f6c2",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-84e2e8ab",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-28cd3192",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-4d4dbb92",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-a949f3f2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-d442bc30",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-b073f4b0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-41a97f72",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-22576d34",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La mayor señal localizadora es la duración cliente de llamadas a productcatalogservice, que aumenta marcadamente desde varios llamadores, mientras su duración servidor permanece casi estable. Esto sitúa el retraso en el trayecto o antes de la ejecución medida en el destino, pero no demuestra que la causa esté dentro de productcatalogservice ni identifica el punto de red.",
+        "La latencia agregada de productcatalogservice también aumenta y su workload disminuye, pero las unidades no están certificadas y faltan logs de ese servicio. Las señales no permiten separar con certeza retraso de red, espera en el llamador u otra causa fuera del span servidor.",
+        "Los estados de las llamadas citadas son exitosos; no hay señal positiva suficiente para clasificar pérdida de red. No se recolectaron datos de Kubernetes, límites de recursos, reinicios ni terminaciones, por lo que no se pueden evaluar esas causas ni excluir saturación con certeza."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las llamadas a productcatalogservice desde frontendservice y checkoutservice muestran un gran aumento en duración cliente, mientras el tiempo servidor del catálogo apenas cambia. La latencia agregada del catálogo también sube. Es el destino común con mayor sustento para localizar el origen del retraso, aunque la evidencia no distingue un problema del servicio de uno en la red o en la espera previa.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-d362f6c2",
+            "EV-84e2e8ab",
+            "EV-28cd3192",
+            "EV-4d4dbb92",
+            "EV-a949f3f2",
+            "EV-d442bc30",
+            "EV-b073f4b0"
+          ],
+          "failure_type": "network_delay",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "recommendationservice presenta una duración servidor elevada y su llamada cliente a productcatalogservice también se alarga. Puede explicar parte de la latencia propagada al frontend, aunque la llamada al catálogo sugiere que recommendationservice podría estar esperando un retraso aguas abajo.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-41a97f72"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "checkoutservice muestra un aumento en latencia agregada y su llamada cliente al catálogo se alarga, pero el tiempo servidor del catálogo para esa llamada permanece casi estable. Esto encaja mejor con impacto propagado que con evidencia propia suficiente para localizar allí la causa.",
+          "confidence": 0.1,
+          "evidence_ids": [
+            "EV-22576d34",
+            "EV-4d4dbb92"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 282382,
+    "output_tokens": 3568,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 82.43799999999464,
+    "status": "diagnosed",
+    "tool_calls": 37,
+    "top1": "productcatalogservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

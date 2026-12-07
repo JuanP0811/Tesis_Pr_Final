@@ -1,0 +1,127 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-79ea431a",
+      "inference_level": "direct",
+      "suspected_fault": "crash_loop"
+    },
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-e2227d2f",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-f1635568",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-d9686a61",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-53e05c61",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-58b18dfe",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-2378e155",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-f83240b4",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-b4ff41f6",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice es el candidato con mayor sustento: sus logs muestran panics POST por falta de SHIPPING_SERVICE_ADDR y Kubernetes registra BackOff, reinicios y fallos de readiness. Las señales sostienen una falla de inicio/reinicio, pero no demuestran qué provocó el cambio de despliegue ni una causa más profunda.",
+    "Los errores de PlaceOrder y de frontend son síntomas de la llamada fallida. La caída pronunciada de latencia de PlaceOrder y los errores de conexión rechazada son compatibles con checkoutservice no disponible; los agregados no descartan una contribución de red.",
+    "Las trazas de checkoutservice dejan de mostrar llamadas salientes y checks de salud en POST. Esos ceros no demuestran que sus dependencias estuvieran fallando.",
+    "La fotografía de Kubernetes es posterior a las ventanas y los agregados de trazas no incluyen spans individuales. No permiten determinar la secuencia causal completa.",
+    "shippingservice aparece en llamadas PRE desde checkoutservice, pero los registros citados no muestran una falla propia de shippingservice. Su posición en el ranking es una alternativa muy débil vinculada al nombre de la variable faltante."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "checkoutservice es el origen más probable: en POST registra cinco panics de inicio por la variable SHIPPING_SERVICE_ADDR ausente; Kubernetes observa repetidos BackOff, reinicios y readiness fallida, mientras frontend registra rechazos de conexión al llamar a checkoutservice. El patrón respalda crash_loop, aunque no establece por qué faltaba la variable.",
+      "confidence": 0.96,
+      "evidence_ids": ["EV-79ea431a", "EV-e2227d2f", "EV-f1635568", "EV-53e05c61", "EV-58b18dfe", "EV-7036d1e9", "EV-9ba70ab7", "EV-00274daa", "EV-73026a63"],
+      "failure_type": "crash_loop",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa débil porque sus solicitudes raíz incluyen 29 errores POST y sus logs muestran fallos al completar pedidos. Sin embargo, los errores se producen al llamar a checkoutservice, sus latencias no empeoran y la evidencia no localiza una falla propia de frontend.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-d9686a61", "EV-53e05c61", "EV-f1635568"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "shippingservice es una alternativa remota porque el error de inicio de checkoutservice nombra SHIPPING_SERVICE_ADDR y las llamadas a shippingservice desde checkoutservice desaparecen en POST. Los registros citados no muestran una señal propia de falla de shippingservice y el cese de llamadas puede explicarse por checkoutservice detenido.",
+      "confidence": 0.04,
+      "evidence_ids": ["EV-f83240b4", "EV-b4ff41f6", "EV-e2227d2f"],
+      "failure_type": "unknown",
+      "service": "shippingservice"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "Las métricas muestran reinicios en POST, terminación Error con código 2 y espera del contenedor; el cambio de pod limita la comparación entre ventanas.",
+      "role": "metrics",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "El servicio registra cinco panics POST de arranque por falta de SHIPPING_SERVICE_ADDR, ausentes en PRE; esto apoya un fallo propio de inicio.",
+      "role": "logs",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Los errores de frontend aparecen al completar pedidos contra checkoutservice y son compatibles con el rechazo de conexión al destino. Se conserva solo como alternativa débil, porque la evidencia no localiza una falla propia del frontend.",
+      "role": "logs",
+      "service": "frontend",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Las llamadas PlaceOrder fallan en POST y desaparecen los spans raíz de salud y las llamadas salientes de checkoutservice; estas señales hacen de checkoutservice el extremo más probable, pero no separan por completo el servicio de la red.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Las solicitudes raíz de frontend acumulan errores y las llamadas PlaceOrder fallan; la evidencia indica síntomas en llamadas a checkoutservice y no confirma una causa propia de frontend.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "La fotografía registra CrashLoopBackOff, seis reinicios acumulados, terminación Error, eventos BackOff y fallos de readiness durante POST; el carácter posterior de la fotografía limita la atribución temporal.",
+      "role": "k8s",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    }
+  ],
+  "status": "diagnosed"
+}

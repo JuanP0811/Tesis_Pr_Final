@@ -1,0 +1,4 @@
+{
+  "extends": "piloto_gemini.json",
+  "model_id": "gemini-3.5-flash"
+}

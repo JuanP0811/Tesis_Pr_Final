@@ -1,0 +1,136 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_egt12_r2\\runs\\b1-case-0004-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0004",
+  "case_id": "case-0004",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 277888,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3cc20871",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-a687959f",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-0de9b3ba",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-25b3d958",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-514a8ecb",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-28a789ba",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6c47ae1d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "recommendationservice es el candidato con mayor sustento: su latencia propia crece marcadamente, también aumenta su memoria, y su tiempo de servidor en ListRecommendations sube junto con la latencia observada por el llamador. Esto localiza el problema en el servicio con más fuerza que en sus dependencias, pero no demuestra saturación de memoria ni permite establecer la familia de fallo.",
+        "Los registros de recommendationservice informan «no healthy upstream», que puede reflejar un problema en productcatalogservice o en la conexión entre ambos. Sin embargo, el tiempo de servidor de ProductCatalogService/GetProduct permanece parecido entre ventanas; por tanto no basta para atribuirle la demora observada por sus llamadores.",
+        "checkoutservice también muestra un fuerte aumento de latencia propia, pero la reducción de carga y la falta de evidencia que la distinga de propagación desde dependencias dejan ese candidato con sustento débil. No hay datos de Kubernetes para establecer reinicios, OOMKilled o CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia propia y la memoria de recommendationservice aumentan en POST, y la duración de servidor de ListRecommendations se eleva marcadamente. Es el indicio más localizado de origen en este servicio; el mensaje «no healthy upstream» deja abierta una contribución de productcatalogservice o de la red.",
+          "confidence": 0.72,
+          "evidence_ids": [
+            "EV-3cc20871",
+            "EV-a687959f",
+            "EV-0de9b3ba",
+            "EV-25b3d958"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "productcatalogservice es una alternativa plausible por el gran aumento de su latencia agregada. Aun así, una operación observada de servidor conserva duraciones similares entre ventanas, lo que debilita la atribución directa y deja abierta una demora fuera del tiempo de ejecución del servicio.",
+          "confidence": 0.4,
+          "evidence_ids": [
+            "EV-514a8ecb",
+            "EV-28a789ba"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "checkoutservice presenta un aumento marcado de latencia propia y podría ser origen o recibir propagación de problemas en sus dependencias; la evidencia disponible no distingue bien entre ambas posibilidades.",
+          "confidence": 0.24,
+          "evidence_ids": [
+            "EV-6c47ae1d"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 337711,
+    "output_tokens": 3999,
+    "ranking": [
+      "recommendationservice",
+      "productcatalogservice",
+      "checkoutservice"
+    ],
+    "seconds": 130.70300000000861,
+    "status": "diagnosed",
+    "tool_calls": 63,
+    "top1": "recommendationservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

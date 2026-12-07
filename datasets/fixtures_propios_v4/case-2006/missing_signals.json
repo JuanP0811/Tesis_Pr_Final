@@ -1,0 +1,56 @@
+{
+  "case_id": "case-2006",
+  "window": {
+    "start": "2026-12-04T00:05:04Z",
+    "t_inject": "2026-12-04T00:10:04Z",
+    "end": "2026-12-04T00:15:04Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "missing": [
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "adservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "cartservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "shippingservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "missing",
+      "service": "productcatalogservice",
+      "detail": "Ningun stream para el selector en el rango total exportado."
+    }
+  ],
+  "caveats": [
+    {
+      "source": "kubectl",
+      "signal": "pods",
+      "note": "k8s_state.pods es un snapshot al exportar, no el estado durante la ventana."
+    }
+  ],
+  "summary": {
+    "jaeger": {
+      "unavailable": 3
+    },
+    "loki": {
+      "missing": 1
+    }
+  }
+}

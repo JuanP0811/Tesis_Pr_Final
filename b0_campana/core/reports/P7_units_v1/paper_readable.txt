@@ -1,0 +1,1140 @@
+RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data
+// Restore the saved color scheme preference, or // enact the browser preference if "automatic", // without expecting DOM load to have completed. // // Also restore any saved readingmode and ToC display preferences. function initializeReadingPreferences() { let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic"; if (saved_theme === "automatic") { if (window.matchMedia("(prefers-color-scheme: dark)").matches) { saved_theme = "dark"; } } if (saved_theme == "dark") { document.documentElement.setAttribute("data-theme", "dark"); } else { document.documentElement.setAttribute("data-theme", "light"); } const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display'); if (tocDisplay) { document.documentElement.setAttribute("data-toc-display", tocDisplay); } const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode'); if (readingMode) { document.documentElement.setAttribute("data-reading-mode", readingMode); } // Pre-apply spinout-banner dismissal here, before the banner paints, so it // never flashes in only to be hidden later by the deferred arxiv-header.js. // Key matches arxiv-header.js: "arxiv-banner-dismissed:" + data-banner-name. if (localStorage.getItem('arxiv-banner-dismissed:spinout-nonprofit')) { document.documentElement.setAttribute("data-banner-dismissed", ""); } } // Run as soon as JS starts, to minimize repainting initializeReadingPreferences();
+/* Banner pre-dismissal (set above before paint -> no flash-then-hide) and reading-mode chrome hiding. */ html[data-banner-dismissed] .ds-announcement { display: none; } html[data-reading-mode="enabled"] .ds-announcement, html[data-reading-mode="enabled"] .ds-site-footer { display: none; } /* Print keeps the reader header's logo, not its controls: the theme's own print rule (header, nav { display: none }) sits in a layer that its header layer outranks. */ @media print { .arxiv-html-header .html-header-nav { display: none; } } /* Keep the announcement text dark on the Open-Blue band in both colour themes (otherwise it inherits the paper's warm-wash text in dark mode and washes out). */ .ds-announcement-text { color: var(--arxiv-ink, #1c1a17); }
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+arXiv is now an independent nonprofit!
+Learn more
+×
+Back to arXiv
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Abstract.
+1
+Introduction
+2
+Background & Related Work
+3
+Datasets
+3.1
+Microservice Systems
+3.2
+Fault Types
+3.3
+Telemetry Data Collection Process
+3.4
+Data Format
+4
+Evaluation Framework
+4.1
+Evaluation Baselines
+4.2
+Evaluation Metrics
+5
+Preliminary Experiments
+6
+Conclusion
+Acknowledgements
+References
+License: CC BY 4.0
+arXiv:2412.17015v4 [cs.SE] 29 Jan 2025
+RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data
+Conference:
+Companion Proceedings of the ACM Web Conference 2025; April 28-May 2, 2025; Sydney, NSW, Australia
+Companion Proceedings of the ACM Web Conference 2025 (WWW Companion ’25), April 28-May 2, 2025, Sydney, NSW, Australia
+DOI:
+10.1145/3701716.3715290
+ISBN:
+979-8-4007-1331-6/25/04
+CCS:
+Software and its engineering Software reliability
+Luan Pham
+email:
+s3967801@student.rmit.edu.au
+Note:
+This work was conducted while Luan was a Visiting Junior Research Fellow at UNSW.
+Affiliation:
+RMIT University
+,
+Melbourne
+,
+Australia
+,
+Hongyu Zhang
+email:
+hongyu.zhang@newcastle.edu.au
+Affiliation:
+The University of Newcastle
+,
+Newcastle
+,
+Australia
+,
+Huong Ha
+email:
+huong.ha@rmit.edu.au
+Affiliation:
+RMIT University
+,
+Melbourne
+,
+Australia
+,
+Flora Salim
+email:
+flora.salim@unsw.edu.au
+Affiliation:
+University of New South Wales
+,
+Sydney
+,
+Australia
+and
+Xiuzhen Zhang
+email:
+xiuzhen.zhang@rmit.edu.au
+Affiliation:
+RMIT University
+,
+Melbourne
+,
+Australia
+© cc
+Abstract.
+Root cause analysis (RCA) for microservice systems has gained significant attention in recent years. However, there is still no standard benchmark that includes large-scale datasets and supports comprehensive evaluation environments. In this paper, we introduce RCAEval, an open-source benchmark that provides datasets and an evaluation environment for RCA in microservice systems. First, we introduce three comprehensive datasets comprising 735 failure cases collected from three microservice systems, covering various fault types observed in real-world failures. Second, we present a comprehensive evaluation framework that includes fifteen reproducible baselines covering a wide range of RCA approaches, with the ability to evaluate both coarse-grained and fine-grained RCA. RCAEval is designed to support both researchers and practitioners. We hope that this ready-to-use benchmark will enable researchers and practitioners to conduct extensive analysis and pave the way for robust new solutions for RCA of microservice systems.
+Keywords:
+Benchmark, Root Cause Analysis, Microservices, Telemetry Data
+†
+†
+cc-license:
+by
+1.
+Introduction
+Root cause analysis (RCA) for microservice systems is an important problem that has been studied recently, as failures are inevitable, and ensuring the reliability of microservice systems is critical. RCA aims to analyse the available telemetry data (i.e., metrics, logs, and traces) of the system during failure periods to identify the root cause service and root cause indicators (e.g., specific metrics or logs pointing to the root cause). This field has gained significant attention recently
+(
+Lee et al., 2023
+;
+Yu et al., 2023
+;
+Pham et al., 2024
+;
+et al., 2024
+;
+Pham et al., 2024
+)
+. However, there is still no standard benchmark that includes large-scale datasets and a comprehensive evaluation framework
+(
+Cheng et al., 2023
+)
+. This limitation leads to inconsistent evaluations in RCA studies, hindering understanding and impeding progress in the field
+(
+Cheng et al., 2023
+)
+. For example, existing studies
+(
+Ikram et al., 2022
+;
+Li et al., 2022a
+;
+Lin and et al., 2024
+)
+typically evaluate their methods on only 1-2 systems with 2-3 fault types. Eadro
+(
+Lee et al., 2023
+)
+uses a dataset with an unrealistic load (2-3 requests per second). Existing open-source RCA resources also suffer from several limitations. For example, PyRCA
+(
+Liu et al., 2023
+)
+offers only a limited set of metric-based RCA methods and relies on synthetic datasets. The AIOps 2020 dataset
+(
+Li et al., 2022b
+)
+contains failures with metrics and traces but omits valuable log information. Pham et. al.
+(
+et al., 2024
+)
+evaluates only on metric-based RCA methods. As a result, existing resources are often inadequate for benchmarking purposes, hampering the development of new RCA approaches, see Table
+1
+.
+Table 1.
+Comparison of studies.
+Study
+Fault Types
+Metric
+Log
+Trace
+PyRCA
+(
+Liu et al., 2023
+)
+Synthetic
+✓
+-
+-
+AIOps 2020
+(
+Li et al., 2022b
+)
+Resource, Network
+✓
+-
+✓
+Pham et al.
+(
+et al., 2024
+)
+Resource, Network
+✓
+-
+-
+RCAEval (ours)
+Resource, Network, Code-level
+✓
+✓
+✓
+Figure 1.
+Overview of the RCAEval benchmark.
+In this work, we introduce RCAEval, a comprehensive benchmark, consisting of three RCA datasets and a comprehensive evaluation environment with fifteen baselines. First, our datasets include 735 failure cases collected from three microservice systems, covering 11 fault types observed in real-world failures. We collected multi-source telemetry data (i.e., metrics, logs, and traces), supporting a variety of RCA approaches (e.g., metric-based, trace-based, multi-source RCA). Second, we release our evaluation framework as an open-source library, which includes reproducible RCA baselines for benchmarking. The prior version of this framework was used to evaluate metric-based RCA
+(
+et al., 2024
+)
+. In this work, we have upgraded it to support trace-based and multi-source RCA. We also provide preliminary experiments, highlighting the need for further investigation on a robust RCA approach. We have open-sourced our benchmark, including the datasets and the evaluation framework at
+https://github.com/phamquiluan/RCAEval
+.
+2.
+Background & Related Work
+In microservice systems,
+failures
+refer to a service’s inability to perform its intended functions, while
+faults
+represent the underlying causes of such failures (e.g., memory leaks).
+Root cause analysis (RCA)
+seeks to pinpoint the root causes of failures by analyzing multi-source telemetry data (i.e.,
+metrics
+,
+logs
+, and
+traces
+)
+(
+Pham et al., 2024
+;
+et al., 2024
+;
+Pham et al., 2024
+)
+.
+A major limitation in this field is the absence of a reproducible and open-source public benchmark for evaluating RCA in practical scenarios. Most RCA studies evaluate their methods using limited faults on limited systems
+(
+et al., 2024
+;
+Cheng et al., 2023
+)
+. For example, some works
+(
+Lee et al., 2023
+;
+Yu et al., 2023
+;
+Ikram et al., 2022
+)
+inject 2-3 faults into 1-2 systems, resulting in limited datasets. Others assess their solutions using private data, such as AWS
+(
+Ikram et al., 2022
+)
+or Oracle
+(
+Li et al., 2022a
+)
+. This lack of transparent and reproducible resources hinders progress and prevents fair evaluation of new RCA approaches.
+There have been some related works that introduce datasets or evaluation frameworks, but all of them suffer from several limitations, see Table
+1
+. PyRCA
+(
+Liu et al., 2023
+)
+from Salesforce supports only metric-based RCA and relies on synthetic datasets. Our prior work
+(
+et al., 2024
+)
+demonstrates that performance on synthetic datasets often fails to reflect RCA performance on real systems. Li et al.
+(
+Li et al., 2022b
+)
+introduced datasets with metrics and traces on private systems but omitting logs and did not provide a benchmarking framework. To address these limitations, in this study, we provide a benchmark consisting of three RCA datasets and an open-source evaluation environment.
+3.
+Datasets
+RCAEval benchmark includes
+three datasets
+: RE1, RE2, and RE3, designed to comprehensively support benchmarking RCA in microservice systems. Together, our three datasets feature 735 failure cases collected from three microservice systems (described in Section
+3.1
+) and including 11 fault types (described in Section
+3.2
+). Each failure case also includes annotated root cause service and root cause indicator (e.g., specific metric or log indicating the root cause). The statistics of the datasets are presented in Table
+2
+.
+RE1 Dataset.
+The RE1 dataset, introduced in our prior work on metric-based RCA
+(
+et al., 2024
+)
+, contains 375 failure cases collected from three microservice systems (125 cases per system). These cases combine five fault types across five services, and five repetitions per fault-service pair. The RE1 dataset exclusively contains metrics data, supporting the development of metric-based RCA methods. The fault types in RE1 include CPU, MEM, DISK, DELAY, LOSS (see Section
+3.2
+). The number of metrics ranges from 49 to 212, depending on the system size, with smaller systems (e.g., Online Boutique, Sock Shop) having fewer metrics compared to larger system (Train Ticket). This dataset does not include logs or traces.
+RE2 Dataset.
+The RE2 dataset, newly collected for this study, supports the development of multi-source RCA methods. It includes 270 failure cases (90 cases per system), combining six fault types across five services, and three repetitions per fault-service pair. RE2 provides multi-source telemetry data, including metrics, logs, and traces. The number of metrics ranges from 77 to 327 per failure case. Each system generates a substantial volume of logs from (8.6 to 26.9 million lines), and traces (39.6 to 76.7 million traces). The fault types include those in RE1 and an additional SOCKET fault.
+RE3 Dataset.
+The RE3 dataset, also newly collected, focuses on supporting multi-source RCA methods with the ability to diagnose code-level faults. It has 90 failure cases (30 per system), involving code-level faults. The fault types in RE3 are F1, F2, F3, F4, F5 (see Section
+3.2
+). Like RE2, RE3 includes multi-source telemetry data (metrics, logs, and traces). This dataset emphasizes diagnosing code-level faults through telemetry data, e.g., leveraging stack traces in logs or response code in traces to pinpoint root causes, making it invaluable for advancing multi-source RCA methods.
+Table 2.
+Statistics of the RCAEval datasets.
+Dataset
+Systems
+Fault Types
+Cases
+Metrics
+Logs (millions)
+Traces (millions)
+RE1
+(
+et al., 2024
+)
+3
+3 Resource, 2 Network
+375
+49–212
+N/A
+N/A
+RE2
+3
+4 Resource, 2 Network
+270
+77–376
+8.6–26.9
+39.6–76.7
+RE3
+3
+5 Code-level
+90
+68–322
+1.7–2.7
+4.5–4.7
+3.1.
+Microservice Systems
+We collect our three datasets from three microservice systems, ranging from 12 to 64 services. These systems are used in our previous works for evaluating RCA methods
+(
+et al., 2024
+;
+Pham et al., 2024
+)
+.
+1) Online Boutique.
+The Online Boutique system
+(
+ob, 2024
+)
+, developed by Google, consists of 12 services forming an e-commerce application where users can browse, add, and purchase items. The services communicate with each other using the gRPC protocol.
+2) Sock Shop.
+The Sock Shop system
+(
+soc, 2024
+)
+, developed by Weaveworks, is a sock-selling e-commerce application comprising 15 services that communicate via HTTP requests.
+3) Train Ticket.
+Train Ticket
+(
+tt, 2024
+)
+is a ticket booking system with 64 services, featuring both synchronous and asynchronous communication. Compared to Sock Shop and Online Boutique, Train Ticket has more complex call chains. To the best of our knowledge, it is the largest benchmark microservice systems.
+While no single system can fully capture the diversity of real-world environments, the developers of these systems have intentionally included diverse features, such as multiple programming languages (e.g., Java, Go, Python, C#) and communication protocols (e.g., HTTP, gRPC), to emulate real-world complexity.
+3.2.
+Fault Types
+Our three datasets consist of 11 fault types (4 resource faults, 2 network faults, and 5 code-level faults). In this section, we describe these faults and the way we introduce them into the microservice systems. The RE1 dataset, which includes 3 resource faults and 2 network faults, was used in our previous metric-based RCA works
+(
+et al., 2024
+)
+. In this study, we introduce two additional datasets, RE2 and RE3, which include one additional resource fault and 5 new code-level faults, covering a broader range of faults commonly found in open-source projects
+(
+Cotroneo et al., 2019
+)
+. To the best of our knowledge, our datasets are the first to cover code-level faults for RCA in microservice systems.
+1) Resource Faults.
+We introduce four resource faults into the running container (i.e., service instance) using stress-ng: CPU hog (
+CPU
+), Memory leak (
+MEM
+), Disk stress (
+DISK
+), and Socket stress (
+SOCK
+). Symptoms of resource faults may include observable changes in resource usage of co-located containers, increased latency, and time-out requests. The system may crash when resources are severely constrained. The root cause indicator for these faults is the metric specifying resource usage (e.g., for a CPU hog, the root cause indicator is the container’s CPU usage metric).
+2) Network Faults.
+We use traffic control (tc) to intercept the network packets of the running container, introducing delay variations (
+DELAY
+) or randomly dropping packets (
+DROP
+). Symptoms of network faults may include increased latency metrics and error response codes in traces/metrics of the affected service. The root cause indicator for a DELAY fault is the latency metric, while for a LOSS fault, it is the metric showing failed requests and/or error response codes in the traces of the corresponding container.
+3) Code-Level Faults.
+We modify the source code of random services to introduce five bugs commonly found in open-source projects
+(
+Cotroneo et al., 2019
+)
+: Incorrect parameter values (
+F1
+), Missing parameters (
+F2
+), Missing Function Call (
+F3
+), Incorrect Return Values (
+F4
+), and Missing Exception Handlers (
+F5
+). Symptoms of code-level faults may include increased failed requests, error response codes in traces, higher latency, and stack traces emitted in logs. The root cause of code-level faults is determined using the stack traces in logs of the corresponding service, which indicate the faulty line of code. If stack traces are unavailable, the root cause indicator may be derived from error logs or response codes of the affected service.
+3.3.
+Telemetry Data Collection Process
+Figure 2.
+Illustration of our data collection setup.
+We deploy three microservice systems to Kubernetes clusters and generate a random load of 10–200 requests per second across all services. We use standard, well-known open-source tools to monitor and collect telemetry data. To gather metrics, we use Prometheus, cAdvisor, and Istio to monitor and collect both application-level and resource-level metrics. For logs, we use Vector and Loki to gather logs from all service instances and store them in Elasticsearch. Traces are collected using Jaeger and sent to Elasticsearch for storage, see Fig.
+2
+. We allow the microservice systems to run normally to collect normal telemetry data. Then, we inject a fault into a randomly selected running service and collect the abnormal telemetry data. To ensure data quality, we engaged a DevOps engineer with five years of experience in microservices to assist with system deployment, data collection, and data verification.
+Table 3.
+Metrics.
+time
+cart_cpu
+cart_mem
+17336
+0.216
+0.352
+17337
+0.115
+0.401
+17338
+0.116
+0.386
+17339
+0.118
+0.398
+Table 4.
+Logs.
+time
+service
+message
+17336
+cart
+GetCart called…
+17337
+currency
+Getting values…
+17338
+frontend
+request complete.
+17339
+frontend
+request started.
+Table 5.
+Traces.
+time
+id
+service
+operation
+duration
+17336
+cf8b..
+frontend
+GetCurrencies
+497
+17337
+60cf..
+currency
+Convert
+102
+17338
+4a93..
+frontend
+GetProduct
+1310
+17338
+fe23..
+product..
+ListProducts
+56
+3.4.
+Data Format
+The raw telemetry data collected is stored as CSV files. The key structures are presented in Tables
+5
+,
+5
+, and
+5
+. A complete dataset with full structure can be downloaded from our GitHub repository. Metrics are stored as time series data, with each row corresponding to a timestamp at which the metrics were collected. Logs for a failure case are stored in a single CSV file, with each row containing the timestamp, the service name, and the corresponding log message. Similarly, traces for a failure case are stored in a CSV file, where each row includes the timestamp, trace_id, span_id, service name, operation, duration, and response code if available.
+Table 6.
+RCA performance of eight baselines on the Train Ticket system of the RE2 dataset, across six fault types.
+Data
+Source
+Method
+CPU
+MEM
+DISK
+SOCKET
+DELAY
+LOSS
+AVERAGE
+AC@1
+AC@3
+Avg@5
+AC@1
+AC@3
+Avg@5
+AC@1
+AC@3
+Avg@5
+AC@1
+AC@3
+Avg@5
+AC@1
+AC@3
+Avg@5
+AC@1
+AC@3
+Ag@5
+AC@1
+AC@3
+Avg@5
+Metric
+BARO
+0.47
+0.8
+0.72
+0.93
+1
+0.99
+1
+1
+1
+0.6
+0.87
+0.83
+0.47
+0.67
+0.63
+0.53
+0.6
+0.64
+0.67
+0.82
+0.8
+CausalRCA
+0.4
+0.63
+0.59
+0.1
+0.27
+0.24
+0.43
+0.83
+0.75
+0.23
+0.5
+0.45
+0.13
+0.23
+0.21
+0.03
+0.37
+0.33
+0.22
+0.47
+0.43
+CIRCA
+0.27
+0.27
+0.28
+0.47
+0.73
+0.68
+0.53
+0.67
+0.64
+0.27
+0.53
+0.52
+0.2
+0.27
+0.28
+0.2
+0.33
+0.35
+0.32
+0.47
+0.46
+MicroCause
+0.19
+0.44
+0.4
+0
+0.09
+0.07
+0.4
+0.4
+0.4
+0
+0.17
+0.15
+0
+0.22
+0.13
+0
+0
+0.07
+0.1
+0.22
+0.2
+RCD
+0.13
+0.13
+0.16
+0.07
+0.07
+0.07
+0
+0.07
+0.05
+0.13
+0.33
+0.29
+0.13
+0.13
+0.15
+0.07
+0.07
+0.07
+0.09
+0.13
+0.13
+Trace
+MicroRank
+0.21
+0.43
+0.34
+0.25
+0.38
+0.33
+0
+0.36
+0.27
+0.3
+0.4
+0.36
+0.08
+0.31
+0.23
+0.14
+0.36
+0.3
+0.16
+0.37
+0.31
+TraceRCA
+0.64
+0.79
+0.74
+0.63
+0.88
+0.83
+0.64
+0.71
+0.74
+0.6
+0.8
+0.76
+0.85
+0.85
+0.88
+0.57
+0.71
+0.67
+0.66
+0.79
+0.77
+Multi-
+Source
+BARO
+0.47
+0.8
+0.75
+0.93
+1
+0.99
+1
+1
+1
+0.6
+0.8
+0.79
+0.47
+0.67
+0.61
+0.67
+0.67
+0.71
+0.69
+0.82
+0.81
+CIRCA
+0
+0.07
+0.09
+0.07
+0.13
+0.21
+0
+0.07
+0.09
+0.07
+0.13
+0.16
+0.07
+0.07
+0.07
+0.13
+0.2
+0.17
+0.06
+0.11
+0.13
+PDiagnose
+0.6
+0.87
+0.81
+0.4
+0.47
+0.48
+0.33
+0.73
+0.69
+0.33
+0.67
+0.6
+0.87
+0.87
+0.87
+0.33
+0.6
+0.57
+0.48
+0.7
+0.67
+RCD
+0.17
+0.84
+0.72
+0
+0.44
+0.39
+0.07
+0.76
+0.62
+0.21
+0.77
+0.66
+0.05
+0.28
+0.25
+0.07
+0.75
+0.6
+0.1
+0.64
+0.54
+4.
+Evaluation Framework
+To ensure the comprehensiveness of RCAEval, we also provide an evaluation framework as an open-source library alongside our datasets. Our evaluation framework includes fifteen baselines covering a wide range of state-of-the-art RCA approaches and offers functionalities for data processing and benchmark evaluation at both coarse-grained and fine-grained levels. The RCAEval evaluation framework is an extension of our previous work
+(
+et al., 2024
+)
+, which focused on metric-based RCA and coarse-grained RCA. In this work, we expand it by incorporating trace-based and multi-source RCA baselines. RCAEval is released as an open-source library and can be installed via PyPI. Comprehensive documentation on installing and using the framework with our datasets, as well as guidance on extending it with new methods and datasets, is available on our GitHub repository. The documentation also includes basic usage examples and detailed instructions for ensuring reproducibility.
+4.1.
+Evaluation Baselines
+Our evaluation framework features 15 baselines covering a variety of state-of-the-art RCA methods.
+Metric-based RCA baselines
+include causal inference-based methods such as RUN, CausalRCA, CIRCA, RCD, MicroCause, EasyRCA, MSCRED, as well as non-causal methods such as BARO, and
+ϵ
+\epsilon
+-Diagnosis
+(
+et al., 2024
+;
+Liu et al., 2023
+;
+Li et al., 2022a
+;
+Ikram et al., 2022
+)
+.
+Trace-based RCA baselines
+include TraceRCA and MicroRank
+(
+Yu et al., 2021
+;
+Li et al, 2021
+)
+.
+Multi-source RCA baselines
+include PDiagnose, multi-source BARO, multi-source RCD, multi-source CIRCA
+(
+Pham et al., 2024
+;
+Li et al., 2022a
+;
+Ikram et al., 2022
+)
+. For baselines like RUN, CausalRCA, CIRCA, RCD, MicroCause, EasyRCA, MSCRED, BARO,
+ϵ
+\epsilon
+-Diagnosis, MicroRank, and TraceRCA, we adapt their available implementations and use the default hyperparameter settings recommended in their respective papers. We verified their correctness by reproducing the results presented in the original and related studies. For multi-source BARO, multi-source RCD, and multi-source CIRCA, we updated their source code to handle time series data from logs and traces. For PDiagnose, we follow previous works
+(
+Yu et al., 2023
+;
+Zhang et al., 2023
+;
+Hou et al., 2021
+)
+to implement it since its source code is unavailable. Previous works such as PyRCA
+(
+Liu et al., 2023
+)
+and Pham et al.
+(
+Pham et al., 2024
+)
+offer only a limited set of metric-based RCA methods, while our framework provides a more comprehensive set of baselines by also including trace-based and multi-source RCA methods.
+4.2.
+Evaluation Metrics
+We support evaluation at both the coarse-grained level (i.e., root cause service) and the fine-grained level (i.e., root cause indicator). The evaluation script executes the analysis and stores the results in a report file. We currently support two standard metrics
+(
+et al., 2024
+;
+Pham et al., 2024
+)
+:
+A
+​
+C
+​
+@
+​
+k
+AC@k
+and
+A
+​
+v
+​
+g
+​
+@
+​
+k
+Avg@k
+to measure the RCA performance. Given a set of failure cases A,
+A
+​
+C
+​
+@
+​
+k
+AC@k
+is calculated as
+A
+​
+C
+​
+@
+​
+k
+=
+1
+|
+A
+|
+​
+∑
+a
+∈
+A
+∑
+i
+<
+k
+R
+a
+​
+[
+i
+]
+∈
+V
+r
+​
+c
+a
+m
+​
+i
+​
+n
+​
+(
+k
+,
+|
+V
+r
+​
+c
+a
+|
+)
+AC@k=\frac{1}{|A|}\sum\nolimits_{a\in A}\frac{\sum_{i<k}R^{a}[i]\in V^{a}_{rc}}{min(k,|V^{a}_{rc}|)}
+, where
+R
+a
+​
+[
+i
+]
+R^{a}[i]
+is the
+i
+i
+th ranking result for the failure case
+a
+a
+by an RCA method, and
+V
+r
+​
+c
+a
+V^{a}_{rc}
+is the true root cause set of case
+a
+a
+.
+A
+​
+C
+​
+@
+​
+k
+AC@k
+represents the probability the top
+k
+k
+results of the given method include the true root causes. Its values range from
+0
+0
+to
+1
+1
+, with higher values indicating better performance.
+A
+​
+v
+​
+g
+​
+@
+​
+k
+Avg@k
+, which shows the overall RCA performance, is measured as
+A
+​
+v
+​
+g
+​
+@
+​
+k
+=
+1
+k
+​
+∑
+j
+=
+1
+k
+A
+​
+C
+​
+@
+​
+j
+Avg@k=\frac{1}{k}\sum_{j=1}^{k}AC@j
+.
+5.
+Preliminary Experiments
+We conduct preliminary experiments on our benchmark to evaluate the performance of existing baselines on the collected datasets, highlighting both the potential and challenges in the field. Due to space constraints, we select 11 baselines: 5 metric-based RCA methods (BARO, CausalRCA, CIRCA, MicroCause), 2 trace-based RCA methods (MicroRank, TraceRCA), and 4 multi-source RCA methods (PDiagnose, multi-source CIRCA, multi-source RCD, multi-source BARO). These methods are used to diagnose 4 resource faults (CPU, MEM, DISK, SOCK) and 2 network faults (DELAY, LOSS) using data collected from the Train Ticket system in the RE2 dataset. The RCA performance is evaluated using the AC@1, AC@3, and Avg@5 metrics, with coarse-grained results presented in Table
+6
+. A demonstration of diagnosing root causes for code-level faults (e.g., F1 to F5) is available on our GitHub repository.
+Our preliminary results show that there is still ample room for further improvement. Existing methods mostly obtain moderate results. For example, CIRCA and RCD obtain the best average Avg@5 score of 0.46 and 0.54, respectively. Notably, BARO shows encouraging results when obtaining high accuracy in diagnosing the resource fault (e.g. DISK), however, it shows limitations when dealing with network faults (e.g. DELAY, LOSS). Hence, we believe further research is needed to develop a holistic RCA solution.
+6.
+Conclusion
+This paper presents RCAEval, which includes three datasets collected from three microservice systems covering 735 failure cases and 11 fault types, along with a comprehensive evaluation framework with a wide range of reproducible RCA baselines. To the best of our knowledge, this is the first comprehensive benchmark for RCA of microservices. We hope that this benchmark will be useful for industry practitioners and academic researchers in the field.
+Acknowledgements.
+This research was supported by the Australian Research Council Discovery Project (DP220103044). We would like to thank RMIT Race Hub for providing the computing support via the RMAS scheme. We also extend our gratitude to Dr. Kien Do for his generous support through AWS Cloud Credit.
+References
+tt (2024)
+2024.
+https://github.com/FudanSELab/train-ticket.
+ob (2024)
+2024.
+https://github.com/GoogleCloudPlatform/microservices-demo.
+soc (2024)
+2024.
+https://github.com/microservices-demo/microservices-demo.
+Cheng et al. (2023)
+Qian Cheng et al. 2023.
+Ai for it operations (aiops) on cloud platforms: Reviews, opportunities and challenges.
+arXiv:2304.04661
+(2023).
+Cotroneo et al. (2019)
+Domenico Cotroneo et al. 2019.
+How bad can a bug get? an empirical analysis of software failures in the openstack cloud computing platform. In
+FSE’19
+.
+et al. (2024)
+Pham et al. 2024.
+Root Cause Analysis for Microservice System based on Causal Inference: How Far Are We?. In
+IEEE/ACM ASE’24
+.
+Hou et al. (2021)
+Chuanjia Hou et al. 2021.
+Diagnosing performance issues in microservices with heterogeneous data source. In
+2021 IEEE ISPA/BDCloud/SocialCom/SustainCom
+.
+Ikram et al. (2022)
+Azam Ikram et al. 2022.
+Root Cause Analysis of Failures in Microservices through Causal Discovery. In
+NeurIPS’22
+.
+Lee et al. (2023)
+Cheryl Lee et al. 2023.
+Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data. In
+ICSE’23
+.
+Li et al. (2022a)
+Mingjie Li et al. 2022a.
+Causal Inference-Based Root Cause Analysis for Online Service Systems with Intervention Recognition. In
+KDD’22
+.
+Li et al (2021)
+Zeyan Li et al. 2021.
+Practical Root Cause Localization for Microservice Systems via Trace Analysis. In
+IWQOS’21
+.
+Li et al. (2022b)
+Zeyan Li et al. 2022b.
+Constructing large-scale real-world benchmark datasets for aiops.
+arXiv preprint arXiv:2208.03938
+(2022).
+Lin and et al. (2024)
+Cheng-Ming Lin and et al. 2024.
+Root Cause Analysis in Microservice Using Neural Granger Causal Discovery. In
+AAAI’24
+.
+Liu et al. (2023)
+Chenghao Liu et al. 2023.
+PyRCA: A Library for Metric-based Root Cause Analysis.
+arXiv preprint arXiv:2306.11417
+(2023).
+Pham et al
+.
+(2024)
+Luan Pham, Huong Ha, and Hongyu Zhang. 2024.
+Root Cause Analysis for Microservices based on Causal Inference: How Far Are We?. In
+ASE’24
+. IEEE.
+Pham et al. (2024)
+Luan Pham et al. 2024.
+BARO: Robust Root Cause Analysis for Microservices via Multivariate Bayesian Online Change Point Detection. In
+FSE’24
+.
+Yu et al. (2021)
+Guangba Yu et al. 2021.
+Microrank: End-to-end latency issue localization with extended spectrum analysis in microservice environments. In
+WWW’21
+.
+Yu et al. (2023)
+Guangba Yu et al. 2023.
+Nezha: Interpretable Fine-Grained Root Causes Analysis for Microservices on Multi-modal Observability Data. In
+FSE’23
+.
+Zhang et al. (2023)
+Shenglin Zhang et al. 2023.
+Robust failure diagnosis of microservice system through multimodal data.
+TSC’23
+(2023).
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
+Major funding support from

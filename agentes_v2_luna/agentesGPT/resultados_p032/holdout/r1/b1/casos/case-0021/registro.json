@@ -1,0 +1,137 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0021-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0021",
+  "case_id": "case-0021",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 209664,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-488493b1",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-f0d12ecf",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-adf9fec4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-1904bf17",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-d0b28f17",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-7bed46f7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-83ccde20",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "currencyservice es el origen más probable: su CPU y su latencia propia aumentan en POST, y las llamadas desde frontendservice y checkoutservice se alargan desde la perspectiva cliente. Sin embargo, los spans de servidor de Convert se mantienen casi estables, así que las trazas no demuestran que el tiempo adicional ocurra dentro de currencyservice ni permiten distinguir demora de red o espera previa.",
+        "checkoutservice y frontend también muestran aumentos de latencia, compatibles con propagación desde currencyservice; no bastan para atribuirles el origen.",
+        "Las unidades de métricas y trazas no están certificadas. No se recolectaron datos de Kubernetes ni hay señales citadas de terminación o reinicio que permitan establecer OOMKilled o CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato con mayor sustento: sus métricas propias muestran un aumento marcado de latencia y CPU, mientras las llamadas a Convert desde dos llamadores se vuelven mucho más lentas en la perspectiva cliente. Los spans de servidor de esa operación cambian poco, por lo que la demora podría estar en la espera previa o la ruta de llamada; la familia causal no queda establecida.",
+          "confidence": 0.8,
+          "evidence_ids": [
+            "EV-488493b1",
+            "EV-f0d12ecf",
+            "EV-adf9fec4",
+            "EV-1904bf17"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "Su latencia propia aumenta y la llamada a currencyservice vista desde checkoutservice se alarga. Puede reflejar impacto de la dependencia o contribuir a la demora, pero los datos no separan ambas posibilidades.",
+          "confidence": 0.27,
+          "evidence_ids": [
+            "EV-7bed46f7",
+            "EV-d0b28f17"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La latencia de frontend también aumenta, en paralelo con las llamadas de frontendservice a currencyservice que tardan más desde la perspectiva cliente. Es más probable que sea un servicio afectado que el origen, aunque no se puede excluir una contribución propia.",
+          "confidence": 0.19,
+          "evidence_ids": [
+            "EV-83ccde20",
+            "EV-adf9fec4"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 259690,
+    "output_tokens": 4122,
+    "ranking": [
+      "currencyservice",
+      "checkoutservice",
+      "frontend"
+    ],
+    "seconds": 87.32800000000861,
+    "status": "diagnosed",
+    "tool_calls": 49,
+    "top1": "currencyservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

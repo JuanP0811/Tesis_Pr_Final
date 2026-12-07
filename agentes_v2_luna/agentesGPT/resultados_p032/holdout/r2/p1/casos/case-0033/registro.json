@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0033-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0033",
+  "case_id": "case-0033",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 776320,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d9a6e445",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-70763efc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-59609e6e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-8fa6b56a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-5edb9c9b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-5f630ce1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3c9eaf9d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a479841b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-38bbfa34",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-9ef90656",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-4d180e3e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Productcatalogservice tiene el mayor sustento: sus métricas propias de latencia aumentan marcadamente y varios llamadores registran grandes aumentos de latencia cliente hacia catálogo, mientras el tiempo servidor de catálogo cambia poco. Esto localiza la zona más sospechosa, pero no distingue entre demora de red, espera previa a atender u otra causa; tampoco demuestra que catálogo origine todo el tiempo adicional.",
+        "Checkoutservice presenta un aumento sustancial en su operación PlaceOrder, aunque parte de la demora coincide con la llamada lenta a productcatalogservice. Los agregados métricos no separan tiempo local del tiempo en dependencias.",
+        "La latencia agregada de frontend aumenta mucho, pero no identifica su origen. Las trazas disponibles usan el nombre frontendservice y no permiten asignar directamente esa señal métrica a la operación raíz sin incertidumbre.",
+        "No hay evidencia para atribuir CPU, memory, OOMKilled o CrashLoopBackOff. Kubernetes no fue recolectado; las métricas agregadas no establecen presión ni terminaciones. Las unidades de latencia tampoco están certificadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato principal porque la latencia propia de catálogo crece mucho entre PRE y POST y el aumento cliente hacia catálogo aparece desde más de un llamador, mientras el tiempo servidor medido en esas llamadas cambia poco. Esto sugiere demora asociada a la ruta de catálogo, aunque no permite separar espera previa, red u otra causa.",
+          "confidence": 0.74,
+          "evidence_ids": [
+            "EV-d9a6e445",
+            "EV-70763efc",
+            "EV-59609e6e",
+            "EV-8fa6b56a",
+            "EV-5edb9c9b",
+            "EV-5f630ce1"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "Alternativa plausible: PlaceOrder aumenta considerablemente en la perspectiva servidor de checkoutservice. La llamada a catálogo también se alarga, por lo que checkout puede estar recibiendo demora propagada; las trazas no descartan tiempo adicional propio.",
+          "confidence": 0.42,
+          "evidence_ids": [
+            "EV-38bbfa34",
+            "EV-3c9eaf9d",
+            "EV-a479841b",
+            "EV-5edb9c9b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La latencia propia agregada de frontend aumenta marcadamente y su workload disminuye. Es una alternativa débil porque las métricas no aíslan dependencias y no permiten localizar si el cambio se origina en frontend o se propaga desde otro servicio.",
+          "confidence": 0.25,
+          "evidence_ids": [
+            "EV-9ef90656",
+            "EV-4d180e3e"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 1032506,
+    "output_tokens": 20936,
+    "ranking": [
+      "productcatalogservice",
+      "checkoutservice",
+      "frontend"
+    ],
+    "seconds": 493.750559,
+    "status": "diagnosed",
+    "tool_calls": 91,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1 rca source assessment v0.1",
+  "description": "Fragmento que el controlador antepone al diagnóstico del correlacionador. El controlador sustituye role y service por enumeraciones cerradas.",
+  "type": "array",
+  "maxItems": 60,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["role", "service", "verdict", "reason"],
+    "properties": {
+      "role": {"type": "string", "minLength": 1},
+      "service": {"type": "string", "minLength": 1},
+      "verdict": {"type": "string", "enum": ["accepted", "rejected"]},
+      "reason": {"type": "string", "minLength": 1}
+    }
+  }
+}

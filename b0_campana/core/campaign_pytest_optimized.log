@@ -1,0 +1,253 @@
+.............s.......................................................... [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 33%]
+........................................FF.............................. [ 41%]
+........................................................................ [ 49%]
+........................................................................ [ 58%]
+..................................F..................................... [ 66%]
+..........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 74%]
+EEEEEEEE........EEEEEEEEEEFEEEEEEEEEEE....EEEEEEEEEEEEEEEEEEEEEEEEEEE... [ 82%]
+.....EEEE.............EE..EEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FF... [ 91%]
+.FFFE...................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE........... [ 99%]
+....                                                                     [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\config\__init__.py:1291
+  C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\b0_campana\.venv\Lib\site-packages\_pytest\config\__init__.py:1291: PytestConfigWarning: assertions not in test modules or plugins will be ignored because assert statements are not executed by the underlying Python interpreter (are you using python -O?)
+  
+    self._warn_about_missing_assertion(mode)
+
+tests/test_access.py::test_windows_junction_rejected
+  C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\b0_campana\.venv\Lib\site-packages\_pytest\threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (_readerthread)
+  
+  Traceback (most recent call last):
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+      buffer.append(fh.read())
+                    ^^^^^^^^^
+    File "<frozen codecs>", line 322, in decode
+  UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa2 in position 3: invalid start byte
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_access.py::test_ancestor_swap_between_path_check_and_open
+  C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\b0_campana\.venv\Lib\site-packages\_pytest\threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (_readerthread)
+  
+  Traceback (most recent call last):
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+    File "C:\Users\JPbau\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+      buffer.append(fh.read())
+                    ^^^^^^^^^
+    File "<frozen codecs>", line 322, in decode
+  UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa2 in position 3: invalid start byte
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] core\tests\test_access.py:61: Windows symlink privilege unavailable: 1314
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-40-3-e0]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-30-2-e1]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-20-1-e2]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[0-1-3-e3]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[-10-10-3-e4]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10--10-3-e5]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-10-0-e6]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[0-0-0-e7]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-15-1-e8]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-12-0-e9]
+ERROR core\tests\test_v2_i1.py::test_native_exact_effect_and_zero_fallback[10-0-3-e10]
+ERROR core\tests\test_v2_i1.py::test_robust_mad_against_independent_oracle - ...
+ERROR core\tests\test_v2_i1.py::test_noise_is_not_a_shift - FileNotFoundError...
+ERROR core\tests\test_v2_i1.py::test_mad_zero_does_not_imply_constant - FileN...
+ERROR core\tests\test_v2_i1.py::test_persistence_is_temporal_not_event_count[post0-False]
+ERROR core\tests\test_v2_i1.py::test_persistence_is_temporal_not_event_count[post1-True]
+ERROR core\tests\test_v2_i1.py::test_even_median_exact_arithmetic - FileNotFo...
+ERROR core\tests\test_v2_i1.py::test_extreme_binary64_no_overflow_in_v2 - Fil...
+ERROR core\tests\test_v2_i1.py::test_valid_fraction_boundary_with_all_blocks[values0-triggered]
+ERROR core\tests\test_v2_i1.py::test_valid_fraction_boundary_with_all_blocks[values1-not_assessable]
+ERROR core\tests\test_v2_i1.py::test_all_missing_or_nonfinite_is_not_zero[None]
+ERROR core\tests\test_v2_i1.py::test_all_missing_or_nonfinite_is_not_zero[nan]
+ERROR core\tests\test_v2_i1.py::test_all_missing_or_nonfinite_is_not_zero[inf]
+ERROR core\tests\test_v2_i1.py::test_all_missing_or_nonfinite_is_not_zero[-inf]
+ERROR core\tests\test_v2_i1.py::test_null_and_invalid_masks_kept_separate - F...
+ERROR core\tests\test_v2_i1.py::test_missing_block_does_not_masquerade_as_normal
+ERROR core\tests\test_v2_i1.py::test_boundaries_outside_and_missing_timestamp
+ERROR core\tests\test_v2_i1.py::test_timestamp_and_bin_medians_not_raw_median
+ERROR core\tests\test_v2_i1.py::test_duplicate_replication_cannot_change_derived_values
+ERROR core\tests\test_v2_i1.py::test_permutation_preserves_math_and_selection_semantics_only
+ERROR core\tests\test_v2_i1.py::test_unknown_kind_and_unit_are_native_not_physical
+ERROR core\tests\test_v2_i1.py::test_known_counter_never_uses_levels_without_recipe
+ERROR core\tests\test_v2_i1.py::test_counter_rates_reset_and_no_cross_phase_interval
+ERROR core\tests\test_v2_i1.py::test_counter_rate_path_can_trigger_with_complete_coverage
+ERROR core\tests\test_v2_i1.py::test_counter_ambiguous_same_tick_not_arbitrary_first
+ERROR core\tests\test_v2_i1.py::test_known_incomparability_blocks_only_that_series[stable_scale]
+ERROR core\tests\test_v2_i1.py::test_known_incomparability_blocks_only_that_series[stable_transform]
+ERROR core\tests\test_v2_i1.py::test_known_incomparability_blocks_only_that_series[stable_filters]
+ERROR core\tests\test_v2_i1.py::test_known_incomparability_blocks_only_that_series[stable_population]
+ERROR core\tests\test_v2_i1.py::test_unattributable_raw_entity_is_not_invented
+ERROR core\tests\test_v2_i1.py::test_metrics_long_adapter_reused - FileNotFou...
+ERROR core\tests\test_v2_i1.py::test_remote_measurement_grade_is_capped_without_causal_claim
+ERROR core\tests\test_v2_i1.py::test_declared_direction_is_not_picked_after_observation[increase-10-40-True]
+ERROR core\tests\test_v2_i1.py::test_declared_direction_is_not_picked_after_observation[decrease-10-40-False]
+ERROR core\tests\test_v2_i1.py::test_declared_direction_is_not_picked_after_observation[decrease-40-10-True]
+ERROR core\tests\test_v2_i1.py::test_positive_scaling_is_invariant - FileNotF...
+ERROR core\tests\test_v2_i1.py::test_replay_refs_and_no_i2_i3_fields - FileNo...
+ERROR core\tests\test_v2_i1.py::test_pure_evaluator_needs_no_filesystem_or_network
+ERROR core\tests\test_v2_i1.py::test_tampered_derived_statistic_is_rejected_even_after_rehash
+ERROR core\tests\test_v2_i1.py::test_source_changes_and_real_origin_are_technical_errors
+ERROR core\tests\test_v2_i1.py::test_limits_are_errors_not_abstention[limits0]
+ERROR core\tests\test_v2_i1.py::test_limits_are_errors_not_abstention[limits1]
+ERROR core\tests\test_v2_i1.py::test_limits_are_errors_not_abstention[limits2]
+ERROR core\tests\test_v2_i1.py::test_limits_are_errors_not_abstention[limits3]
+ERROR core\tests\test_v2_i1.py::test_existing_units_are_reused_without_activation
+ERROR core\tests\test_v2_i1.py::test_units_missing_field_is_not_guessed - Fil...
+ERROR core\tests\test_v2_i1.py::test_metrics_absence_is_source_qa_not_zero[unknown-NOT_VERIFIED]
+ERROR core\tests\test_v2_i1.py::test_metrics_absence_is_source_qa_not_zero[not_collected-NOT_COLLECTED]
+ERROR core\tests\test_v2_i1.py::test_metrics_absence_is_source_qa_not_zero[unavailable-MISSING_CAPTURE]
+ERROR core\tests\test_v2_i1.py::test_unusable_service_does_not_block_other_raw_identity
+ERROR core\tests\test_v2_i1.py::test_snapshot_copy_cannot_mutate_sidecar - Fi...
+ERROR core\tests\test_v2_i1.py::test_changed_policy_is_dependency_error - Fil...
+ERROR core\tests\test_v2_i1.py::test_checkpoint_cancellation_is_not_diagnostic
+ERROR core\tests\test_v2_i1.py::test_counter_recipe_needs_explicit_basis_and_correct_kind
+ERROR core\tests\test_v2_i1.py::test_counter_does_not_bridge_null_timestamp_value
+ERROR core\tests\test_v2_i1.py::test_second_pass_accounting_and_replay - File...
+ERROR core\tests\test_v2_i2.py::test_metrics_only_fx01_fx03_fx08_fx17[states0-scores0-a]
+ERROR core\tests\test_v2_i2.py::test_metrics_only_fx01_fx03_fx08_fx17[states1-scores1-a]
+ERROR core\tests\test_v2_i2.py::test_metrics_only_fx01_fx03_fx08_fx17[states2-scores2-only]
+ERROR core\tests\test_v2_i2.py::test_metrics_only_fx01_fx03_fx08_fx17[states3-scores3-negative]
+ERROR core\tests\test_v2_i2.py::test_top_tie_fx04_never_picks_alphabetical_winner[1-0]
+ERROR core\tests\test_v2_i2.py::test_top_tie_fx04_never_picks_alphabetical_winner[1-1]
+ERROR core\tests\test_v2_i2.py::test_top_tie_fx04_never_picks_alphabetical_winner[3-0]
+ERROR core\tests\test_v2_i2.py::test_top_tie_fx04_never_picks_alphabetical_winner[3-1]
+ERROR core\tests\test_v2_i2.py::test_boundary_expansion_fx14_and_top_k_invariance
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states0-None-gauge-NO_OBSERVED_ENTITIES]
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states1-fields1-gauge-IDENTITY_UNATTRIBUTABLE]
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states2-fields2-gauge-INSUFFICIENT_COVERAGE_ALL]
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states3-None-gauge-NO_USABLE_CANDIDATE]
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states4-None-counter-NO_USABLE_CANDIDATE]
+ERROR core\tests\test_v2_i2.py::test_minimal_abstention_not_a_technical_failure[states5-fields5-gauge-NO_USABLE_CANDIDATE]
+ERROR core\tests\test_v2_i2.py::test_complete_universe_includes_no_trigger_and_not_assessable
+ERROR core\tests\test_v2_i2.py::test_competitors_open_without_veto - FileNotF...
+ERROR core\tests\test_v2_i2.py::test_unknown_logs_do_not_add_score_or_packet_loss
+ERROR core\tests\test_v2_i2.py::test_1000_transport_copies_and_permutation_fx11_fx12
+ERROR core\tests\test_v2_i2.py::test_duplicate_facts_transport_keeps_decision
+ERROR core\tests\test_v2_i2.py::test_display_alias_is_cosmetic_and_not_analytical
+ERROR core\tests\test_v2_i2.py::test_redundant_sensors_do_not_vote - FileNotF...
+ERROR core\tests\test_v2_i2.py::test_raw_owners_never_merge_without_binding_fx13
+ERROR core\tests\test_v2_i2.py::test_neutral_identity_binding_is_scoped_and_max_not_sum
+ERROR core\tests\test_v2_i2.py::test_conflicting_or_out_of_scope_identity_binding_is_error
+ERROR core\tests\test_v2_i2.py::test_broken_or_invalidated_finding_is_technical_error[fact_refs-value0]
+ERROR core\tests\test_v2_i2.py::test_broken_or_invalidated_finding_is_technical_error[status-invalidated]
+ERROR core\tests\test_v2_i2.py::test_broken_or_invalidated_finding_is_technical_error[invalidated-True]
+ERROR core\tests\test_v2_i2.py::test_duplicate_id_with_conflicting_payload_is_error
+ERROR core\tests\test_v2_i2.py::test_rehashed_decision_tampering_fails_semantic_replay[score]
+ERROR core\tests\test_v2_i2.py::test_rehashed_decision_tampering_fails_semantic_replay[selected]
+ERROR core\tests\test_v2_i2.py::test_rehashed_decision_tampering_fails_semantic_replay[band]
+ERROR core\tests\test_v2_i2.py::test_rehashed_decision_tampering_fails_semantic_replay[lineage]
+ERROR core\tests\test_v2_i2.py::test_diagnosis_exact_mirror_and_rehashed_tampering
+ERROR core\tests\test_v2_i2.py::test_immutable_snapshot_and_repeat_determinism
+ERROR core\tests\test_v2_i2.py::test_ranking_and_diagnosis_are_pure - FileNot...
+ERROR core\tests\test_v2_i2.py::test_resource_limits_are_errors_not_abstention[policy0]
+ERROR core\tests\test_v2_i2.py::test_resource_limits_are_errors_not_abstention[policy1]
+ERROR core\tests\test_v2_i2.py::test_resource_limits_are_errors_not_abstention[policy2]
+ERROR core\tests\test_v2_i2.py::test_real_origin_rejected - FileNotFoundError...
+ERROR core\tests\test_v2_i2.py::test_fx15_robust_median_mad_score_20 - FileNo...
+ERROR core\tests\test_v2_i2.py::test_coverage_reason_is_all_claims_not_any - ...
+ERROR core\tests\test_v2_i2.py::test_policy_mismatch_and_unknown_display_alias_are_errors
+ERROR core\tests\test_v2_i2.py::test_log_only_entity_is_retained_but_not_a_CF_candidate
+ERROR core\tests\test_v2_i5a.py::test_counter_without_recipe_remains_unassessable
+ERROR core\tests\test_v2_interpretation.py::test_enrichment_replays_preserves_baseline_and_explains_all_candidates
+ERROR core\tests\test_v2_interpretation.py::test_old_or_wrong_phase_permits_do_not_authorize_reopening[change0]
+ERROR core\tests\test_v2_interpretation.py::test_old_or_wrong_phase_permits_do_not_authorize_reopening[change1]
+ERROR core\tests\test_v2_interpretation.py::test_old_or_wrong_phase_permits_do_not_authorize_reopening[change2]
+ERROR core\tests\test_v2_interpretation.py::test_guarded_cli_explanation_never_opens_raw_sources
+ERROR core\tests\test_v2_interpretation.py::test_guarded_cli_fresh_artificial_trace_read
+ERROR core\tests\test_v2_interpretation.py::test_rehashed_mirror_tampering_and_injected_semantics_are_rejected
+ERROR core\tests\test_v2_interpretation.py::test_tie_and_all_candidates_are_preserved_by_optional_enrichment[tie]
+ERROR core\tests\test_v2_interpretation.py::test_fresh_read_checks_original_hash_and_never_publishes_on_failure
+ERROR core\tests\test_v2_interpretation.py::test_completion_pin_is_checked_before_extra_source_read
+ERROR core\tests\test_v2_interpretation.py::test_historical_read_cannot_disable_guard
+ERROR core\tests\test_v2_interpretation.py::test_opt_in_and_separate_read_flag_are_required_before_io
+ERROR core\tests\test_v2_interpretation_shards.py::test_streamed_reconstruction_is_exact_frozen_encode_including_unicode_and_nulls
+ERROR core\tests\test_v2_interpretation_shards.py::test_every_link_attribute_reference_and_qa_roundtrips_without_truncation
+ERROR core\tests\test_v2_interpretation_shards.py::test_fragment_corruption_loss_order_and_duplicates_are_rejected[bytes]
+ERROR core\tests\test_v2_interpretation_shards.py::test_fragment_corruption_loss_order_and_duplicates_are_rejected[missing]
+ERROR core\tests\test_v2_interpretation_shards.py::test_fragment_corruption_loss_order_and_duplicates_are_rejected[truncated]
+ERROR core\tests\test_v2_interpretation_shards.py::test_fragment_corruption_loss_order_and_duplicates_are_rejected[reordered]
+ERROR core\tests\test_v2_interpretation_shards.py::test_fragment_corruption_loss_order_and_duplicates_are_rejected[duplicate]
+ERROR core\tests\test_v2_interpretation_shards.py::test_rehashed_header_change_still_fails_full_logical_checksum
+ERROR core\tests\test_v2_interpretation_shards.py::test_rehashed_issue_attribute_change_is_detected_by_complete_reconstruction
+ERROR core\tests\test_v2_interpretation_shards.py::test_wrong_row_count_is_rejected_even_with_coherent_offsets
+ERROR core\tests\test_v2_interpretation_shards.py::test_shards_cannot_enable_semantic_roles_or_add_points
+ERROR core\tests\test_v2_interpretation_shards.py::test_unreferenced_files_in_global_manifest_are_rejected
+ERROR core\tests\test_v2_interpretation_shards.py::test_nonnull_correlation_with_no_links_preserves_all_missing_id_issues
+ERROR core\tests\test_v2_interpretation_shards.py::test_unsafe_fragment_paths_fail_before_any_escape_read
+ERROR core\tests\test_v2_interpretation_shards.py::test_missing_range_and_wrong_record_count_cannot_hide_links
+ERROR core\tests\test_v2_interpretation_shards.py::test_expected_global_pin_and_completion_marker_are_enforced
+ERROR core\tests\test_v2_interpretation_shards.py::test_qa_fields_cannot_be_dropped_from_header
+ERROR core\tests\test_v2_interpretation_shards.py::test_oversize_record_and_total_abort_instead_of_truncating
+ERROR core\tests\test_v2_interpretation_shards.py::test_create_only_and_protected_root_no_overwrite
+ERROR core\tests\test_v2_interpretation_shards.py::test_frozen_markdown_preview_preserves_total_without_invented_or_lost_rows
+ERROR core\tests\test_v2_interpretation_shards.py::test_new_transport_has_same_complete_logical_report_as_accepted_extension
+ERROR core\tests\test_v2_interpretation_shards.py::test_guarded_new_cli_and_independent_verifier
+ERROR core\tests\test_v2_interpretation_shards.py::test_no_fresh_mode_does_not_require_original_source
+ERROR core\tests\test_v2_interpretation_shards.py::test_old_authorization_or_missing_new_opt_in_is_rejected
+ERROR core\tests\test_v2_interpretation_shards.py::test_shards_keep_full_tie_selection_and_original_evidence_package[tie]
+FAILED core\tests\test_ranking_determinism.py::test_existing_hito1_synthetic_examples_integrate_without_promoting_them[positive]
+FAILED core\tests\test_ranking_determinism.py::test_existing_hito1_synthetic_examples_integrate_without_promoting_them[degraded]
+FAILED core\tests\test_t01_impact_anchors.py::test_original_t01_normative_regression_unmodified
+FAILED core\tests\test_v2_i1.py::test_units_prior_binding_checked_without_rediscovery
+FAILED core\tests\test_v2_i3.py::test_cli_complete_metrics_flow[states0-3-a-3]
+FAILED core\tests\test_v2_i3.py::test_cli_complete_metrics_flow[states1-1-None-2]
+FAILED core\tests\test_v2_i3.py::test_cli_complete_metrics_flow[states2-3-a-4]
+FAILED core\tests\test_v2_i3.py::test_cli_complete_metrics_flow[states3-3-None-0]
+FAILED core\tests\test_v2_i3.py::test_cli_complete_metrics_flow[states4-3-None-0]
+FAILED core\tests\test_v2_i3.py::test_roles_all_candidates_and_external_evaluation_metadata
+FAILED core\tests\test_v2_i3.py::test_context_not_promoted_to_positive_cause
+FAILED core\tests\test_v2_i3.py::test_replay_and_altered_refs - FileNotFoundE...
+FAILED core\tests\test_v2_i3.py::test_hash_mismatch_and_existing_destination
+FAILED core\tests\test_v2_i3.py::test_budget_insufficient_does_not_truncate_competitors
+FAILED core\tests\test_v2_i3.py::test_duplicate_observations_and_repeat_determinism
+FAILED core\tests\test_v2_i3.py::test_schema_and_replay_are_different_checks
+FAILED core\tests\test_v2_i3.py::test_cli_requires_synthetic_and_cancellation_no_publication
+FAILED core\tests\test_v2_i4.py::test_traces_only_native_role_caps[UNKNOWN-False-10]
+FAILED core\tests\test_v2_i4.py::test_traces_only_native_role_caps[CLIENT-True-10]
+FAILED core\tests\test_v2_i4.py::test_traces_only_native_role_caps[SERVER-True-30]
+FAILED core\tests\test_v2_i4.py::test_server_support_is_additional_not_same_span_twice
+FAILED core\tests\test_v2_i4.py::test_metrics_only_remains_functional - FileN...
+FAILED core\tests\test_v2_i4.py::test_metrics_plus_traces_raw_identities_not_lexically_fused
+FAILED core\tests\test_v2_i4.py::test_logs_text_is_context_not_packet_loss - ...
+FAILED core\tests\test_v2_i4.py::test_structured_logs_CF_only - FileNotFoundE...
+FAILED core\tests\test_v2_i4.py::test_trace_CF_only_and_overlap_with_duration
+FAILED core\tests\test_v2_i4.py::test_directed_dependency_positive_D_and_unknown_roles_no_D
+FAILED core\tests\test_v2_i4.py::test_required_premise_refutes_only_CF_claim
+FAILED core\tests\test_v2_i4.py::test_duplicates_permutations_do_not_add_votes
+FAILED core\tests\test_v2_i4.py::test_multimodal_CLI_and_replay - FileNotFoun...
+FAILED core\tests\test_v2_i4.py::test_no_sources_and_counterexamples_for_known_profiles
+FAILED core\tests\test_v2_i4.py::test_PS_is_conditional_not_a_requirement - F...
+FAILED core\tests\test_v2_i4.py::test_dependency_wrong_operation_cannot_bonus_D
+FAILED core\tests\test_v2_i4.py::test_rehashed_finding_grade_is_rejected - Fi...
+FAILED core\tests\test_v2_i4.py::test_duplicate_event_ID_conflict_is_technical
+FAILED core\tests\test_v2_i4.py::test_explicit_cross_source_mapping_does_not_create_independence
+FAILED core\tests\test_v2_i4.py::test_nonzero_grpc_not_automatically_own_failure_or_loss
+FAILED core\tests\test_v2_i4.py::test_missing_event_id_blocks_only_CF_not_native_trace
+FAILED core\tests\test_v2_i4.py::test_unknown_required_premise_does_not_refute_or_veto_all
+FAILED core\tests\test_v2_i4.py::test_replay_repeat_and_actual_multimodal_budget_failure
+FAILED core\tests\test_v2_i4.py::test_ambiguous_parent_children_do_not_establish_operational_direction
+FAILED core\tests\test_v2_i5a.py::test_authorized_entrypoint_not_synthetic_CLI
+FAILED core\tests\test_v2_i5a.py::test_guarded_CLI_fixture_and_sanitized_output
+FAILED core\tests\test_v2_i5a.py::test_missing_ids_and_modality_degrade_without_false_roles
+FAILED core\tests\test_v2_i5a.py::test_budget_error_is_not_abstention - FileN...
+FAILED core\tests\test_v2_i5a.py::test_pilot_replay_and_existing_destination
+46 failed, 673 passed, 1 skipped, 3 warnings, 148 errors in 152.68s (0:02:32)

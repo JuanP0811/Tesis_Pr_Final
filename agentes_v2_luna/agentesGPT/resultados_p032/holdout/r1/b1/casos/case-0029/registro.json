@@ -1,0 +1,162 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0029-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0029",
+  "case_id": "case-0029",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 195328,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-b11b1bd9",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-d4f18e40",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-39c8f083",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-5639bceb",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-7a543bdc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "impact"
+          ],
+          "evidence_id": "EV-5cb7c4c7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4a43a48a",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-84ea9dc8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-2bf6ae5c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-02d9964e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el origen más probable: su CPU sube marcadamente entre PRE y POST y su latencia p90 también aumenta. La carga de solicitudes baja ligeramente, por lo que el aumento de carga no explica el cambio. Esto apoya CPU como hipótesis, pero las unidades de las métricas no están certificadas y no se puede confirmar saturación.",
+        "Las trazas de llamadas a productcatalogservice muestran una gran subida en la duración medida por el cliente mientras la duración dentro de productcatalogservice permanece aproximadamente estable. Esto sugiere demora fuera del tiempo medido dentro del destino, aunque no localiza por sí solo si ocurre en el llamador, la red o una cola. No hay telemetría directa de red.",
+        "La duración de spans del servidor recommendationservice también aumenta. Puede ser propagación de llamadas lentas a productcatalogservice; su CPU cambia poco, así que la evidencia no permite establecerlo como origen independiente. No hay estado de Kubernetes para confirmar reinicios o motivos de terminación."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La subida propia de CPU de productcatalogservice coincide con un aumento de su latencia p90 pese a que su carga desciende ligeramente. Es la señal más fuerte de cambio local y puede contribuir a demoras observadas por sus llamadores, aunque las trazas servidor de algunas operaciones no reflejan ese aumento.",
+          "confidence": 0.76,
+          "evidence_ids": [
+            "EV-b11b1bd9",
+            "EV-d4f18e40",
+            "EV-39c8f083",
+            "EV-5639bceb",
+            "EV-7a543bdc",
+            "EV-5cb7c4c7",
+            "EV-4a43a48a"
+          ],
+          "failure_type": "cpu",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La latencia dentro de recommendationservice aumenta y podría indicar una demora local. Sin embargo, sus llamadas a productcatalogservice también se alargan mientras los spans de servidor del destino permanecen estables; por eso es igualmente plausible que la demora sea propagada y el sustento como origen es débil.",
+          "confidence": 0.35,
+          "evidence_ids": [
+            "EV-84ea9dc8",
+            "EV-2bf6ae5c"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La duración medida por frontendservice al llamar a recommendationservice aumenta. La duración del lado servidor de recommendationservice también sube, de modo que frontendservice puede estar informando el impacto de una demora aguas abajo; no hay señal propia suficiente para atribuirle la causa.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-02d9964e"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 267462,
+    "output_tokens": 4287,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontendservice"
+    ],
+    "seconds": 97.59400000001187,
+    "status": "diagnosed",
+    "tool_calls": 45,
+    "top1": "productcatalogservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

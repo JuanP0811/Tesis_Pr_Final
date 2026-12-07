@@ -1,0 +1,138 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0019-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0019",
+  "case_id": "case-0019",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 75520,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-ed353d81",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-d1259240",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-336ea2f4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-7cf0a51a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-ad63d2ae",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-f0371654",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-c7fd064c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice destaca porque sus latencias propias aumentan marcadamente entre PRE y POST, y la duración servidor de PlaceOrder también crece. Sus métricas de CPU cambian poco; no hay señales para asignar CPU, memoria, OOMKilled o CrashLoopBackOff.",
+        "Las llamadas de checkoutservice a currencyservice y emailservice muestran colas de latencia cliente mayores, mientras sus duraciones servidor permanecen aproximadamente estables. Esto no distingue por sí solo red, espera o trabajo en checkoutservice. Las trazas de currencyservice con frontend y las de emailservice no muestran un cambio servidor comparable.",
+        "No se recolectó estado de Kubernetes y las unidades de métricas y trazas no están certificadas; por tanto, no se puede confirmar un mecanismo de fallo."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia propia de checkoutservice aumenta fuertemente en POST y el span servidor de PlaceOrder crece en la misma dirección. Las llamadas a dependencias pueden contribuir, pero la evidencia disponible localiza mejor el problema en el procesamiento de checkoutservice y no determina la familia de fallo.",
+          "confidence": 0.84,
+          "evidence_ids": [
+            "EV-ed353d81",
+            "EV-d1259240",
+            "EV-336ea2f4"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: la latencia cliente de la llamada checkoutservice→currencyservice aumenta, aunque la duración medida dentro de currencyservice baja ligeramente. Podría contribuir una demora en esa ruta, pero los spans de currencyservice atendiendo llamadas de frontend se mantienen estables, así que no queda localizado en el servicio destino.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-ad63d2ae",
+            "EV-7cf0a51a"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: crece la cola de latencia cliente de envío de correo desde checkoutservice, mientras el tiempo servidor de emailservice cambia poco. Esto deja abierta una demora en la ruta o una espera originada en el llamador; las señales no atribuyen causalidad a emailservice.",
+          "confidence": 0.16,
+          "evidence_ids": [
+            "EV-c7fd064c",
+            "EV-f0371654"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 117389,
+    "output_tokens": 2486,
+    "ranking": [
+      "checkoutservice",
+      "currencyservice",
+      "emailservice"
+    ],
+    "seconds": 57.51600000000326,
+    "status": "diagnosed",
+    "tool_calls": 23,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

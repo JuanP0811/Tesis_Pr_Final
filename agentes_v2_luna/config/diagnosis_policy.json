@@ -1,0 +1,4 @@
+{
+  "allowed_services": ["adservice", "cartservice", "checkoutservice", "currencyservice", "emailservice", "frontend", "paymentservice", "productcatalogservice", "recommendationservice", "shippingservice"],
+  "allowed_failure_types": ["cpu", "memory", "oom_killed", "crash_loop", "network_delay", "network_loss", "unknown"]
+}

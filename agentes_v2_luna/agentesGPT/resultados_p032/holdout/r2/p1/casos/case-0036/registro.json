@@ -1,0 +1,201 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0036-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0036",
+  "case_id": "case-0036",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 587904,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-03490ed4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-fefbff57",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-62f798e2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-486875b1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-41c93570",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d80f9833",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-ac30a2a5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "fault_identification",
+            "context"
+          ],
+          "evidence_id": "EV-191faeea",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-9054b072",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-99887e3b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-278d49b5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-f8b2b412",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-113c10ac",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La demora de llamadas a productcatalogservice contrasta con spans servidor de catálogo rápidos: las trazas no separan red, espera previa, tiempo no instrumentado ni una falla intermitente. Las métricas propias del catálogo cambiaron, pero no establecen el mecanismo causal.",
+        "recommendationservice muestra latencia propia alta al servir recomendaciones y errores al llamar al catálogo; parte de su degradación puede ser propagación. checkoutservice también se ralentiza, pero sus trazas no aíslan una causa interna.",
+        "No hay datos de Kubernetes; las métricas agregadas no permiten confirmar saturación, OOMKilled ni CrashLoopBackOff. Las unidades de métricas y trazas no están certificadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El catálogo es el punto común de llamadas con grandes aumentos de latencia cliente y errores en varios llamadores. Sus métricas propias también muestran cambios de latencia, memoria y diskio. Sin embargo, los spans servidor de las operaciones de catálogo permanecen rápidos, por lo que la evidencia localiza el problema asociado a este servicio o a sus llamadas sin demostrar que el proceso del catálogo sea el origen.",
+          "confidence": 0.66,
+          "evidence_ids": [
+            "EV-03490ed4",
+            "EV-fefbff57",
+            "EV-62f798e2",
+            "EV-486875b1",
+            "EV-41c93570",
+            "EV-191faeea"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La operación servidor de recomendaciones se vuelve mucho más lenta y aumentan memoria y latencia propias; además, aparecen errores al solicitar ListProducts. La demora de esa dependencia puede explicar parte de la lentitud de recomendaciones, así que queda como alternativa plausible al catálogo.",
+          "confidence": 0.47,
+          "evidence_ids": [
+            "EV-278d49b5",
+            "EV-f8b2b412",
+            "EV-d80f9833",
+            "EV-ac30a2a5",
+            "EV-9054b072"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "PlaceOrder muestra un aumento marcado de duración y errores en la perspectiva servidor de checkoutservice. Sus llamadas a catálogo también se demoran, así que el síntoma puede propagarse desde esa dependencia; las trazas disponibles no aíslan el origen dentro de checkoutservice.",
+          "confidence": 0.31,
+          "evidence_ids": [
+            "EV-113c10ac",
+            "EV-99887e3b",
+            "EV-486875b1"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 812260,
+    "output_tokens": 18616,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 476.403375,
+    "status": "diagnosed",
+    "tool_calls": 120,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,150 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0020-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0020",
+  "case_id": "case-0020",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 932608,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3e7655f4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-f734094c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-c157998b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fbcd10d3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-068a405d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-5f30f054",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-4fbf44ef",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-2bd61ea6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el servicio con mayor sustento: su latencia agregada aumenta marcadamente y la perspectiva servidor de PlaceOrder también se vuelve mucho más lenta. Esto localiza la demora en una operación atendida por checkoutservice, pero no establece si la causa está en su procesamiento o en las dependencias que espera.",
+        "La duración cliente aumenta también en llamadas a varias dependencias; algunas no tienen perspectiva servidor disponible. Por ello no se puede separar el tiempo de checkoutservice, los destinos y la red, ni asignar una familia específica como network_delay.",
+        "El aumento de memoria de checkoutservice no demuestra presión de memoria. No hay señales de Kubernetes para confirmar OOMKilled o CrashLoopBackOff, y las métricas no incluyen límites ni datos por pod.",
+        "Los errores de frontend son un síntoma sin operación o destino especificado. La tasa de errores de frontend en métricas no puede compararse porque no hay muestras POST."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia de checkoutservice crece de forma marcada y la perspectiva servidor de PlaceOrder muestra un aumento similar, mientras frontendservice registra fallos en esa misma operación. Es la señal más directa que localiza la demora en un servicio. Las dependencias lentas pueden contribuir y el mecanismo no queda determinado.",
+          "confidence": 0.88,
+          "evidence_ids": [
+            "EV-3e7655f4",
+            "EV-f734094c",
+            "EV-fbcd10d3",
+            "EV-c157998b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: paymentservice muestra un aumento en la cola de latency-90. Sin embargo, la perspectiva servidor de Charge baja en p50 y p90, así que la evidencia no atribuye a paymentservice la gran demora observada por checkoutservice.",
+          "confidence": 0.19,
+          "evidence_ids": [
+            "EV-068a405d",
+            "EV-5f30f054"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: frontend registra nuevos mensajes «request error» y la llamada cliente PlaceOrder se vuelve mucho más lenta. La perspectiva servidor también se ralentiza en checkoutservice, por lo que la señal de frontend puede ser propagación de la demora y no evidencia clara de origen en frontend.",
+          "confidence": 0.13,
+          "evidence_ids": [
+            "EV-4fbf44ef",
+            "EV-2bd61ea6",
+            "EV-fbcd10d3"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 1105481,
+    "output_tokens": 16849,
+    "ranking": [
+      "checkoutservice",
+      "paymentservice",
+      "frontend"
+    ],
+    "seconds": 430.575284,
+    "status": "diagnosed",
+    "tool_calls": 118,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "piloto_gemini_flash.json",
+  "budget": {"tokens": 800000},
+  "parameters": {"temperature": 0.3, "top_p": 1},
+  "fractions": {"metrics": 0.12, "logs": 0.12, "traces": 0.12, "k8s": 0.12, "rca": 0.52},
+  "request_timeout_cap_seconds": 600,
+  "batch_limits": {
+    "max_total_tokens": 35000000,
+    "max_total_llm_calls": 16320,
+    "max_total_seconds": 172800
+  }
+}

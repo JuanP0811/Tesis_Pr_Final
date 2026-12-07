@@ -1,0 +1,409 @@
+{
+  "abstained": true,
+  "abstention_reason": "TOP_BAND_TIE",
+  "agent_runs": {},
+  "b0_variant": "b0_mm",
+  "case_id": "case-2015",
+  "config_hash": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+  "diagnosis": {
+    "confidence": null,
+    "missing_signals": [
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      }
+    ],
+    "ranking": [
+      {
+        "confidence": 0.833333,
+        "evidence_ids": [
+          "ev-70917fa5b33b5c0f",
+          "ev-47a9adf05d422a55",
+          "ev-e76c52ed0dac89d9",
+          "ev-33b4e2135968780f",
+          "ev-1eef58c301ed2f27",
+          "ev-00cc1d8282291dc7"
+        ],
+        "evidence_roles": [
+          "support",
+          "context",
+          "context",
+          "context",
+          "context",
+          "context"
+        ],
+        "failure_type": "memory",
+        "rank_max": 2,
+        "rank_min": 1,
+        "service": "checkoutservice",
+        "tie_group": 1
+      },
+      {
+        "confidence": 0.833333,
+        "evidence_ids": [
+          "ev-3430272752b2a994",
+          "ev-a097de60a2148b18",
+          "ev-1a9bb73727e7637c",
+          "ev-663b6b18d34b649e",
+          "ev-11cf5b150c71b07f",
+          "ev-13faf1ac6cd46e43"
+        ],
+        "evidence_roles": [
+          "support",
+          "context",
+          "context",
+          "context",
+          "context",
+          "context"
+        ],
+        "failure_type": "memory",
+        "rank_max": 2,
+        "rank_min": 1,
+        "service": "productcatalogservice",
+        "tie_group": 1
+      }
+    ]
+  },
+  "evidence_records": [
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-00cc1d8282291dc7",
+      "kind": null,
+      "observation": "Regla K5 en checkoutservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K5"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-11cf5b150c71b07f",
+      "kind": null,
+      "observation": "Regla K4 en productcatalogservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K4"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-13faf1ac6cd46e43",
+      "kind": null,
+      "observation": "Regla K5 en productcatalogservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K5"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-1a9bb73727e7637c",
+      "kind": null,
+      "observation": "Regla K2 en productcatalogservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K2"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-1eef58c301ed2f27",
+      "kind": null,
+      "observation": "Regla K4 en checkoutservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K4"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-33b4e2135968780f",
+      "kind": null,
+      "observation": "Regla K3 en checkoutservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K3"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {
+        "analysis": 86282240.0,
+        "delta": 69849088.0,
+        "effective_grade": 3,
+        "grade": 3,
+        "mad_ratio": 160.122066,
+        "reference": 16433152.0,
+        "supporting_post_blocks": 3,
+        "symmetric_effect": 0.680026,
+        "zero_mad_fallback": false
+      },
+      "entity": null,
+      "evidence_id": "ev-3430272752b2a994",
+      "kind": null,
+      "observation": "Regla V2.LA.NATIVE_SHIFT en productcatalogservice. Valores estructurados PRE/POST: {\"analysis\": 86282240.0, \"delta\": 69849088.0, \"effective_grade\": 3, \"grade\": 3, \"mad_ratio\": 160.122066, \"reference\": 16433152.0, \"supporting_post_blocks\": 3, \"symmetric_effect\": 0.680026, \"zero_mad_fallback\": false}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "V2.LA.NATIVE_SHIFT"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": [
+        "mem"
+      ],
+      "source": "metrics",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-47a9adf05d422a55",
+      "kind": null,
+      "observation": "Regla K1 en checkoutservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K1"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-663b6b18d34b649e",
+      "kind": null,
+      "observation": "Regla K3 en productcatalogservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K3"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {
+        "analysis": 11913216.0,
+        "delta": 11626496.0,
+        "effective_grade": 3,
+        "grade": 3,
+        "mad_ratio": null,
+        "reference": 286720.0,
+        "supporting_post_blocks": 3,
+        "symmetric_effect": 0.952996,
+        "zero_mad_fallback": true
+      },
+      "entity": null,
+      "evidence_id": "ev-70917fa5b33b5c0f",
+      "kind": null,
+      "observation": "Regla V2.LA.NATIVE_SHIFT en checkoutservice. Valores estructurados PRE/POST: {\"analysis\": 11913216.0, \"delta\": 11626496.0, \"effective_grade\": 3, \"grade\": 3, \"mad_ratio\": null, \"reference\": 286720.0, \"supporting_post_blocks\": 3, \"symmetric_effect\": 0.952996, \"zero_mad_fallback\": true}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "V2.LA.NATIVE_SHIFT"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": [
+        "mem"
+      ],
+      "source": "metrics",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-a097de60a2148b18",
+      "kind": null,
+      "observation": "Regla K1 en productcatalogservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K1"
+      },
+      "relation": null,
+      "service": "productcatalogservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    },
+    {
+      "caveats": [
+        "La ausencia de evidencia no es salud.",
+        "La localización no es prueba de causa.",
+        "Solo agregados PRE/POST; no persistencia por bloques."
+      ],
+      "comparisons": null,
+      "data": {},
+      "entity": null,
+      "evidence_id": "ev-e76c52ed0dac89d9",
+      "kind": null,
+      "observation": "Regla K2 en checkoutservice. Valores estructurados PRE/POST: {}.",
+      "phase": "PRE→POST",
+      "provenance": {
+        "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+        "mm_version": "1.0.1",
+        "rule": "K2"
+      },
+      "relation": null,
+      "service": "checkoutservice",
+      "signal": null,
+      "source": "kubernetes",
+      "truncated": null,
+      "window": null
+    }
+  ],
+  "inference_level": "deterministic_rules",
+  "method": "b0",
+  "repetition": 1,
+  "statement": "Sin causa raíz única: empate en la banda superior (checkoutservice, productcatalogservice).",
+  "tie_note": "Orden lexicográfico dentro de cada banda solo para serializar; no expresa prioridad. La evaluación de empates usa bandas, no posiciones. Confidence es prioridad normalizada, no probabilidad."
+}

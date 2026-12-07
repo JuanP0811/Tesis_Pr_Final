@@ -1,0 +1,8 @@
+{
+  "copied_from": "b0_baseline (read-only)",
+  "frozen_inputs_sha256": {
+    "units_registry.v1.json": "91e5b3251bce9826e04954a4ac61d85a124564f1a9296d9eac7063422354ea39",
+    "operational_units.v2.json": "78bf9ec0125cc605bb1c81963d14e998b15dc041a0538837ccc19c1d6a6c1a8d",
+    "freeze_profile.json": "98b688a43b69c9fcf9bb109afc91311302733e0d8a40ef3591d9f8fb80e0aec0"
+  }
+}

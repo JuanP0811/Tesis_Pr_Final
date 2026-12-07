@@ -1,0 +1,4 @@
+{
+  "extends": "campana_gemini.json",
+  "prompts_dir": "prompts_especialistas_v2"
+}

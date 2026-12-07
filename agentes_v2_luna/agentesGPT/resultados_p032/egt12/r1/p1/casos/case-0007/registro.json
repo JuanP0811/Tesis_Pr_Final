@@ -1,0 +1,135 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r1\\runs\\p1-case-0007-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0007",
+  "case_id": "case-0007",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 501632,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-62344881",
+          "inference_level": "inferred",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-f000bec6",
+          "inference_level": "inferred",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3257ec7c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-38f3523d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-4a88034b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-68d6d79a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-8a53c64e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice presenta aumentos propios muy marcados de CPU y memoria, pero las unidades no están certificadas y no hay límites ni métricas por pod; los registros no permiten distinguir cuál cambio explica la demora. Por ello la familia queda como unknown.",
+        "Las trazas de cartservice y shippingservice solo reflejan el tiempo desde checkoutservice; sin perspectiva servidor no separan destino, llamador y red. Kubernetes no fue recolectado, y las trazas no registran errores en las operaciones citadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato con mayor sustento: su CPU y memoria agregadas subieron abruptamente mientras el workload medio cambió poco, y el tiempo servidor de PlaceOrder aumentó marcadamente. Las trazas muestran que varios destinos con perspectiva servidor no se volvieron más lentos; la evidencia localiza mejor el problema en checkoutservice, pero no determina si CPU, memoria u otro mecanismo lo causó.",
+          "confidence": 0.84,
+          "evidence_ids": [
+            "EV-62344881",
+            "EV-f000bec6",
+            "EV-3257ec7c",
+            "EV-38f3523d"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa plausible: la llamada de checkoutservice a GetCart tuvo un aumento extremo en su p90 y la latencia p90 propia de cartservice subió moderadamente. Sin spans servidor de cartservice no se puede atribuir la demora al destino; parte o toda puede estar en checkoutservice o la red.",
+          "confidence": 0.28,
+          "evidence_ids": [
+            "EV-4a88034b",
+            "EV-68d6d79a"
+          ],
+          "failure_type": "unknown",
+          "service": "cartservice"
+        },
+        {
+          "causal_explanation": "Alternativa más débil: el tiempo servidor de SendOrderConfirmation en emailservice aumentó, con un incremento moderado de su p90 propio. Esto puede contribuir a la demora observada, aunque no explica por sí solo el fuerte aumento de PlaceOrder y no hay señal de error ni evidencia suficiente para establecer la causa.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-8a53c64e"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 695209,
+    "output_tokens": 18800,
+    "ranking": [
+      "checkoutservice",
+      "cartservice",
+      "emailservice"
+    ],
+    "seconds": 447.395512,
+    "status": "diagnosed",
+    "tool_calls": 88,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

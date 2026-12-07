@@ -1,0 +1,207 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r1\\runs\\p1-case-0005-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0005",
+  "case_id": "case-0005",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 431616,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4d1a6331",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fd3edf1a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-13008b6d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-024566a3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-9804c6d5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-45479444",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-7a7e7b8b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-cf6fbe3e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-334ebf86",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-387c22c3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-eb931139",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-c626f679",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-91088d89",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-b4e46712",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las trazas muestran que PlaceOrder se alarga dentro de checkoutservice y que las llamadas salientes a varios destinos se demoran de forma parecida. La duración de cliente incluye espera y red; los registros originales disponibles no incluyen las duraciones servidor de esos destinos, así que no distinguen entre procesamiento de checkoutservice y una causa compartida en llamadas o red.",
+        "Las métricas muestran aumentos propios de latencia en emailservice y paymentservice, pero no permiten determinar si explican la demora de checkoutservice o son efectos relacionados. CPU aumentó moderadamente en checkoutservice y bajó en paymentservice; no hay señales que establezcan CPU, memoria, OOMKilled, CrashLoopBackOff ni que distingan demora de pérdida de red.",
+        "Los logs citados describen principalmente actividad y cambios de distribución de solicitudes; no identifican errores o terminaciones. Kubernetes no fue recolectado."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia de PlaceOrder aumenta marcadamente tanto en la perspectiva servidor de checkoutservice como en la observación desde frontendservice. Además, varias llamadas salientes de checkoutservice presentan un aumento de latencia de cliente cercano y generalizado. Esto localiza el impacto alrededor del procesamiento de checkoutservice y sus llamadas, pero no permite separar procesamiento local de espera o red.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-4d1a6331",
+            "EV-fd3edf1a",
+            "EV-13008b6d",
+            "EV-024566a3",
+            "EV-9804c6d5",
+            "EV-45479444",
+            "EV-7a7e7b8b",
+            "EV-cf6fbe3e"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Las métricas muestran un aumento marcado de latencia propia en emailservice, mientras CPU y workload permanecen aproximadamente estables o bajan levemente. Es una alternativa plausible, aunque las trazas disponibles solo muestran la perspectiva cliente de la llamada y no aportan una duración servidor original para confirmar que emailservice origine la demora observada.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-334ebf86",
+            "EV-387c22c3",
+            "EV-eb931139",
+            "EV-13008b6d"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "paymentservice también presenta aumento de latencia propia pese a leves descensos en CPU y workload. Puede contribuir a las observaciones, pero la perspectiva cliente de su llamada no distingue demora del destino, del llamador o de la red.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-c626f679",
+            "EV-91088d89",
+            "EV-b4e46712",
+            "EV-024566a3"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 605776,
+    "output_tokens": 13615,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "paymentservice"
+    ],
+    "seconds": 342.960264,
+    "status": "diagnosed",
+    "tool_calls": 90,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

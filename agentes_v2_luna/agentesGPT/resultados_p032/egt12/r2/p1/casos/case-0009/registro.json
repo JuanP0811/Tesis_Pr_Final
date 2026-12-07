@@ -1,0 +1,186 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r2\\runs\\p1-case-0009-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0009",
+  "case_id": "case-0009",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 439680,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-68b36f1b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-48845021",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-2f7510b2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-5a3cfb4b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-10719c65",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-4f610b49",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-69c85b30",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-55ce216b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-165cec1c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-0c42b679",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-2b4db376",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-b0330c97",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice muestra un aumento claro de latencia propia en PlaceOrder, pero su operación puede incluir esperas en dependencias; las trazas no identifican el mecanismo causal.",
+        "Las llamadas a currencyservice se vuelven mucho más lentas desde los clientes mientras el tiempo medido dentro de currencyservice permanece estable. Esto no distingue demora de red de espera o colas en el lado cliente.",
+        "Las métricas agregadas de currencyservice muestran mayor latencia, aunque las duraciones servidor de las operaciones observadas no aumentan; esta discrepancia impide atribuirle con confianza el origen.",
+        "frontend y frontendservice son nombres usados por fuentes distintas; las trazas atribuidas a frontendservice no demuestran por sí solas que la causa esté en frontend.",
+        "No hay estado de Kubernetes ni evidencia por servicio citada aquí que establezca CPU, memoria, OOMKilled o CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "PlaceOrder aumenta marcadamente en las métricas de checkoutservice y en la duración servidor de la operación. Es la señal más directa de un servicio cuya operación se degradó; las demoras hacia currencyservice pueden contribuir, así que el origen dentro de checkoutservice no queda demostrado.",
+          "confidence": 0.57,
+          "evidence_ids": [
+            "EV-68b36f1b",
+            "EV-48845021",
+            "EV-2f7510b2",
+            "EV-5a3cfb4b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "currencyservice presenta un aumento en sus métricas agregadas y las llamadas hacia él tienen una latencia cliente muy superior desde checkoutservice. Sin embargo, las duraciones servidor de Convert y GetSupportedCurrencies permanecen estables o bajan, por lo que una causa en el servicio no está confirmada frente a demora de red o espera del cliente.",
+          "confidence": 0.29,
+          "evidence_ids": [
+            "EV-69c85b30",
+            "EV-55ce216b",
+            "EV-10719c65",
+            "EV-4f610b49",
+            "EV-2b4db376",
+            "EV-b0330c97"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "frontend registra mayor latencia agregada, y las trazas de frontendservice muestran demoras en llamadas a currencyservice. Estas señales pueden ser propagación de la degradación observada en dependencias; la correspondencia entre los nombres de ambas fuentes no está resuelta por los datos.",
+          "confidence": 0.14,
+          "evidence_ids": [
+            "EV-165cec1c",
+            "EV-0c42b679",
+            "EV-2b4db376"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 597411,
+    "output_tokens": 15489,
+    "ranking": [
+      "checkoutservice",
+      "currencyservice",
+      "frontend"
+    ],
+    "seconds": 394.220198,
+    "status": "diagnosed",
+    "tool_calls": 97,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

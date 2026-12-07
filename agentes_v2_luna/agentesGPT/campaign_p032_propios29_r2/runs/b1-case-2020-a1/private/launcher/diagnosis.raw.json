@@ -1,0 +1,63 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-398f5c3",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-c6f43ec2",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["fault_identification", "context"],
+      "evidence_id": "EV-1dbb65ba",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-7aafe9b7",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-2b00543b",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "La evidencia localiza el problema más probablemente en currencyservice: las llamadas desde frontend y checkoutservice se vuelven muy lentas en POST. Eventos Kubernetes registran fallos de sondas de salud por timeout durante POST, aunque la fotografía posterior muestra el pod listo y sin reinicios.",
+    "La familia causal no queda establecida. Las trazas de raíz del servidor currencyservice no muestran un aumento comparable de latencia; esto deja abierta una demora en la comunicación o una diferencia de instrumentación. No hay métricas de red.",
+    "Las métricas disponibles no muestran cambios propios de CPU o memoria que sustenten esas familias. Los eventos Kubernetes son una fotografía posterior y no prueban por sí solos el estado histórico."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Candidato principal: las demoras extremas en solicitudes de varios clientes hacia currencyservice, junto con los timeouts de sus sondas de salud en POST, apuntan a este servicio como origen más probable. La evidencia no identifica el mecanismo.",
+      "confidence": 0.78,
+      "evidence_ids": ["EV-398f5c3", "EV-c6f43ec2", "EV-1dbb65ba"],
+      "failure_type": "unknown",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "frontend presenta latencias muy elevadas en sus solicitudes entrantes en POST, pero sus llamadas lentas a currencyservice pueden explicar esa demora como propagación.",
+      "confidence": 0.16,
+      "evidence_ids": ["EV-7aafe9b7", "EV-398f5c3"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "checkoutservice también muestra PlaceOrder mucho más lento en POST; la demora de sus llamadas a currencyservice ofrece una explicación alternativa como síntoma propagado.",
+      "confidence": 0.06,
+      "evidence_ids": ["EV-2b00543b", "EV-c6f43ec2"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    }
+  ],
+  "status": "diagnosed"
+}

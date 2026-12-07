@@ -1,0 +1,32 @@
+{
+  "checkoutservice": {
+    "cpu": [
+      1,
+      1
+    ],
+    "mem": [
+      100,
+      100
+    ]
+  },
+  "productcatalogservice": {
+    "cpu": [
+      1,
+      1
+    ],
+    "mem": [
+      100,
+      100
+    ]
+  },
+  "currencyservice": {
+    "cpu": [
+      1,
+      1
+    ],
+    "mem": [
+      100,
+      100
+    ]
+  }
+}

@@ -1,0 +1,1469 @@
+{
+  "abstention_reason": "TOP_BAND_TIE",
+  "alternatives": [
+    {
+      "rank_max": 5,
+      "rank_min": 5,
+      "score": 22,
+      "service": "frontend"
+    },
+    {
+      "rank_max": 6,
+      "rank_min": 6,
+      "score": 20,
+      "service": "cartservice"
+    },
+    {
+      "rank_max": 7,
+      "rank_min": 7,
+      "score": 10,
+      "service": "recommendationservice"
+    }
+  ],
+  "candidates": [
+    {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.001331,
+              "delta": 0.001067,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 38.920663,
+              "reference": 0.000264,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.669003,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "adservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.199917,
+              "delta": 0.199227,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 2714.90679,
+              "reference": 0.00069,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.993121,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          },
+          {
+            "data": {
+              "analysis": 18851840.0,
+              "delta": 6518784.0,
+              "effective_grade": 1,
+              "grade": 1,
+              "mad_ratio": 212.2,
+              "reference": 12333056.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.209037,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "mem"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [
+        "cpu"
+      ],
+      "service": "checkoutservice",
+      "type": "memory",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ],
+        "memory": [
+          "V2.LA.NATIVE_SHIFT[mem]"
+        ]
+      }
+    },
+    {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.010221,
+              "delta": 0.008037,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 19.437706,
+              "reference": 0.002184,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.647885,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "currencyservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.005733,
+              "delta": 0.005733,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": null,
+              "reference": 0.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 1.0,
+              "zero_mad_fallback": true
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          },
+          {
+            "data": {
+              "analysis": 18466816.0,
+              "delta": 17827840.0,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": null,
+              "reference": 638976.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.933112,
+              "zero_mad_fallback": true
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "mem"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "recommendationservice",
+            "symptom_only": true
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [
+        "cpu"
+      ],
+      "service": "productcatalogservice",
+      "type": "memory",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ],
+        "memory": [
+          "V2.LA.NATIVE_SHIFT[mem]"
+        ]
+      }
+    }
+  ],
+  "case_id": "case-2012",
+  "caveats": [
+    "La ausencia de evidencia no es salud.",
+    "La localización no es prueba de causa.",
+    "Solo agregados PRE/POST; no persistencia por bloques."
+  ],
+  "diagnosis_variant": "b0_mm",
+  "inputs_sha256": {
+    "findings": "55f7d66660a913adee8dd4207fe8faf86a01e2079abf84c0218252f77e465414",
+    "k8s": "aa1a0dc4b103400250b9186a9ec017b14baf7605eaac45092b870525b8d13b06",
+    "manifest": "d35bd447a0789f21cbccafd7269f698bb4bd912e36838b80a5c31d102dc0d1f4",
+    "missing_signals": "6a402940a21137518db5fc6ee52af680ba6d5d060b0dbb9352cde33e59207724",
+    "prediction": "22ed1eca84af8e472a20221bd900515a5ca73a348535ac20101b991d92266f5f",
+    "ranking": "4f05bb2a62c9e431add99616827a1483fc588bd41dc1abb00138d9e56d7e9244",
+    "topology": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+    "traces_agg": "de45fdaeee3df2047308bfe2f2c53a48d96b5dedb2f8d7b5593c5acf9d138384"
+  },
+  "missing_signals": [
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    },
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    },
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    }
+  ],
+  "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+  "mm_version": "1.0.1",
+  "root_cause": null,
+  "score_breakdown": {
+    "adservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "not_assessable"
+    },
+    "cartservice": {
+      "A": 2,
+      "A_metrics": 2,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 20,
+      "trace_status": "not_assessable"
+    },
+    "checkoutservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "assessable"
+    },
+    "currencyservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "assessable"
+    },
+    "emailservice": {
+      "A": 0,
+      "A_metrics": 0,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        }
+      ],
+      "total": 0,
+      "trace_status": "assessable"
+    },
+    "frontend": {
+      "A": 2,
+      "A_metrics": 2,
+      "A_trace": 1,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 1,
+      "callers_checked": [],
+      "total": 22,
+      "trace_status": "assessable"
+    },
+    "paymentservice": {
+      "A": 0,
+      "A_metrics": 0,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        }
+      ],
+      "total": 0,
+      "trace_status": "assessable"
+    },
+    "productcatalogservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "recommendationservice",
+          "symptom_only": true
+        }
+      ],
+      "total": 30,
+      "trace_status": "assessable"
+    },
+    "recommendationservice": {
+      "A": 1,
+      "A_metrics": 1,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 10,
+      "trace_status": "assessable"
+    },
+    "shippingservice": {
+      "A": 0,
+      "A_metrics": 0,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 0,
+      "trace_status": "not_assessable"
+    }
+  },
+  "service_details": {
+    "adservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.001331,
+              "delta": 0.001067,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 38.920663,
+              "reference": 0.000264,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.669003,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "adservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "cartservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.004031,
+              "delta": 0.002407,
+              "effective_grade": 2,
+              "grade": 2,
+              "mad_ratio": 11.022764,
+              "reference": 0.001624,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.425728,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 20,
+      "score_breakdown": {
+        "A": 2,
+        "A_metrics": 2,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 20,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "cartservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "checkoutservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.199917,
+              "delta": 0.199227,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 2714.90679,
+              "reference": 0.00069,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.993121,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          },
+          {
+            "data": {
+              "analysis": 18851840.0,
+              "delta": 6518784.0,
+              "effective_grade": 1,
+              "grade": 1,
+              "mad_ratio": 212.2,
+              "reference": 12333056.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.209037,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "mem"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [
+        "cpu"
+      ],
+      "service": "checkoutservice",
+      "type": "memory",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ],
+        "memory": [
+          "V2.LA.NATIVE_SHIFT[mem]"
+        ]
+      }
+    },
+    "currencyservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.010221,
+              "delta": 0.008037,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 19.437706,
+              "reference": 0.002184,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.647885,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "currencyservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "emailservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [],
+        "traces": []
+      },
+      "score": 0,
+      "score_breakdown": {
+        "A": 0,
+        "A_metrics": 0,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          }
+        ],
+        "total": 0,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "emailservice",
+      "type": "unknown",
+      "type_evidence": {}
+    },
+    "frontend": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.012069,
+              "delta": 0.008648,
+              "effective_grade": 2,
+              "grade": 2,
+              "mad_ratio": 29.868213,
+              "reference": 0.003421,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.558304,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": [
+          {
+            "effect": 0.266793,
+            "grade": 1,
+            "operation": "frontend",
+            "post": {
+              "count": 893,
+              "error_count": 0,
+              "p50_ms": 12.544,
+              "p90_ms": 22.008
+            },
+            "pre": {
+              "count": 776,
+              "error_count": 522,
+              "p50_ms": 0.538,
+              "p90_ms": 12.738
+            },
+            "rule": "TR-LAT",
+            "service": "frontend",
+            "source": "__root__"
+          }
+        ]
+      },
+      "score": 22,
+      "score_breakdown": {
+        "A": 2,
+        "A_metrics": 2,
+        "A_trace": 1,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 1,
+        "callers_checked": [],
+        "total": 22,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "frontend",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "paymentservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [],
+        "traces": []
+      },
+      "score": 0,
+      "score_breakdown": {
+        "A": 0,
+        "A_metrics": 0,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          }
+        ],
+        "total": 0,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "paymentservice",
+      "type": "unknown",
+      "type_evidence": {}
+    },
+    "productcatalogservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.005733,
+              "delta": 0.005733,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": null,
+              "reference": 0.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 1.0,
+              "zero_mad_fallback": true
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          },
+          {
+            "data": {
+              "analysis": 18466816.0,
+              "delta": 17827840.0,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": null,
+              "reference": 638976.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.933112,
+              "zero_mad_fallback": true
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "mem"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "recommendationservice",
+            "symptom_only": true
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [
+        "cpu"
+      ],
+      "service": "productcatalogservice",
+      "type": "memory",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ],
+        "memory": [
+          "V2.LA.NATIVE_SHIFT[mem]"
+        ]
+      }
+    },
+    "recommendationservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.009148,
+              "delta": 0.004641,
+              "effective_grade": 1,
+              "grade": 1,
+              "mad_ratio": 8.766153,
+              "reference": 0.004507,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.339829,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 10,
+      "score_breakdown": {
+        "A": 1,
+        "A_metrics": 1,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 10,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "recommendationservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "shippingservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [],
+        "traces": []
+      },
+      "score": 0,
+      "score_breakdown": {
+        "A": 0,
+        "A_metrics": 0,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 0,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "shippingservice",
+      "type": "unknown",
+      "type_evidence": {}
+    }
+  },
+  "statement": "Sin causa raíz única: empate en la banda superior (adservice, checkoutservice, currencyservice, productcatalogservice).",
+  "statement_mm": "Sin causa raíz única: empate en la banda superior (adservice, checkoutservice, currencyservice, productcatalogservice).",
+  "status": "abstained",
+  "top_band_services": [
+    "adservice",
+    "checkoutservice",
+    "currencyservice",
+    "productcatalogservice"
+  ],
+  "trace_audit": {
+    "edges_qualified": 9,
+    "edges_total": 29,
+    "edges_triggered": 1
+  },
+  "unranked_services": [
+    "emailservice",
+    "paymentservice",
+    "shippingservice"
+  ],
+  "variant": {
+    "abstention_reason": "TOP_PRIORITY_TIE",
+    "bands": [
+      {
+        "rank_max": 4,
+        "rank_min": 1,
+        "score": 30,
+        "services": [
+          "adservice",
+          "checkoutservice",
+          "currencyservice",
+          "productcatalogservice"
+        ]
+      },
+      {
+        "rank_max": 5,
+        "rank_min": 5,
+        "score": 22,
+        "services": [
+          "frontend"
+        ]
+      },
+      {
+        "rank_max": 6,
+        "rank_min": 6,
+        "score": 20,
+        "services": [
+          "cartservice"
+        ]
+      },
+      {
+        "rank_max": 7,
+        "rank_min": 7,
+        "score": 10,
+        "services": [
+          "recommendationservice"
+        ]
+      }
+    ],
+    "n_ranked": 7,
+    "n_services": 10,
+    "selected_service": null,
+    "unranked": [
+      "emailservice",
+      "paymentservice",
+      "shippingservice"
+    ]
+  }
+}

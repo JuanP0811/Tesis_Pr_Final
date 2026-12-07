@@ -1,0 +1,28 @@
+{
+  "unique_fields": 81,
+  "bundle_field_occurrences": 313,
+  "by_status": {
+    "proposed": 46,
+    "unknown": 34,
+    "confirmed": 1
+  },
+  "by_family": {
+    "logs_timestamp": 1,
+    "cpu": 11,
+    "diskio": 5,
+    "error": 5,
+    "latency": 20,
+    "memory": 11,
+    "socket": 11,
+    "workload": 11,
+    "metrics_timestamp": 1,
+    "span_duration": 1,
+    "span_start": 1,
+    "span_start_millis": 1,
+    "status_code": 1,
+    "trace_display_time": 1
+  },
+  "manifest_count": 4,
+  "evidence_count": 23,
+  "source_count": 22
+}

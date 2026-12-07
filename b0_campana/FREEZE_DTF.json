@@ -1,0 +1,23 @@
+{
+  "diag_freeze_sha256": "cf501dc087c8b3f5f5dd7912d44ed3807761df0c997d1220676e94796958be92",
+  "dtf_version": "1.0.0",
+  "localization_freeze_sha256": "84b5475f3f875dbe8bb3b11368cd28dd4bdcdad6912fab0011fa703c5cf25a37",
+  "profile_sha256": "d31bb57ccb072ab3ded4a0ade9da8b90900553e3994409b62f76d5c20bb83a07",
+  "run": {
+    "predictions_aggregate.json": "d97dd6d5ab5eea110f7e98bcdf3fe93caa682ca952ade4b0a259e3c431251cf3",
+    "summary.json": "093f4e94a21eb9c7ac422c605f12c88ce15e43a55c28fd0558b0797dd98da9b2"
+  },
+  "sources": {
+    "__init__.py": "e9b37923afbe2924df69b89fd3fe81f1a46d7a7f01da291cf2ef3277ba7e37d1",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "cli.py": "ee69ab5e6253404c1cbc2b369efcf683c01d780a8ffb850d9bd01b9dc49c2719",
+    "components.py": "6f70703b56d1df5d99bb895467241dd1943e6ef8302d5e6dffa1e3c5dd1a99be",
+    "diagnose_dtf.py": "2dff876e926541545ebf2e8c53405e559bf2a8b249fef14f39ecf4163a6deeba",
+    "freeze.py": "3e43f208be98c5ed505797c6d9903b3978ffe5b36ab81dad521cc6e842a4730e",
+    "onset.py": "a99d01e703fb3ef88370861aa1584d5c5a43fcbf26edd463687e93e4f2c1803b",
+    "profile.py": "ff5260d0bb380906e103df06546c2c6a00eb56d1e56b1768df29927238800c0b",
+    "topology.py": "71bf5e44b71e63444b278633b4abddee61559a5cb713c8b9417759bf3b5c3886",
+    "variant.py": "ebb19904422e3ab443f575698dd359d8a6b711b6047797ede94a7bed407ce494"
+  },
+  "topology_sha256": "ad7b8bb492cdfb04e74491586c3d50da7a309fd017b7054b04819ef466c09f8f"
+}

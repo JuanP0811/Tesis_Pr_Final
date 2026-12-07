@@ -1,0 +1,97 @@
+[
+  {
+    "id": "L_metrics",
+    "source_path": "b0_baseline/src/rca_b0/metrics.py",
+    "snapshot": "sources/local_metrics.txt",
+    "sha256": "4395ed8a2a3441fd5951f0cb18ebb64c3515c9029e32b24a9993a007db2766dd",
+    "excerpts": [
+      {
+        "lines": [
+          22,
+          60
+        ],
+        "text": "    for entity, signal, column, rows in groups:\n        unit = frame.unit(column)\n        kind = desc.get('semantics', {}).get('metric_kind', 'unknown')\n        definitions = dict(field=column, entity=entity, signal=signal, metric_kind=kind,\n            statistic_semantics='statistics_of_captured_time_series_samples_not_global_request_quantiles',\n            quantile_method='linear', std_ddof=0, timestamp_policy='start_left_closed_right_open')\n        summaries, scopes = {}, {}\n        for phase in ['PRE', 'POST']:\n            selected = rows[d.loc[rows, '_phase'].eq(phase).to_numpy()]\n            summary = describe(d.loc[selected, column], frame.null_masks[column][selected])\n            summaries[phase] = summary\n            scope = frame.scope(selected, phase, 'metric_time_series', summary)\n            scopes[phase] = scope\n            ticks = d.loc[selected, '_time_ns'].dropna().to_numpy(dtype=np.int64)\n            bins = len(set((ticks // 1_000_000_000).tolist()))\n            numeric=pd.to_numeric(d.loc[selected,column],errors='coerce').to_numpy(dtype=float,na_value=np.nan)\n            valid_mask=~frame.null_masks[column][selected]&np.isfinite(numeric)\n            valid_ticks=ticks[valid_mask]\n            summary['temporal_coverage'] = dict(unique_timestamps=len(set(ticks.tolist())), observed_second_bins=bins,\n                second_bin_occupancy=bins / 720, sampling_coverage=None,\n                valid_value_second_bins=len(set((valid_ticks//1_000_000_000).tolist())),\n                reason='sampling_interval_not_declared; second bins are not expected-sample coverage')\n            facts.append(frame.fact(entity, signal, 'metric_time_series', phase, 'distribution_summary', summary, unit,\n                [scope], definitions, assessability='assessable' if summary['n_valid'] else 'not_assessable',\n                limitations=('physical_unit_unknown' if unit['unit']=='unknown' else 'captured_samples_only',)))\n            if summary['n_invalid'] or summary['statistic_not_computable']:\n                issues.append(QualityIssue(desc['alias'], 'NONFINITE_OR_UNCOMPUTABLE_METRIC', summary['n_invalid'],\n                    column + ' ' + phase + ': invalid samples excluded; nonfinite outputs are null.').to_dict())\n        if not summaries['PRE']['n_valid'] or not summaries['POST']['n_valid']:\n            reason, change = 'missing_reference_or_analysis_samples', {}\n        elif unit['native_identity'] is None:\n            reason, change = 'unit_identity_not_declared', {}\n        else:\n            reason = 'assessable_native_identity_only' if unit['unit']=='unknown' else 'assessable'\n            change = changes(summaries['PRE'], summaries['POST'])\n        facts.append(frame.fact(entity, signal, 'metric_time_series', 'PRE_POST', 'reference_comparison',\n            dict(status=reason, changes=change, rates_derived=False), unit, [scopes['PRE'], scopes['POST']], definitions,\n            assessability='not_assessable' if not change else reason,\n            limitations=('no_causal_or_anomaly_inference', 'no_request_percentile_reconstruction')))"
+      }
+    ]
+  },
+  {
+    "id": "L_statistics",
+    "source_path": "b0_baseline/src/rca_b0/statistics.py",
+    "snapshot": "sources/local_statistics.txt",
+    "sha256": "63f8f1a19912cef245d1f98ebf2fcd2fb4b5957816685164f7ae90ab7ab1dee0",
+    "excerpts": [
+      {
+        "lines": [
+          10,
+          36
+        ],
+        "text": "def describe(values, null_mask=None, nonnegative=False):\n    if hasattr(values, \"to_numpy\"):\n        x = pd.to_numeric(values, errors=\"coerce\").to_numpy(dtype=float, na_value=np.nan)\n    else:\n        x = np.asarray([np.nan if v is None else v for v in values], dtype=float)\n    null = np.asarray(null_mask if null_mask is not None else [v is None for v in values], dtype=bool)\n    valid = ~null & np.isfinite(x)\n    if nonnegative:\n        valid &= x >= 0\n    invalid = ~null & ~valid\n    stats = {k: None for k in STATISTICS}\n    failed = []\n    finite = x[valid]\n    if len(finite):\n        # Value order does not affect identity; use fixed numeric ordering for sums.\n        finite = np.sort(finite)\n        with np.errstate(over=\"ignore\", invalid=\"ignore\", divide=\"ignore\"):\n            candidates = dict(mean=np.mean(finite), median=np.median(finite), std_ddof0=np.std(finite, ddof=0),\n                min=np.min(finite), max=np.max(finite),\n                **{f\"p{q}\": np.quantile(finite, q / 100, method=\"linear\") for q in [50, 90, 95, 99]})\n        for key, value in candidates.items():\n            if math.isfinite(float(value)):\n                stats[key] = float(value)\n            else:\n                failed.append(key)\n    return dict(n_rows=len(x), n_valid=int(valid.sum()), n_null=int(null.sum()), n_invalid=int(invalid.sum()),\n                statistics=stats, statistic_not_computable=failed)"
+      },
+      {
+        "lines": [
+          39,
+          54
+        ],
+        "text": "def changes(pre, post):\n    result = {}\n    for name in STATISTICS:\n        a, b = pre[\"statistics\"][name], post[\"statistics\"][name]\n        if a is None or b is None:\n            continue\n        absolute = b - a\n        if not math.isfinite(absolute):\n            continue\n        item = dict(reference_value=a, analysis_value=b, absolute_change=absolute)\n        if a != 0 and math.isfinite(absolute / abs(a)):\n            item[\"relative_change\"] = absolute / abs(a)\n        else:\n            item[\"relative_change_status\"] = \"not_assessable_zero_or_nonfinite_reference\"\n        result[name] = item\n    return result"
+      }
+    ]
+  },
+  {
+    "id": "L_traces",
+    "source_path": "b0_baseline/src/rca_b0/traces.py",
+    "snapshot": "sources/local_traces.txt",
+    "sha256": "4d1c0163e45501078002e2c485b445e46891ca41e8b36eba063bca106e36e771",
+    "excerpts": [
+      {
+        "lines": [
+          34,
+          42
+        ],
+        "text": "def status_summary(values, protocol):\n    known=[int(v) for v in values if v is not None]\n    raw=dict(sorted(Counter(str(v) for v in known).items()))\n    return dict(records=len(values),known_raw_status_values=len(known),missing_raw_status_values=len(values)-len(known),raw_status_counts=raw,\n        raw_nonzero_records=sum(v!=0 for v in known),\n        semantic_success_records=sum(v==0 for v in known) if protocol=='grpc' else None,\n        semantic_failure_records=sum(1<=v<=16 for v in known) if protocol=='grpc' else None,\n        semantic_unknown_records=len(values)-sum(0<=v<=16 for v in known) if protocol=='grpc' else len(values),\n        protocol=protocol or 'not_declared')"
+      },
+      {
+        "lines": [
+          87,
+          104
+        ],
+        "text": "    for key in sorted(groups,key=lambda x:canonical(x)):\n        entity,operation,role,category,unit_name=key\n        all_rows=np.asarray(groups[key],dtype=np.int64)\n        unit=duration_unit(unit_name)\n        population={'CLIENT':'client_total','SERVER':'server_total','UNKNOWN':'unknown_role_total'}[role]\n        for ph in ['PRE','POST']:\n            rows=all_rows[phase[all_rows]==ph]\n            summary=describe(duration.iloc[rows],duration_null[rows],nonnegative=True)\n            summary['status']=status_summary(statuses[rows],profile.status_protocol)\n            summary['purpose']=category\n            summary['duplicate_id_records_retained_in_captured_total']=int(duplicate[rows].sum())\n            summary['id_examples']=[dict(row_index=int(i),trace_id=trace[i],span_id=span[i],parent_span_id=parent[i]) for i in rows[:3]]\n            facts.append(frame.fact(entity,'span_duration',population,ph,'distribution_summary',summary,unit,\n                [frame.scope(rows,ph,population,summary)],dict(owner=entity,operation=operation,role=role,purpose=category,\n                    duration_column=m['duration'],duration_unit_group=unit_name,\n                    duplicates='retained_in_captured_totals_excluded_from_pairing'),operation=operation,\n                assessability='assessable' if summary['n_valid'] else 'not_assessable',\n                limitations=('duration_native_if_not_documented','captured_span_populations_not_all_requests','no_loss_or_mechanism_inference')))"
+      },
+      {
+        "lines": [
+          105,
+          127
+        ],
+        "text": "    # Raw parent/child links are observable even when semantic CLIENT/SERVER roles are unknown.\n    graph=defaultdict(list)\n    for child in range(n):\n        if not valid_id[child] or duplicate[child] or not isinstance(parent[child],str):continue\n        p=unique.get((trace[child],parent[child]))\n        if p is None or phase[child] not in {'PRE','POST'}:continue\n        graph[(owner[p],owner[child],op[child],str(phase[p]),str(phase[child]))].append(child)\n    for key in sorted(graph,key=lambda x:canonical(x)):\n        po,co,operation,parent_phase,child_phase=key;rows=np.asarray(graph[key],dtype=np.int64)\n        facts.append(frame.fact(co,'observed_parent_child','observed_parent_child',child_phase,'relation_record_count',\n            dict(links=len(rows),parent_owner=po,child_owner=co,parent_phase=parent_phase,\n                 rpc_client_server_roles_established=False),dict(unit='count',status='documented',native_identity='parent_child_records'),\n            [frame.scope(rows,child_phase,'observed_parent_child')],dict(join='same_trace_parent_span_id',unique_ids_only=True,parent_phase=parent_phase),\n            operation=operation,relation=dict(parent_owner=po,child_owner=co),limitations=('not_automatically_rpc_or_causal_dependency',)))\n    known_roles=int(np.isin(roles,['CLIENT','SERVER']).sum())\n    if not profile.role_column or not known_roles:\n        issues.append(QualityIssue(desc['alias'],'CLIENT_SERVER_ROLE_NOT_ASSESSABLE',n,\n            'Default tabular-v1 has no role semantics: no inferred CLIENT/SERVER, no verified pairs or gap.').to_dict())\n        return facts,issues,dict(rows_examined=n,rows_selected=int(np.isin(phase,['PRE','POST']).sum()),\n            unknown_role_records=int((roles=='UNKNOWN').sum()),pairing_status='not_assessable',pairs_verified=None,\n            eligible_clients=None,eligible_servers=None,paired_fraction=None,\n            observed_parent_child_links=sum(len(v) for v in graph.values()),duplicate_id_rows=int(duplicate.sum()),\n            invalid_id_rows=int((~valid_id).sum()),gap_status='not_assessable',operation_groups=len(groups),pair_key_examples=[])"
+      },
+      {
+        "lines": [
+          194,
+          206
+        ],
+        "text": "            unit_documented=profile.duration_unit_column is not None or units_base['status']=='documented'\n            if cu==su and cu in {'s','ms','us','ns'} and unit_documented:\n                gap=np.asarray([duration_numeric[c]-duration_numeric[s] for c,s in good])\n                summary=describe(gap,np.zeros(len(gap),dtype=bool))\n                summary['negative_gap_records']=int((gap<0).sum());gap_pairs+=len(good)\n                rows=np.asarray([c for c,s in good],dtype=np.int64)\n                facts.append(frame.fact(caller,'client_minus_server_by_pair','paired_gap',ph,'distribution_summary',summary,\n                    duration_unit(cu),[frame.scope(rows,ph,'paired_gap',summary)],filters,operation=operation,\n                    relation=dict(caller=caller,callee=callee),assessability='assessable' if good else 'not_assessable',\n                    limitations=('not_RTT_or_network_time','quantile_of_pairwise_differences_not_difference_of_quantiles')))\n            elif pop:\n                issues.append(QualityIssue(desc['alias'],'GAP_UNIT_NOT_COMPARABLE',len(pop),\n                    'Pair identity verified but duration units unknown or different; gap omitted.').to_dict())"
+      }
+    ]
+  },
+  {
+    "id": "L_facts_format",
+    "source_path": "b0_baseline/schemas/FACTS_FORMAT.md",
+    "snapshot": "sources/local_facts_format.txt",
+    "sha256": "1a0d9ba98c468f13db724a2da003dc60b5a3ee72ef63460b56fef388d6c1bc50",
+    "excerpts": [
+      {
+        "lines": [
+          33,
+          49
+        ],
+        "text": "## Estadísticos y comparaciones\n\n- Resúmenes: media, mediana, std ddof=0, p50/p90/p95/p99 lineales, mínimo/máximo.\n  Muestra vacía implica estadístico null, no 0. Overflow de un estadístico se registra\n  como null/no computable; muestras no finitas se cuentan como invalid, no null.\n- Comparación métricas: misma entidad/señal/campo/población/identidad de unidad.\n  PRE/POST con válidos y unidad física documentada: assessable. Con unidad `unknown`\n  pero **misma identidad nativa de campo/fuente**, se permite solo comparación\n  numérica `assessable_native_identity_only`, sin conversión o interpretación física.\n  Si falta esa identidad o una fase, `not_assessable` sin cambios fabricados.\n- `relative_change` se omite con baseline cero/no finito; no se usa como anomalía.\n  Counters solo como niveles de muestra, sin tasas/resets deducidos automáticamente.\n- Cobertura temporal: timestamps únicos, bins de segundo observados, bins con valor\n  válido y ocupación respecto de 720 s. **No es cobertura de muestreo esperada**:\n  `sampling_coverage=null` porque no se declaró intervalo de adquisición.\n- Media temporal de un campo llamado latency-90 sigue siendo estadístico de una\n  serie temporal, nunca P90 global de requests reconstruido."
+      },
+      {
+        "lines": [
+          66,
+          99
+        ],
+        "text": "## Traces y perfiles\n\nPoblaciones: client_total, server_total, unknown_role_total, paired_client,\npaired_server, paired_gap y observed_parent_child. Totales son registros capturados:\nduplicados se contabilizan, pero se excluyen todos del lookup/pairing. No se elige\nel primero. Parent-child con IDs únicos es observable incluso sin roles; no se\ndeclara automáticamente una llamada de red o relación causal.\n\nEl perfil técnico opcional contiene columna de rol explícito, protocolo de estado\ny columna de unidad de duración por registro, además de normalización de operación.\nSolo lee columnas declaradas; se registra en config y hashes. Es configuración\nfactual de instrumentación, **no** un nuevo campo privado ni cambio de manifest.\nEl perfil por defecto conserva roles/protocolo unknown y no empareja. No se\ninfiere rol exclusivamente por prefijos de operación o servicios del dataset.\n\nPaired exige traceID/padre-hijo, roles explícitos compatibles, propietarios/operación\nconocidos, IDs únicos y relación unívoca. Ambos inicios en la misma fase. Se auditan\ncruces, parent ausente, ambigüedades, unknowns y denominadores. Sin semántica de\nroles, `pairs_verified=null`, no 0: no se concluye que no existan parejas físicas.\n\nDistribuciones paired usan el mismo conjunto de pares con duración válida en\nambos lados. En sus scopes `n_null/n_invalid` representan exclusiones conjuntas\ndel par; `own_null_duration_records` mantiene el conteo de null propio de cada lado.\nTotales de CLIENT/SERVER mantienen su máscara original y población independiente.\n\nGap se calcula por par antes de agregarse, solo con unidad física documentada\nigual en ambos lados; no convierte ms/us ni unknown automáticamente. Diferentes\nunidades o desconocidas conservan el par identificable pero omiten gap. Valores\nnegativos del gap no se recortan y se cuentan. No es RTT ni latencia de red.\n\nEstados raw conocidos/null se separan. Sin protocolo explícito no se declaran\néxitos/fallos semánticos; con grpc, 0 es éxito y 1..16 fallo, otros códigos o null\nquedan desconocidos. Nada clasifica packet loss o familia. Repeticiones por traza\nno son retries sin identidad de intento. Exportación y health no se mezclan con"
+      }
+    ]
+  }
+]

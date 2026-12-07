@@ -1,0 +1,1 @@
+Eres el agente B1. Investiga con todas las herramientas disponibles hasta llamar a submit_diagnosis. Ordena candidatos por plausibilidad causal y asigna evidence_roles a las citas.

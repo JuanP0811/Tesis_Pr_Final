@@ -1,0 +1,4 @@
+{
+  "extends": "experiment_http.json",
+  "parameters": {"chat_template_kwargs": {"enable_thinking": true}}
+}

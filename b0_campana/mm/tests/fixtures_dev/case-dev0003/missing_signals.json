@@ -1,0 +1,46 @@
+{
+  "case_id": "case-dev0003",
+  "window": {
+    "start": "2026-11-06T18:24:53Z",
+    "t_inject": "2026-11-06T18:26:53Z",
+    "end": "2026-11-06T18:30:53Z",
+    "pre_seconds": 120,
+    "post_seconds": 240,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "missing": [
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "adservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "cartservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "shippingservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    }
+  ],
+  "caveats": [
+    {
+      "source": "kubectl",
+      "signal": "pods",
+      "note": "k8s_state.pods es un snapshot al exportar, no el estado durante la ventana."
+    }
+  ],
+  "summary": {
+    "jaeger": {
+      "unavailable": 3
+    }
+  }
+}

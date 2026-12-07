@@ -1,0 +1,122 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-2fe34c46",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-b26b637c",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-b1a16cc3",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-30c5a6cb",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-d73dd3b8",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-62520dc8",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-33185002",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-39ff323d",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    }
+  ],
+  "limitations": [
+    "currencyservice es el candidato con mayor sustento: su CPU media aumentó marcadamente y las llamadas desde dos clientes mostraron una fuerte subida de latencia p90. Sin embargo, esas mediciones de llamadas no localizan el tiempo dentro del servicio o en la red.",
+    "La arista raíz de Convert mostró menor latencia en POST, pero no empareja las mismas solicitudes que las aristas cliente. No permite descartar ni confirmar demora interna.",
+    "El aumento de CPU no demuestra por sí solo saturación ni causalidad. Los logs de currencyservice muestran menos conversiones exitosas en POST, pero no miden la demanda completa ni explican la subida de CPU.",
+    "La latencia elevada de PlaceOrder puede ser propagación desde currencyservice; los datos disponibles no separan el tiempo propio de checkoutservice del de sus dependencias.",
+    "La CPU de frontend bajó en POST. Sus latencias como cliente lo mantienen como alternativa débil, pero no identifican frontend como origen.",
+    "La fotografía posterior de Kubernetes no establece el estado durante PRE o POST. Las trazas sin errores tampoco excluyen demora."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La fuerte subida de CPU propia en POST, junto con la latencia p90 elevada observada por frontend y checkoutservice al llamar a currencyservice, lo hace el origen más probable. La arista raíz de Convert bajó de latencia y las conversiones registradas disminuyeron, por lo que no se puede afirmar que el mecanismo sea saturación del servicio; la familia queda indeterminada.",
+      "confidence": 0.64,
+      "evidence_ids": [
+        "EV-2fe34c46",
+        "EV-b26b637c",
+        "EV-b1a16cc3",
+        "EV-30c5a6cb",
+        "EV-d73dd3b8",
+        "EV-62520dc8"
+      ],
+      "failure_type": "unknown",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "La latencia de PlaceOrder desde frontend aumentó mucho, así que checkoutservice podría contribuir a la demora. Sin embargo, la llamada atraviesa dependencias y la latencia alta hacia currencyservice ofrece una explicación alternativa; sus cambios propios de CPU fueron pequeños.",
+      "confidence": 0.25,
+      "evidence_ids": [
+        "EV-33185002"
+      ],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "frontend observó latencia elevada al llamar a currencyservice y PlaceOrder, pero su CPU media bajó. Las mediciones de cliente no bastan para localizar la demora en frontend, así que queda como alternativa de menor sustento.",
+      "confidence": 0.12,
+      "evidence_ids": [
+        "EV-39ff323d",
+        "EV-b26b637c"
+      ],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "La CPU propia subió marcadamente en POST, pero el cambio no demuestra saturación ni que sea la causa de la latencia.",
+      "role": "metrics",
+      "service": "currencyservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Dos llamadores observaron una subida pronunciada de latencia p90 hacia currencyservice; la arista raíz mostró menor latencia y no empareja las mismas llamadas, así que la localización dentro del servicio es incierta.",
+      "role": "traces",
+      "service": "currencyservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "PlaceOrder se volvió mucho más lento desde frontend, aunque la latencia elevada de una dependencia puede propagarse a esa llamada.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Frontend vio latencia elevada en llamadas como cliente, pero su CPU propia disminuyó; la evidencia permite mantenerlo como alternativa débil sin localizar allí el origen.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    }
+  ],
+  "status": "diagnosed"
+}

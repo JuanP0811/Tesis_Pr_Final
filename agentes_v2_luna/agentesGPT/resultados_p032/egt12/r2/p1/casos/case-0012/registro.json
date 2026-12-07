@@ -1,0 +1,201 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r2\\runs\\p1-case-0012-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0012",
+  "case_id": "case-0012",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 523392,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-e0aa500c",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-ac91e988",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-e229285d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-1cdf331f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-f504675d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-2326e20d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-fbcb70cd",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-d8a0f951",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-b504b2b3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-c4e50e05",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-2b25ba9a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-7e2ea6bb",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-9e5f0f2d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-294f9893",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el candidato más sustentado: su CPU y memoria propias aumentan mientras baja su workload, y sus métricas de latencia y error empeoran. Sin embargo, en las llamadas observadas a ese servicio, las duraciones de servidor permanecen bajas o disminuyen mientras las de cliente se disparan. Esto impide atribuir con certeza los retrasos a trabajo dentro del servicio frente a espera o red; por ello la familia queda como unknown.",
+        "recommendationservice y checkoutservice presentan aumentos propios de latencia, pero sus llamadas incluyen esperas en dependencias y no se puede separar con certeza la causa de la propagación. No hay datos de Kubernetes para confirmar reinicios u OOMKilled, y las unidades de las métricas y trazas no están certificadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas muestran un cambio propio y marcado de CPU y memoria, junto con un gran aumento de latencia y algunos errores, aunque el workload cae. Las trazas de llamadas a productcatalogservice tienen tiempos cliente muy altos y tiempos servidor bajos; el conjunto apunta a este servicio como el origen más probable, pero no establece si el problema es local, de espera o de red.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-e0aa500c",
+            "EV-ac91e988",
+            "EV-e229285d",
+            "EV-1cdf331f",
+            "EV-f504675d",
+            "EV-2326e20d",
+            "EV-fbcb70cd",
+            "EV-d8a0f951"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La duración de la operación atendida por recommendationservice aumenta mucho, y también aumentan sus métricas propias de latencia. Su llamada a productcatalogservice presenta un retraso cliente muy grande mientras el tiempo servidor del destino permanece bajo, por lo que la degradación observada aquí puede ser propia o propagada desde la llamada.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-b504b2b3",
+            "EV-c4e50e05",
+            "EV-2b25ba9a"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "checkoutservice muestra un aumento propio de latencia y una operación PlaceOrder mucho más lenta. También se elevan las latencias de llamadas a dependencias, así que estos datos lo sostienen como alternativa, pero no separan trabajo local de retrasos propagados.",
+          "confidence": 0.1,
+          "evidence_ids": [
+            "EV-7e2ea6bb",
+            "EV-9e5f0f2d",
+            "EV-294f9893"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 740936,
+    "output_tokens": 14334,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 400.496869,
+    "status": "diagnosed",
+    "tool_calls": 87,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

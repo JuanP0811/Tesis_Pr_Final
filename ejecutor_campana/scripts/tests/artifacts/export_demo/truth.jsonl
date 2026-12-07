@@ -1,0 +1,3 @@
+{"case_id": "synthetic-1", "service": "checkoutservice", "t_inject": "2000-01-01T00:05:00Z", "t_restaurado": "2000-01-01T00:06:00Z", "restore_result": "ok", "contaminado": false, "b_cluster_ok": true, "export_result": "ok"}
+{"case_id": "synthetic-2", "service": "checkoutservice", "t_inject": "2000-01-01T00:25:00Z", "t_restaurado": "2000-01-01T00:26:00Z", "restore_result": "ok", "contaminado": false, "b_cluster_ok": true, "export_result": "ok"}
+{"case_id": "synthetic-3", "service": "checkoutservice", "t_inject": "2000-01-01T00:45:00Z", "t_restaurado": "2000-01-01T00:46:00Z", "restore_result": "ok", "contaminado": false, "b_cluster_ok": true, "export_result": "ok"}

@@ -1,0 +1,323 @@
+{
+  "scope": "B0 (mm_version 1.2.0: desempate por topologia + desempate secundario de banda superior) contra 12 casos reales de RCAEval (RE2-OB)",
+  "mode": "b0_drive --mode dev (desarrollo/integracion, sin freeze de campana formal)",
+  "ground_truth_source": "case_registry_12_casos.json, cruzado contra cases.parquet oficial de HuggingFace phamquiluan/RCAEval (0 discrepancias)",
+  "supersedes": "EVALUACION anterior con mm_version 1.1.0 (ver work/diagnoses_mm_v110_superseded); esta es la version final",
+  "counts": {
+    "total_cases": 12,
+    "diagnosed": 12,
+    "abstained_tie": 0,
+    "abstained_no_candidate": 0,
+    "ties_broken_by_secondary_evidence": 7,
+    "service_match_among_diagnosed": 9,
+    "type_match_among_service_matched": 8,
+    "diagnosed_accuracy_service": 0.75
+  },
+  "cases": [
+    {
+      "case_id": "case-0001",
+      "benchmark_case": "re2ob_checkoutservice_cpu_1",
+      "ground_truth_service": "checkoutservice",
+      "ground_truth_fault": "cpu",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "productcatalogservice",
+      "predicted_type": "network_delay",
+      "service_match": false,
+      "type_match": null,
+      "tie_break": null
+    },
+    {
+      "case_id": "case-0002",
+      "benchmark_case": "re2ob_currencyservice_mem_1",
+      "ground_truth_service": "currencyservice",
+      "ground_truth_fault": "mem",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "currencyservice",
+      "predicted_type": "memory",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 2
+          },
+          "currencyservice": {
+            "A_metrics": 3,
+            "trace_finding_count": 3
+          }
+        },
+        "rule": "DIRECT_METRIC_EVIDENCE",
+        "tied_services": [
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "winner": "currencyservice"
+      }
+    },
+    {
+      "case_id": "case-0003",
+      "benchmark_case": "re2ob_productcatalogservice_delay_1",
+      "ground_truth_service": "productcatalogservice",
+      "ground_truth_fault": "delay",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "productcatalogservice",
+      "predicted_type": "network_delay",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          },
+          "productcatalogservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 5
+          },
+          "recommendationservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          }
+        },
+        "rule": "TRACE_FINDING_FANIN",
+        "tied_services": [
+          "checkoutservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "winner": "productcatalogservice"
+      }
+    },
+    {
+      "case_id": "case-0004",
+      "benchmark_case": "re2ob_productcatalogservice_loss_1",
+      "ground_truth_service": "productcatalogservice",
+      "ground_truth_fault": "loss",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "productcatalogservice",
+      "predicted_type": "cpu",
+      "service_match": true,
+      "type_match": false,
+      "tie_break": null
+    },
+    {
+      "case_id": "case-0005",
+      "benchmark_case": "re2ob_checkoutservice_delay_1",
+      "ground_truth_service": "checkoutservice",
+      "ground_truth_fault": "delay",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "checkoutservice",
+      "predicted_type": "network_delay",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 3
+          },
+          "emailservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          },
+          "paymentservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          },
+          "productcatalogservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          }
+        },
+        "rule": "TRACE_FINDING_FANIN",
+        "tied_services": [
+          "checkoutservice",
+          "emailservice",
+          "paymentservice",
+          "productcatalogservice"
+        ],
+        "winner": "checkoutservice"
+      }
+    },
+    {
+      "case_id": "case-0006",
+      "benchmark_case": "re2ob_checkoutservice_loss_1",
+      "ground_truth_service": "checkoutservice",
+      "ground_truth_fault": "loss",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "checkoutservice",
+      "predicted_type": "network_loss",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": null
+    },
+    {
+      "case_id": "case-0007",
+      "benchmark_case": "re2ob_checkoutservice_mem_1",
+      "ground_truth_service": "checkoutservice",
+      "ground_truth_fault": "mem",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "checkoutservice",
+      "predicted_type": "memory",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 3,
+            "trace_finding_count": 2
+          },
+          "emailservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          },
+          "paymentservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          },
+          "productcatalogservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          }
+        },
+        "rule": "DIRECT_METRIC_EVIDENCE",
+        "tied_services": [
+          "checkoutservice",
+          "emailservice",
+          "paymentservice",
+          "productcatalogservice"
+        ],
+        "winner": "checkoutservice"
+      }
+    },
+    {
+      "case_id": "case-0008",
+      "benchmark_case": "re2ob_currencyservice_cpu_1",
+      "ground_truth_service": "currencyservice",
+      "ground_truth_fault": "cpu",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "frontend",
+      "predicted_type": "network_delay",
+      "service_match": false,
+      "type_match": null,
+      "tie_break": null
+    },
+    {
+      "case_id": "case-0009",
+      "benchmark_case": "re2ob_currencyservice_delay_1",
+      "ground_truth_service": "currencyservice",
+      "ground_truth_fault": "delay",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "currencyservice",
+      "predicted_type": "network_delay",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 2
+          },
+          "currencyservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 3
+          }
+        },
+        "rule": "TRACE_FINDING_FANIN",
+        "tied_services": [
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "winner": "currencyservice"
+      }
+    },
+    {
+      "case_id": "case-0010",
+      "benchmark_case": "re2ob_currencyservice_loss_1",
+      "ground_truth_service": "currencyservice",
+      "ground_truth_fault": "loss",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "checkoutservice",
+      "predicted_type": "cpu",
+      "service_match": false,
+      "type_match": null,
+      "tie_break": null
+    },
+    {
+      "case_id": "case-0011",
+      "benchmark_case": "re2ob_productcatalogservice_cpu_1",
+      "ground_truth_service": "productcatalogservice",
+      "ground_truth_fault": "cpu",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "productcatalogservice",
+      "predicted_type": "cpu",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "productcatalogservice": {
+            "A_metrics": 3,
+            "trace_finding_count": 5
+          },
+          "recommendationservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          }
+        },
+        "rule": "DIRECT_METRIC_EVIDENCE",
+        "tied_services": [
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "winner": "productcatalogservice"
+      }
+    },
+    {
+      "case_id": "case-0012",
+      "benchmark_case": "re2ob_productcatalogservice_mem_1",
+      "ground_truth_service": "productcatalogservice",
+      "ground_truth_fault": "mem",
+      "mm_status": "diagnosed",
+      "abstention_reason": null,
+      "predicted_service": "productcatalogservice",
+      "predicted_type": "memory",
+      "service_match": true,
+      "type_match": true,
+      "tie_break": {
+        "metric": {
+          "checkoutservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 2
+          },
+          "productcatalogservice": {
+            "A_metrics": 3,
+            "trace_finding_count": 5
+          },
+          "recommendationservice": {
+            "A_metrics": 0,
+            "trace_finding_count": 1
+          }
+        },
+        "rule": "DIRECT_METRIC_EVIDENCE",
+        "tied_services": [
+          "checkoutservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "winner": "productcatalogservice"
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "rcaeval_commit": "2fca61b9730a69c21ef72411844735634dbb010f",
+  "hf_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "sources": [
+    {
+      "id": "rcaeval_readme",
+      "url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/README.md",
+      "path": "sources/rcaeval_readme.txt",
+      "sha256": "25a354ef13f5adf8b2869d67a832958a8a31a6b7b95cf011e060f34ab28c98a9",
+      "bytes": 21416,
+      "retrieved_utc": "2026-10-25T22:04:23.045477+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_readers",
+      "url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/utility/__init__.py",
+      "resolved_url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/utility/__init__.py",
+      "path": "sources/rcaeval_readers.txt",
+      "sha256": "4d48e6b38cec5d249895d3c08845f97cda97cfc87acde99b5280f1c007158760",
+      "bytes": 17767,
+      "retrieved_utc": "2026-10-25T22:04:23.042475+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_preprocessing",
+      "url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/io/time_series.py",
+      "resolved_url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/io/time_series.py",
+      "path": "sources/rcaeval_preprocessing.txt",
+      "sha256": "4f61b167ff1b469c670639df77c6200ffcd24ac44ac968383d6ada681996565c",
+      "bytes": 3203,
+      "retrieved_utc": "2026-10-25T22:04:23.041473+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_tracerca",
+      "url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/e2e/tracerca.py",
+      "resolved_url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/RCAEval/e2e/tracerca.py",
+      "path": "sources/rcaeval_tracerca.txt",
+      "sha256": "1ef420e4430a7ad0379689c1d18eee9dd7fb0d15ac4371f6ff968900a22b0946",
+      "bytes": 3544,
+      "retrieved_utc": "2026-10-25T22:04:23.044497+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_tree",
+      "url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/2fca61b9730a69c21ef72411844735634dbb010f?recursive=1",
+      "resolved_url": "https://api.github.com/repos/phamquiluan/RCAEval/git/trees/2fca61b9730a69c21ef72411844735634dbb010f?recursive=1",
+      "path": "sources/rcaeval_tree.txt",
+      "sha256": "0efd2cb3f252838cbfdf6f9c2b79d07c9d1e270bd2560d8b4157cdc82dbf56df",
+      "bytes": 34737,
+      "retrieved_utc": "2026-10-25T22:04:23.305890+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "prometheus_api",
+      "url": "https://raw.githubusercontent.com/prometheus/prometheus/v2.48.0/docs/querying/api.md",
+      "resolved_url": "https://raw.githubusercontent.com/prometheus/prometheus/v2.48.0/docs/querying/api.md",
+      "path": "sources/prometheus_api.txt",
+      "sha256": "15d538f36521661255af183845a9c0bb6f4c89a7fa02a3479017eef2dc0b8124",
+      "bytes": 37149,
+      "retrieved_utc": "2026-10-25T22:04:23.254374+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "cadvisor_metrics",
+      "url": "https://raw.githubusercontent.com/google/cadvisor/v0.47.2/docs/storage/prometheus.md",
+      "resolved_url": "https://raw.githubusercontent.com/google/cadvisor/v0.47.2/docs/storage/prometheus.md",
+      "path": "sources/cadvisor_metrics.txt",
+      "sha256": "a13c986218f39b9203528c3debca949f44573dcdcd2105a13485d4bc1e386cdd",
+      "bytes": 13533,
+      "retrieved_utc": "2026-10-25T22:04:23.240290+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "istio_metrics",
+      "url": "https://raw.githubusercontent.com/istio/istio.io/release-1.20/content/en/docs/reference/config/metrics/index.md",
+      "resolved_url": "https://raw.githubusercontent.com/istio/istio.io/release-1.20/content/en/docs/reference/config/metrics/index.md",
+      "path": "sources/istio_metrics.txt",
+      "sha256": "a6df4c80702db5976e58564bc4e7570b3d1e57365b5d5b00f05110b402803dcc",
+      "bytes": 6059,
+      "retrieved_utc": "2026-10-25T22:04:23.232290+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "jaeger_json_model",
+      "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/model/json/model.go",
+      "resolved_url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/model/json/model.go",
+      "path": "sources/jaeger_json_model.txt",
+      "sha256": "960ef8a9c8d90f74db79f245dae19b9e7c47113d8d57f362494efa8bf79ad472",
+      "bytes": 4139,
+      "retrieved_utc": "2026-10-25T22:04:23.245290+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "jaeger_es_conversion",
+      "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/plugin/storage/es/spanstore/dbmodel/from_domain.go",
+      "resolved_url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/plugin/storage/es/spanstore/dbmodel/from_domain.go",
+      "path": "sources/jaeger_es_conversion.txt",
+      "sha256": "a7417b69c9f54935e2a6aea639661663457cd8da97e724dc1d091a1ec32920d6",
+      "bytes": 4160,
+      "retrieved_utc": "2026-10-25T22:04:23.434957+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "paper",
+      "url": "https://arxiv.org/html/2412.17015v4",
+      "resolved_url": "https://arxiv.org/html/2412.17015v4",
+      "path": "sources/paper.txt",
+      "sha256": "d73d71bb02893cde2192afc37cdde2f89f0857e84577e1830eda63fe0bc0f2f3",
+      "bytes": 152779,
+      "retrieved_utc": "2026-10-25T22:04:23.738912+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "hf_card",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/raw/afeacb11bcc94dadfd1c8f483ee4377b2b8b614e/README.md",
+      "resolved_url": "https://huggingface.co/datasets/phamquiluan/RCAEval/raw/afeacb11bcc94dadfd1c8f483ee4377b2b8b614e/README.md",
+      "path": "sources/hf_card.txt",
+      "sha256": "c2990bbe2e040a8d2f55fdd47c4f47f02223d8ea098e5d6e8851585a64956a0f",
+      "bytes": 7887,
+      "retrieved_utc": "2026-10-25T22:04:23.424957+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "local_neutralization",
+      "local_path": "b0_baseline/tools/bundle_support.py",
+      "path": "sources/local_neutralization.txt",
+      "sha256": "ef0ede1f8e6309e5d7958ba9dccd20054f65cb2ea2dabb5c353d7c18e6f4fc7c",
+      "bytes": 4023,
+      "status": "retrieved"
+    },
+    {
+      "id": "local_adapter",
+      "local_path": "b0_baseline/src/rca_b0/adapters/tabular_offline.py",
+      "path": "sources/local_adapter.txt",
+      "sha256": "36e4ba965c90d71a8bc65b828c1816ba69887d91024c40c583d63355234f8726",
+      "bytes": 3581,
+      "status": "retrieved"
+    },
+    {
+      "id": "local_ingestion",
+      "local_path": "b0_baseline/src/rca_b0/ingestion.py",
+      "path": "sources/local_ingestion.txt",
+      "sha256": "a8933a3a8e01b21e306ae0ea89671bc7b692ee02c62495759a2eeefb0e5e5b93",
+      "bytes": 9144,
+      "status": "retrieved"
+    },
+    {
+      "id": "local_download",
+      "local_path": "descargar_metricas.py",
+      "path": "sources/local_download.txt",
+      "sha256": "7b46d117e50b4844a2772eab1fb7f3ba7ea5930822337bfdf2a70ca42d7aa843",
+      "bytes": 268,
+      "status": "retrieved",
+      "full_source_sha256": "67fc0d60bcfa497510d50287f218e84e5858a3bcb105581b2cbe83c2d03c327b",
+      "excerpt_original_lines": [
+        12,
+        18
+      ],
+      "snapshot_kind": "technical_excerpt_omitting_case_name_literals"
+    },
+    {
+      "id": "jaeger_time",
+      "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/model/time.go",
+      "resolved_url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/model/time.go",
+      "path": "sources/jaeger_time.txt",
+      "bytes": 1567,
+      "sha256": "50d16c57c349919eee503379785d9364246c1c7a885d8dc889e6620ce8a27b7a",
+      "retrieved_utc": "2026-10-25T22:05:01.729385+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_legacy_readme",
+      "url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/legacy/README-ASE.md",
+      "resolved_url": "https://raw.githubusercontent.com/phamquiluan/RCAEval/2fca61b9730a69c21ef72411844735634dbb010f/legacy/README-ASE.md",
+      "path": "sources/rcaeval_legacy_readme.txt",
+      "bytes": 20111,
+      "sha256": "961a16089344c0acfa2be1dce77aa8c9ea4c3b5a2de55a4a737e82dc25ad4dee",
+      "retrieved_utc": "2026-10-25T22:05:01.782202+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_issue_80",
+      "url": "https://api.github.com/repos/phamquiluan/RCAEval/issues/80",
+      "resolved_url": "https://api.github.com/repos/phamquiluan/RCAEval/issues/80",
+      "path": "sources/rcaeval_issue_80.txt",
+      "bytes": 4119,
+      "sha256": "5c6836853bff2abc624c24f360e19bbf17b84be3217008a59782833160a5c49e",
+      "retrieved_utc": "2026-10-25T22:05:01.963638+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_unit_issues",
+      "url": "https://api.github.com/search/issues?q=repo%3Aphamquiluan%2FRCAEval+units",
+      "resolved_url": "https://api.github.com/search/issues?q=repo%3Aphamquiluan%2FRCAEval+units",
+      "path": "sources/rcaeval_unit_issues.txt",
+      "bytes": 3228,
+      "sha256": "0162d70180074d3a0334bf45dceed3d0b7c4ea5d9bf957472ffab39ba9284a8c",
+      "retrieved_utc": "2026-10-25T22:05:02.040325+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_collection_issues",
+      "url": "https://api.github.com/search/issues?q=repo%3Aphamquiluan%2FRCAEval+collection",
+      "resolved_url": "https://api.github.com/search/issues?q=repo%3Aphamquiluan%2FRCAEval+collection",
+      "path": "sources/rcaeval_collection_issues.txt",
+      "bytes": 3228,
+      "sha256": "0162d70180074d3a0334bf45dceed3d0b7c4ea5d9bf957472ffab39ba9284a8c",
+      "retrieved_utc": "2026-10-25T22:05:02.163246+00:00",
+      "status": "retrieved"
+    },
+    {
+      "id": "rcaeval_latency_clarification",
+      "url": "https://api.github.com/repos/phamquiluan/RCAEval/issues/comments/5870300859",
+      "path": "sources/rcaeval_latency_clarification.txt",
+      "sha256": "f3f33bfdf95a5d87ca8e94d97361e148485012c5010fd2eab3f0452dcc00eaee",
+      "bytes": 4227,
+      "status": "retrieved",
+      "retrieved_utc": "2026-10-25T22:05:43.486496+00:00",
+      "scope": "RE2-TT only; not an RE2-OB confirmation"
+    }
+  ],
+  "qualification": "Upstream tags are reference versions; deployment versions are not established.",
+  "failed_attempts": [
+    {
+      "id": "jaeger_time",
+      "url": "https://raw.githubusercontent.com/jaegertracing/jaeger/v1.50.0/model/converter.go",
+      "status": "failed",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}

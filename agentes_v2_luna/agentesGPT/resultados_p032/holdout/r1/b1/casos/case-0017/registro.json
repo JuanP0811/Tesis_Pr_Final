@@ -1,0 +1,168 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0017-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0017",
+  "case_id": "case-0017",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 122368,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-5ba05b1e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-33bc2602",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-3544b3a5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-350e0413",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-2adeaf04",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-54918fba",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-686223c4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a03976f6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-da5f0fa3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-9b1489f5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice destaca como el origen más probable: aumentaron marcadamente su latencia de servicio y la duración de PlaceOrder, mientras varias llamadas salientes se alargaron. En EmailService y PaymentService las duraciones servidoras de las llamadas desde checkout se mantuvieron casi estables; las llamadas frontendservice→currencyservice también permanecieron estables. Esto localiza el problema hacia el camino de checkout, pero no distingue una demora de red o cola de una espera o retraso dentro de checkoutservice. Por ello la familia queda como unknown.",
+        "EmailService y PaymentService muestran aumentos en sus métricas de latencia, pero sus duraciones servidoras de trazas desde checkoutservice permanecen estables. Son alternativas menos sustentadas y esas métricas no establecen que sean la causa.",
+        "No se recolectó estado de Kubernetes; las métricas disponibles no incluyen reinicios ni terminaciones de contenedores. Las unidades de latencia no están certificadas."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia de checkoutservice aumentó de forma marcada y PlaceOrder se prolongó. Varias llamadas salientes desde checkout también se alargaron, mientras las duraciones servidoras observadas en EmailService y PaymentService cambiaron poco. El conjunto señala checkoutservice como el servicio más probable asociado al origen; las señales no determinan si el mecanismo es local, de cola o de red.",
+          "confidence": 0.84,
+          "evidence_ids": [
+            "EV-5ba05b1e",
+            "EV-33bc2602",
+            "EV-3544b3a5",
+            "EV-350e0413",
+            "EV-2adeaf04",
+            "EV-54918fba",
+            "EV-da5f0fa3",
+            "EV-9b1489f5"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La latencia propia agregada de EmailService subió, así que sigue siendo una alternativa. Sin embargo, la duración servidor de SendOrderConfirmation en las trazas se mantuvo estable, lo que debilita su atribución como causa del aumento observado por checkoutservice.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-686223c4",
+            "EV-350e0413"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "PaymentService también registró un aumento de latencia agregada. La duración servidor de Charge desde checkoutservice subió poco frente al gran aumento del tiempo cliente, por lo que la evidencia causal para PaymentService es débil.",
+          "confidence": 0.17,
+          "evidence_ids": [
+            "EV-a03976f6",
+            "EV-54918fba"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 200509,
+    "output_tokens": 4104,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "paymentservice"
+    ],
+    "seconds": 94.53100000001723,
+    "status": "diagnosed",
+    "tool_calls": 66,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

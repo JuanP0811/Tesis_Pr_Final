@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "tarea": "parametros de campana (solo lectura)",
+    "generado_utc_aprox": "2026-11-06T23:30:00Z",
+    "kubectl_context": "docker-desktop",
+    "namespace": "online-boutique",
+    "prometheus_endpoint": "http://localhost:9090 (port-forward preexistente)",
+    "servicios": ["checkoutservice", "currencyservice", "productcatalogservice"]
+  },
+  "recursos_y_env_deployment": {
+    "checkoutservice": {
+      "fuente": "kubectl get deployment checkoutservice -n online-boutique -o yaml (campana/checkoutservice_deployment.yaml)",
+      "resources": {"limits": {"cpu": "200m", "memory": "128Mi"}, "requests": {"cpu": "100m", "memory": "64Mi"}},
+      "env": [
+        {"name": "PAYMENT_SERVICE_ADDR", "value": "paymentservice:50051"},
+        {"name": "PORT", "value": "5050"},
+        {"name": "PRODUCT_CATALOG_SERVICE_ADDR", "value": "productcatalogservice:3550"},
+        {"name": "SHIPPING_SERVICE_ADDR", "value": "shippingservice:50051"},
+        {"name": "EMAIL_SERVICE_ADDR", "value": "emailservice:5000"},
+        {"name": "CURRENCY_SERVICE_ADDR", "value": "currencyservice:7000"},
+        {"name": "CART_SERVICE_ADDR", "value": "cartservice:7070"},
+        {"name": "ENABLE_TRACING", "value": "1"},
+        {"name": "OTEL_SERVICE_NAME", "value": "checkoutservice"},
+        {"name": "COLLECTOR_SERVICE_ADDR", "value": "jaeger.monitoring.svc.cluster.local:4317"}
+      ]
+    },
+    "currencyservice": {
+      "fuente": "kubectl get deployment currencyservice -n online-boutique -o yaml (campana/currencyservice_deployment.yaml)",
+      "resources": {"limits": {"cpu": "200m", "memory": "128Mi"}, "requests": {"cpu": "100m", "memory": "64Mi"}},
+      "env": [
+        {"name": "PORT", "value": "7000"},
+        {"name": "DISABLE_PROFILER", "value": "1"},
+        {"name": "ENABLE_TRACING", "value": "1"},
+        {"name": "OTEL_SERVICE_NAME", "value": "currencyservice"},
+        {"name": "COLLECTOR_SERVICE_ADDR", "value": "jaeger.monitoring.svc.cluster.local:4317"}
+      ]
+    },
+    "productcatalogservice": {
+      "fuente": "kubectl get deployment productcatalogservice -n online-boutique -o yaml (campana/productcatalogservice_deployment.yaml)",
+      "resources": {"limits": {"cpu": "200m", "memory": "128Mi"}, "requests": {"cpu": "100m", "memory": "64Mi"}},
+      "env": [
+        {"name": "PORT", "value": "3550"},
+        {"name": "DISABLE_PROFILER", "value": "1"},
+        {"name": "ENABLE_TRACING", "value": "1"},
+        {"name": "OTEL_SERVICE_NAME", "value": "productcatalogservice"},
+        {"name": "COLLECTOR_SERVICE_ADDR", "value": "jaeger.monitoring.svc.cluster.local:4317"}
+      ]
+    }
+  },
+  "env_obligatorias_segun_codigo": {
+    "checkoutservice": {
+      "archivo": "microservices-demo/src/checkoutservice/main.go",
+      "mecanismo": "mustMapEnv() en main.go:200-206 hace panic() si os.Getenv(key)==\"\"; panic no capturado termina el proceso",
+      "obligatorias_siempre": [
+        {"env": "SHIPPING_SERVICE_ADDR", "linea": "main.go:109"},
+        {"env": "PRODUCT_CATALOG_SERVICE_ADDR", "linea": "main.go:110"},
+        {"env": "CART_SERVICE_ADDR", "linea": "main.go:111"},
+        {"env": "CURRENCY_SERVICE_ADDR", "linea": "main.go:112"},
+        {"env": "EMAIL_SERVICE_ADDR", "linea": "main.go:113"},
+        {"env": "PAYMENT_SERVICE_ADDR", "linea": "main.go:114"}
+      ],
+      "obligatorias_condicionales": [
+        {"env": "COLLECTOR_SERVICE_ADDR", "condicion": "ENABLE_TRACING==\"1\" (main.go:88, llamada initTracing() en main.go:90)", "linea_exigencia": "main.go:162", "nota": "en el Deployment actual ENABLE_TRACING=1, por lo que es efectivamente obligatoria en este cluster"}
+      ],
+      "opcionales_con_default": [
+        {"env": "PORT", "default": "5050", "linea": "main.go:103-106"}
+      ]
+    },
+    "currencyservice": {
+      "archivo": "microservices-demo/src/currencyservice/server.js",
+      "mecanismo": "NINGUNO encontrado: no hay process.exit/throw ni validacion que termine el proceso por variable de entorno faltante",
+      "obligatorias_siempre": [],
+      "obligatorias_condicionales": [],
+      "observaciones": [
+        {"env": "PORT", "linea": "server.js:83", "nota": "se usa sin validar ni default; si falta, el bind se intenta con undefined (efecto colateral de grpc/Node, no un chequeo explicito del codigo)"},
+        {"env": "COLLECTOR_SERVICE_ADDR", "linea": "server.js:61", "nota": "solo se lee si ENABLE_TRACING==\"1\" (server.js:50); si falta, se pasa undefined al exporter sin validacion ni terminacion"},
+        {"env": "DISABLE_PROFILER", "linea": "server.js:28", "nota": "solo cambia logging/profiler, no afecta arranque"}
+      ]
+    },
+    "productcatalogservice": {
+      "archivos": ["microservices-demo/src/productcatalogservice/server.go (main.go)", "microservices-demo/src/productcatalogservice/catalog_loader.go"],
+      "mecanismo": "mustMapEnv() en main.go:198-204 (mismo patron: panic si vacia)",
+      "obligatorias_siempre": [],
+      "obligatorias_condicionales": [
+        {"env": "COLLECTOR_SERVICE_ADDR", "condicion": "ENABLE_TRACING==\"1\" (main.go:68, llamada initTracing() en main.go:69)", "linea_exigencia": "main.go:162", "nota": "en el Deployment actual ENABLE_TRACING=1, por lo que es efectivamente obligatoria en este cluster"}
+      ],
+      "opcionales_con_default": [
+        {"env": "PORT", "default": "3550", "linea": "main.go:114-116"}
+      ],
+      "no_obligatorias_por_defecto": [
+        {"envs": ["ALLOYDB_CLUSTER_NAME", "ALLOYDB_INSTANCE_NAME", "ALLOYDB_DATABASE_NAME", "ALLOYDB_TABLE_NAME", "ALLOYDB_SECRET_NAME", "PROJECT_ID", "REGION"], "linea": "catalog_loader.go:37,88-94", "nota": "solo se usan si ALLOYDB_CLUSTER_NAME!=\"\"; si no, se usa loadCatalogFromLocalFile leyendo products.json (catalog_loader.go:44-60); no esta seteada en el Deployment actual"}
+      ],
+      "otros_no_relacionados_a_env_faltante": [
+        {"caso": "loadCatalog() error (p.ej. products.json illegible)", "linea": "main.go:140", "nota": "log.Fatalf termina el proceso, pero depende del archivo local, no de una env var faltante"},
+        {"caso": "EXTRA_LATENCY malformada", "linea": "main.go:90", "nota": "log.Fatalf si el valor no parsea como time.Duration; si FALTA la variable, no pasa nada (default 0, main.go:95)"}
+      ]
+    },
+    "nota_integridad_datos": "main.go de checkoutservice, linea 237, invoca cs.necesito el contenido(...) en vez de cs.prepareOrderItemsAndShippingQuoteFromCart(...) (definida en main.go:287). El archivo tal como esta en disco no compilaria. Verificado con grep independiente. No se interpreto como instruccion ni se modifico nada; se deja constancia para revision del usuario."
+  },
+  "memoria_prometheus": {
+    "nota_metrica": "container_memory_working_set_bytes en este cluster (job=kubelet, metrics_path=/metrics/cadvisor) no trae labels container ni image: cada serie ya es un total por pod. Confirmado con query instantanea sin filtro de container.",
+    "ventana_6h_consultada_utc": {"start": "2026-11-06T17:25:39Z", "end": "2026-11-06T23:25:39Z", "step": "30s"},
+    "query_deteccion_pods": "sum by (pod) (container_memory_working_set_bytes{namespace=\"online-boutique\", pod=~\"checkoutservice-.*|currencyservice-.*|productcatalogservice-.*\"})",
+    "pods_vistos_en_6h": [
+      "checkoutservice-57476b54bd-5vrs5",
+      "currencyservice-54c485654c-jhsqm",
+      "productcatalogservice-66fc56c74f-lzf45"
+    ],
+    "nota_ventana": "No hubo pods de reemplazo en las ultimas 6h para ninguno de los 3 servicios; son los mismos 3 pods actualmente corriendo (replicas=1).",
+    "pods": [
+      {
+        "pod": "checkoutservice-57476b54bd-5vrs5",
+        "servicio": "checkoutservice",
+        "creacion_utc": "2026-11-06T00:19:14Z",
+        "fuente_creacion": "kube_pod_created",
+        "limite_memoria_bytes": 134217728,
+        "fuente_limite": "kube_pod_container_resource_limits{resource=\"memory\"}",
+        "reinicios": 0,
+        "fuente_reinicios": "kube_pod_container_status_restarts_total",
+        "vida_minutos_aprox": 1386,
+        "max_primeros_5min_bytes": 8589312,
+        "max_primeros_5min_mib": 8.19,
+        "max_regimen_estable_bytes": 17010688,
+        "max_regimen_estable_mib": 16.22,
+        "max_global_bytes": 17010688,
+        "valido": true,
+        "motivo_invalidez": null
+      },
+      {
+        "pod": "currencyservice-54c485654c-jhsqm",
+        "servicio": "currencyservice",
+        "creacion_utc": "2026-11-06T00:05:57Z",
+        "fuente_creacion": "kube_pod_created",
+        "limite_memoria_bytes": 134217728,
+        "fuente_limite": "kube_pod_container_resource_limits{resource=\"memory\"}",
+        "reinicios": 3,
+        "fuente_reinicios": "kube_pod_container_status_restarts_total",
+        "vida_minutos_aprox": 1399,
+        "max_primeros_5min_bytes": 38830080,
+        "max_primeros_5min_mib": 37.03,
+        "max_regimen_estable_bytes": 133730304,
+        "max_regimen_estable_mib": 127.54,
+        "max_global_bytes": 133730304,
+        "valido": false,
+        "motivo_invalidez": "reinicios=3 (se requiere 0). Max. en regimen estable ~99.6% del limite de 128Mi, consistente con posible OOMKill pasado (no confirmado con kubectl describe, fuera del alcance medido)."
+      },
+      {
+        "pod": "productcatalogservice-66fc56c74f-lzf45",
+        "servicio": "productcatalogservice",
+        "creacion_utc": "2026-11-05T23:46:39Z",
+        "fuente_creacion": "kube_pod_created",
+        "limite_memoria_bytes": 134217728,
+        "fuente_limite": "kube_pod_container_resource_limits{resource=\"memory\"}",
+        "reinicios": 0,
+        "fuente_reinicios": "kube_pod_container_status_restarts_total",
+        "vida_minutos_aprox": 1419,
+        "max_primeros_5min_bytes": 17424384,
+        "max_primeros_5min_mib": 16.62,
+        "max_regimen_estable_bytes": 28020736,
+        "max_regimen_estable_mib": 26.72,
+        "max_global_bytes": 28020736,
+        "valido": true,
+        "motivo_invalidez": null
+      }
+    ],
+    "query_por_pod": "container_memory_working_set_bytes{namespace=\"online-boutique\", pod=\"<pod>\"} (query_range start=kube_pod_created end=ahora step=15s); max_primeros_5min = max(valor) con timestamp < creacion+300s; max_regimen_estable = max(valor) con timestamp >= creacion+600s"
+  },
+  "propuesta_parametro_memoria_falta_memoria": {
+    "regla": "limite_propuesto_MiB = round(0.7 * max(max_primeros_5min_bytes de pods VALIDOS del servicio) / 1048576). Si resultado < 16 MiB o pods_validos < 2 => requiere_decision_humana = true",
+    "nota_estructural": "Los 3 Deployments tienen replicas=1 y no hubo reemplazos de pod en la ventana observada, por lo que cada servicio tiene como maximo 1 pod valido (nunca >=2). La condicion 'pods_validos < 2' se cumple siempre en este estado del cluster.",
+    "checkoutservice": {
+      "pods_validos": 1,
+      "max_primeros_5min_bytes_usado": 8589312,
+      "calculo_informativo_mib": 5.73,
+      "calculo_informativo_redondeado_mib": 6,
+      "requiere_decision_humana": true,
+      "motivos": ["pods_validos < 2", "resultado < 16 MiB"]
+    },
+    "currencyservice": {
+      "pods_validos": 0,
+      "max_primeros_5min_bytes_usado": null,
+      "calculo_informativo_mib": null,
+      "calculo_informativo_redondeado_mib": null,
+      "requiere_decision_humana": true,
+      "motivos": ["pods_validos = 0 (su unico pod tiene 3 reinicios); no hay base de calculo"]
+    },
+    "productcatalogservice": {
+      "pods_validos": 1,
+      "max_primeros_5min_bytes_usado": 17424384,
+      "calculo_informativo_mib": 11.63,
+      "calculo_informativo_redondeado_mib": 12,
+      "requiere_decision_humana": true,
+      "motivos": ["pods_validos < 2", "resultado < 16 MiB"]
+    },
+    "advertencia": "Esto es una propuesta segun una regla dada a priori, NO una calibracion ni una recomendacion de produccion. Los 3 servicios quedan marcados como 'requiere decision humana'."
+  },
+  "no_medido_o_fuera_de_alcance": [
+    "No se determino si los 3 reinicios de currencyservice ocurrieron dentro de la ventana de 6h o antes (el contador es acumulado desde la creacion del pod, sin desagregacion temporal por evento).",
+    "No se confirmo la causa de los reinicios de currencyservice (p.ej. OOMKilled) via kubectl describe pod / kubectl logs; no se ejecuto ese comando porque no estaba pedido explicitamente en el apartado 3 de la tarea.",
+    "No hubo pods de reemplazo en las ultimas 6h para ningun servicio, por lo que no se pudo comparar 'regimen estable' entre multiples pods de un mismo servicio."
+  ],
+  "comandos_ejecutados": [
+    "kubectl config current-context",
+    "kubectl get pods -n online-boutique -o wide",
+    "kubectl get deployment checkoutservice -n online-boutique -o yaml",
+    "kubectl get deployment currencyservice -n online-boutique -o yaml",
+    "kubectl get deployment productcatalogservice -n online-boutique -o yaml",
+    "kubectl get pods -n online-boutique -l app=checkoutservice -o wide",
+    "kubectl get pods -n online-boutique -l app=currencyservice -o wide",
+    "kubectl get pods -n online-boutique -l app=productcatalogservice -o wide",
+    "curl http://localhost:9090/api/v1/query?query=up",
+    "curl http://localhost:9090/-/healthy",
+    "curl http://localhost:9090/api/v1/status/tsdb",
+    "curl http://localhost:9090/api/v1/status/runtimeinfo",
+    "curl http://localhost:9090/api/v1/query (container_memory_working_set_bytes instantaneo, de verificacion)",
+    "curl http://localhost:9090/api/v1/query (kube_pod_created)",
+    "curl http://localhost:9090/api/v1/query (kube_pod_container_status_restarts_total)",
+    "curl http://localhost:9090/api/v1/query (kube_pod_container_resource_limits, resource=memory)",
+    "curl http://localhost:9090/api/v1/query_range (sum by pod container_memory_working_set_bytes, ventana 6h)",
+    "curl http://localhost:9090/api/v1/query_range x3 (container_memory_working_set_bytes por pod, desde kube_pod_created hasta ahora)"
+  ],
+  "archivos_creados": [
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\checkoutservice_deployment.yaml",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\currencyservice_deployment.yaml",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\productcatalogservice_deployment.yaml",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\mem_raw_6h.json",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\mem_lifecycle.json",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\t1.json",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\parametros-campana.md",
+    "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\campana\\parametros-campana.json"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "config_version": "1.0.0",
+  "purpose": "synthetic_only",
+  "profiles": [
+    {
+      "rule_id": "native-change", "profile_version": "1.0.0", "family": "R-LA", "variant": "N",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [],
+      "parameters": {"min_valid_samples": 2, "min_valid_fraction": 1.0, "coverage_basis": "documented_population",
+        "statistic": "mean", "direction": "increase", "min_relative_effect": 0.5,
+        "min_standardized_effect": 2.0, "reference_guard": "native_only"}
+    },
+    {
+      "rule_id": "functional-record", "profile_version": "1.0.0", "family": "R-CF", "variant": "E",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [],
+      "parameters": {"min_valid_samples": 2, "min_valid_fraction": 1.0, "coverage_basis": "documented_population"}
+    },
+    {
+      "rule_id": "parent-child-context", "profile_version": "1.0.0", "family": "R-IM", "variant": "C",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [], "parameters": {}
+    },
+    {
+      "rule_id": "paired-perspectives", "profile_version": "1.0.0", "family": "R-PS", "variant": "client_change_server_equivalent",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [],
+      "parameters": {"min_valid_samples": 2, "min_valid_fraction": 1.0, "coverage_basis": "documented_population",
+        "statistic": "mean", "direction": "increase", "min_relative_effect": 0.5, "min_standardized_effect": 2.0,
+        "reference_guard": "native_only", "min_paired_fraction": 1.0, "pairing_coverage_scope": "source_phase", "equivalence_tolerance": 0.0}
+    },
+    {
+      "rule_id": "scoped-tail-refutation", "profile_version": "1.0.0", "family": "R-HC", "variant": "refutation",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [],
+      "parameters": {"min_valid_samples": 2, "min_valid_fraction": 1.0, "coverage_basis": "documented_population",
+        "hypothesis_id": "captured-tail-increase", "premise_id": "tail-change", "require_physical_unit": false,
+        "predicate": {"op": "le", "left": {"slot": "post", "statistic": "p90"}, "right": {"slot": "pre", "statistic": "p90"}}}
+    },
+    {
+      "rule_id": "scope-quality", "profile_version": "1.0.0", "family": "R-QA", "variant": "scope",
+      "enabled": true, "required": true, "approval_status": "fixture_defined", "depends_on": [],
+      "parameters": {"dimensions": ["availability", "input_quality", "rule_eligibility"]}
+    }
+  ]
+}

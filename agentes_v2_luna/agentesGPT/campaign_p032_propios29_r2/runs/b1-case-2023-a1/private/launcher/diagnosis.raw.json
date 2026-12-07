@@ -1,0 +1,88 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-14c51973",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-98034e8f",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "fault_identification"],
+      "evidence_id": "EV-34df64fe",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-6a5c13e1",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-7df598e8",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-01e95de5",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-0638c1d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-f90a8c25",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-0520f427",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice es el servicio con mayor sustento causal: frontend registró una solicitud de checkout con conexión reiniciada por el servidor, y sus llamadas salientes a varios servicios presentan colas de latencia mucho mayores en POST. El destino de la conexión fallida se traduce a checkoutservice.",
+    "Los eventos de probes de checkoutservice incluyen timeouts, aunque la fotografía de Kubernetes es posterior a las ventanas. CPU no aumentó y memoria se mantuvo prácticamente igual en las métricas comparadas; esto no identifica por sí solo el mecanismo.",
+    "La evidencia no permite separar una demora dentro de checkoutservice de una demora en sus conexiones o dependencias. No hay métricas de red; por eso la familia queda como unknown. Los agregados de trazas tampoco incluyen spans individuales.",
+    "productcatalogservice y cartservice son alternativas débiles: las llamadas desde checkoutservice hacia ellos muestran colas de latencia elevadas, pero las llamadas desde otros orígenes no presentan el mismo patrón. La simultaneidad no demuestra que esos destinos originen el fallo."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Principal candidato. La solicitud de checkout entrante a checkoutservice se vuelve muy lenta y presenta un error de conexión; además, varias llamadas salientes desde checkoutservice desarrollan colas de latencia altas. Los timeouts de probes son contexto adicional. La evidencia localiza el problema alrededor de checkoutservice, pero no determina si nace en el servicio o en la red.",
+      "confidence": 0.72,
+      "evidence_ids": ["EV-14c51973", "EV-98034e8f", "EV-34df64fe", "EV-6a5c13e1", "EV-7df598e8", "EV-01e95de5"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "Alternativa débil: checkoutservice registra una cola de latencia alta al invocar productcatalogservice, pero las llamadas desde frontend y recommendationservice no muestran el mismo aumento.",
+      "confidence": 0.16,
+      "evidence_ids": ["EV-0638c1d"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "Alternativa débil: las llamadas de checkoutservice a cartservice también tienen una cola de latencia alta, mientras que las llamadas de frontend a cartservice no la muestran.",
+      "confidence": 0.1,
+      "evidence_ids": ["EV-f90a8c25", "EV-0520f427"],
+      "failure_type": "unknown",
+      "service": "cartservice"
+    }
+  ],
+  "status": "diagnosed"
+}

@@ -1,0 +1,319 @@
+{
+  "case_id": "case-dev0001",
+  "exporter": {
+    "name": "rca-exporter",
+    "version": "0.1.0"
+  },
+  "dry_run": false,
+  "ventana_limpia": true,
+  "ventana_limpia_detalle": {
+    "ventana_limpia": true,
+    "estado": "limpia",
+    "regla": "|t_inject - t_otro| > pre_seconds + post_seconds (del caso evaluado)",
+    "separacion_minima_s": 360,
+    "otras_inyecciones": [
+      {
+        "t_inject": "2026-11-06T00:14:40Z",
+        "delta_s": 743.0,
+        "separacion_minima_s": 360,
+        "solapa": false
+      }
+    ]
+  },
+  "times": {
+    "export_started_at": "2026-11-06T01:00:19.604321Z",
+    "export_finished_at": "2026-11-06T01:00:29.215890Z",
+    "k8s_snapshot_time": "2026-11-06T01:00:19.703594Z",
+    "start": "2026-11-06T00:00:17Z",
+    "t_inject": "2026-11-06T00:02:17Z",
+    "end": "2026-11-06T00:06:17Z",
+    "pre_seconds": 120,
+    "post_seconds": 240,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "durations_s": {
+    "preflight": 0.052,
+    "jaeger_probe": 0.047,
+    "kubectl": 0.443,
+    "prometheus": 4.774,
+    "loki": 0.349,
+    "jaeger": 3.897,
+    "write": 0.049,
+    "total": 9.612
+  },
+  "parameters": {
+    "case_id": "case-dev0001",
+    "t_inject": "2026-11-06T00:02:17Z",
+    "pre_seconds": 120,
+    "post_seconds": 240,
+    "candidates": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "topology_file": "topologia-ejemplo.txt",
+    "output_dir": "C:\\Users\\JPbau\\OneDrive\\Documents\\Ultimo Semestre\\Tesis\\exportador\\runs_dev",
+    "overwrite": false,
+    "prometheus_url": "http://localhost:9090",
+    "loki_url": "http://localhost:3100",
+    "jaeger_url": "http://localhost:16686",
+    "namespace": "online-boutique",
+    "kube_context": "docker-desktop",
+    "kubectl_binary": "kubectl",
+    "other_injections": [
+      "2026-11-06T00:14:40Z"
+    ],
+    "allow_unknown_window_cleanliness": false,
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 60,
+    "jaeger_limit_per_chunk": 1000,
+    "prom_step_seconds": 15,
+    "prom_rate_window": "1m",
+    "http_timeout": 60.0,
+    "events_ttl_seconds": 3600,
+    "dry_run": false,
+    "candidates_effective": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "always_excluded": [
+      "loadgenerator",
+      "redis-cart",
+      "jaeger"
+    ],
+    "trace_emitters": [
+      "frontend",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "trace_non_emitters": [
+      "shippingservice",
+      "cartservice",
+      "adservice"
+    ]
+  },
+  "tool_versions": {
+    "python": "3.14.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "prometheus": {
+      "version": "3.16.0",
+      "revision": "e2e28adeee2c5883d000fc82aca6008cfbf7e96d",
+      "branch": "HEAD",
+      "buildUser": "root@880187fc0808",
+      "buildDate": "20261105-15:13:16",
+      "goVersion": "go1.27.3"
+    },
+    "loki": {
+      "version": "3.7.9",
+      "revision": "d3b4a2f7",
+      "branch": "release-3.7.x",
+      "buildUser": "root@buildkitsandbox",
+      "buildDate": "2026-10-20T21:43:00Z",
+      "goVersion": ""
+    },
+    "jaeger": {
+      "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+      "services_reported": [
+        "productcatalogservice",
+        "frontend",
+        "checkoutservice",
+        "emailservice",
+        "recommendationservice",
+        "paymentservice",
+        "currencyservice",
+        "jaeger"
+      ],
+      "version": "no expuesto por el API de consulta"
+    },
+    "kubernetes_server": {
+      "major": "1",
+      "minor": "36",
+      "emulationMajor": "1",
+      "emulationMinor": "36",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "35",
+      "gitVersion": "v1.36.1",
+      "gitCommit": "756939600b9a7180fc2df6550a4585b638875e67",
+      "gitTreeState": "clean",
+      "buildDate": "2026-05-12T09:51:34Z",
+      "goVersion": "go1.26.2",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kubectl_client": "no recolectado: el wrapper solo permite get/describe/logs (no 'version')"
+  },
+  "preflight": {
+    "prometheus": {
+      "url": "http://localhost:9090/-/ready",
+      "ok": true,
+      "latency_ms": 34.5
+    },
+    "loki": {
+      "url": "http://localhost:3100/ready",
+      "ok": true,
+      "latency_ms": 7.7
+    },
+    "jaeger": {
+      "url": "http://localhost:16686/api/services",
+      "ok": true,
+      "latency_ms": 9.7
+    }
+  },
+  "jaeger_probe": {
+    "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+    "probe_service": "frontend",
+    "time_filter_verified": true,
+    "probe_traces": 5
+  },
+  "truncation": {
+    "loki": {
+      "adservice": {
+        "truncated": false,
+        "lines": 169,
+        "lines_cut_to_max_bytes": 0
+      },
+      "cartservice": {
+        "truncated": false,
+        "lines": 441,
+        "lines_cut_to_max_bytes": 0
+      },
+      "checkoutservice": {
+        "truncated": false,
+        "lines": 52,
+        "lines_cut_to_max_bytes": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "lines": 795,
+        "lines_cut_to_max_bytes": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "lines": 8,
+        "lines_cut_to_max_bytes": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "lines": 3340,
+        "lines_cut_to_max_bytes": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "lines": 16,
+        "lines_cut_to_max_bytes": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "lines": 0,
+        "lines_cut_to_max_bytes": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "lines": 224,
+        "lines_cut_to_max_bytes": 0
+      },
+      "shippingservice": {
+        "truncated": false,
+        "lines": 172,
+        "lines_cut_to_max_bytes": 0
+      }
+    },
+    "jaeger": {
+      "checkoutservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      }
+    }
+  },
+  "any_truncated": false,
+  "limits": {
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 60,
+    "jaeger_limit_per_chunk": 1000
+  },
+  "http": {
+    "requests": 443,
+    "bytes_received": 31012917
+  },
+  "kubectl_commands": [
+    "get --context docker-desktop --namespace online-boutique svc -o json",
+    "get --context docker-desktop --namespace online-boutique pods -o json",
+    "get --context docker-desktop --namespace online-boutique events -o json",
+    "get --context docker-desktop --raw /version"
+  ],
+  "topology_file_sha256": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+  "files": {
+    "metrics.json": {
+      "sha256": "5093d5893800a41bbb700d10a91399bbe402c57e0138ebc2d31b98bcd27ff5c2",
+      "bytes": 194017
+    },
+    "logs.jsonl": {
+      "sha256": "77c55e364fdb6727629ca16380711abb644c9dff54391adfddb183680b02bfb0",
+      "bytes": 2478554
+    },
+    "traces_agg.json": {
+      "sha256": "72ff3d84c809b3d88fdd34b086efedca3e9e599b9d174835224de7a36daa8e7a",
+      "bytes": 18112
+    },
+    "k8s_state.json": {
+      "sha256": "5e747d6baebb8fef577bce8b3748080f5a96c795314b4c2ff81531f84f553668",
+      "bytes": 16847
+    },
+    "ip_to_service.json": {
+      "sha256": "9da13aa1e35ce6ec2970ecb1936912303760e4cc23f230d23807d506066f82e0",
+      "bytes": 4560
+    },
+    "missing_signals.json": {
+      "sha256": "2a6296ccd0a50f1b33dd4b9ae0b50367f8aab01036afe92d1def9716774d5db4",
+      "bytes": 2704
+    }
+  },
+  "hash_algorithm": "sha256"
+}

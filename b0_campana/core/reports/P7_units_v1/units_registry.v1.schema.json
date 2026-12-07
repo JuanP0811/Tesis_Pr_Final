@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Advisory RE2-OB unit registry v1",
+  "type": "object",
+  "required": ["registry_version", "scope", "purpose", "activated", "manifest_references", "fields", "boundaries"],
+  "properties": {
+    "registry_version": {"const": "1.0.0"},
+    "activated": {"const": false},
+    "manifest_references": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "required": ["path", "sha256"],
+        "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+      }
+    },
+    "fields": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "field", "family", "status", "verified_unit", "proposed_unit", "candidate_units", "confirmation_scope", "evidence_ids", "missing_link", "conditional_transformations", "transformations_enabled", "observed_in"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "source": {"enum": ["metrics", "logs", "traces"]},
+          "field": {"type": "string", "minLength": 1},
+          "family": {"type": "string", "minLength": 1},
+          "status": {"enum": ["confirmed", "proposed", "unknown"]},
+          "verified_unit": {"type": "string", "minLength": 1},
+          "proposed_unit": {"type": ["string", "null"]},
+          "candidate_units": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "confirmation_scope": {"enum": ["dataset_documentation", "not_confirmed_for_RE2_OB"]},
+          "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^E[0-9]{2}$"}},
+          "missing_link": {"type": "string", "minLength": 1},
+          "transformations_enabled": {"const": false},
+          "conditional_transformations": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["formula", "only_if", "target_unit", "executed"],
+              "properties": {
+                "formula": {"type": "string", "minLength": 1},
+                "only_if": {"type": "string", "minLength": 1},
+                "target_unit": {"type": "string", "minLength": 1},
+                "executed": {"const": false}
+              },
+              "additionalProperties": false
+            }
+          },
+          "observed_in": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["manifest", "source_alias", "logical_type", "contract_unit", "contract_status"],
+              "properties": {
+                "manifest": {"type": "string"}, "source_alias": {"type": "string"},
+                "logical_type": {"type": "string"}, "contract_unit": {"type": "string"}, "contract_status": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "confirmed"}}},
+            "then": {"properties": {"verified_unit": {"not": {"const": "unknown"}}, "confirmation_scope": {"const": "dataset_documentation"}}},
+            "else": {"properties": {"verified_unit": {"const": "unknown"}, "confirmation_scope": {"const": "not_confirmed_for_RE2_OB"}}}
+          },
+          {
+            "if": {"properties": {"status": {"const": "proposed"}}},
+            "then": {"properties": {"proposed_unit": {"type": "string", "minLength": 1}}}
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "boundaries": {"type": "object"}
+  }
+}

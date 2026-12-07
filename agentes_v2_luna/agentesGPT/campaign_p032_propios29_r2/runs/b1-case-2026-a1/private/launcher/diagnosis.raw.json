@@ -1,0 +1,80 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-28e5fd4a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-a325e66b",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-9172fb69",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-3ff1911e",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-12acc645",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-9d0096e4",
+      "inference_level": "direct",
+      "suspected_fault": "crash_loop"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-4f7684d6",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-1a67da1d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "productcatalogservice es el origen más probable: GetProduct desde frontend y checkoutservice, y ListProducts desde frontend, presentan latencias POST de cientos de milisegundos frente a alrededor de 1 ms en PRE, sin errores registrados. Las señales de CPU y memoria del servicio no aumentan; los eventos Kubernetes posteriores registran fallos de probes por timeout, pero esa fotografía no establece el estado histórico.",
+    "Las señales localizan la degradación en las llamadas que terminan en productcatalogservice, pero no distinguen si el retraso ocurre dentro del servicio o en la red hacia él. Por eso la familia queda como unknown. Las latencias elevadas de frontend y recommendationservice son compatibles con propagación del retraso."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Las llamadas a productcatalogservice se vuelven muy lentas en POST desde más de un servicio, mientras sus señales de CPU y memoria no muestran un aumento. Es el candidato con mayor sustento causal; la evidencia no permite separar demora interna de demora de red.",
+      "confidence": 0.91,
+      "evidence_ids": ["EV-28e5fd4a", "EV-a325e66b", "EV-9172fb69", "EV-3ff1911e", "EV-12acc645", "EV-9d0096e4"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "frontend presenta una gran subida de latencia en sus spans de raíz. Podría ser un origen alternativo, aunque las llamadas desde frontend a productcatalogservice también se degradan marcadamente y hacen más probable que frontend refleje propagación.",
+      "confidence": 0.22,
+      "evidence_ids": ["EV-4f7684d6", "EV-28e5fd4a"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "recommendationservice muestra llamadas POST muy lentas a productcatalogservice; podría contribuir a la demora observada, pero sus trazas apuntan también a una dependencia lenta y no demuestran que sea el origen.",
+      "confidence": 0.14,
+      "evidence_ids": ["EV-1a67da1d"],
+      "failure_type": "unknown",
+      "service": "recommendationservice"
+    }
+  ],
+  "status": "diagnosed"
+}

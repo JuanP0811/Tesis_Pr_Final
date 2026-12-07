@@ -1,0 +1,19 @@
+{
+  "extends": "experiment.json",
+  "offline_source": {
+    "dataset_label": "offline-dev",
+    "alias_hints": false,
+    "skip_roles_without_data": true,
+    "entity_types": {},
+    "signal_taxonomy": {
+      "cpu": {"kind": "utilization", "category": "resource"},
+      "mem": {"kind": "utilization", "category": "resource"},
+      "diskio": {"kind": "count", "category": "resource"},
+      "socket": {"kind": "count", "category": "resource"},
+      "workload": {"kind": "rate", "category": "application"},
+      "error": {"kind": "rate", "category": "application"},
+      "latency-50": {"kind": "duration", "category": "application"},
+      "latency-90": {"kind": "duration", "category": "application"}
+    }
+  }
+}

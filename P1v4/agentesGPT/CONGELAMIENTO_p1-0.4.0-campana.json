@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-12-04T15:00:09-05:00",
+  "architecture": "p1-0.4.0",
+  "campaign": "holdout RCAEval case-0013..0036 x 2 repeticiones",
+  "preregistro": "docs/PREREGISTRO_P040.md",
+  "aggregate_method": "sha256(json.dumps(files, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8'))",
+  "aggregate_sha256": "c44ee17e3bcdcacebb7f7025220d544b2712aad77ebe22741115234e92d3a649",
+  "files": {
+    "CONGELAMIENTO_p1-0.4.0.json": "d9db3632511eb2c0ad8c515130e8d843e71e8f7d25bd100d0c015aae899623a9",
+    "campaign_p040_holdout_r1/cases.lock.json": "fb2b723896d307c4c8e24933a92497910a61f71eceebc7d4ae96b0e829457125",
+    "campaign_p040_holdout_r1/config.json": "6420196115675ec660879f46156a4fcf12a8a96f24fdf9a3811abd45f83ec511",
+    "campaign_p040_holdout_r1/plan.json": "213b2fd64f5691023ca48247274f40e755e5375598ab17e197c6d533f90f714c",
+    "campaign_p040_holdout_r2/cases.lock.json": "fb2b723896d307c4c8e24933a92497910a61f71eceebc7d4ae96b0e829457125",
+    "campaign_p040_holdout_r2/config.json": "7fc778c8c55e59f355e64ba85811a8c314f0ee8e8d51a0ad51157931fee1bb11",
+    "campaign_p040_holdout_r2/plan.json": "7f6ac5d7a248dfb781ad8ecd7b8ef9ad383767d9a404b8f0ca2d1e33ab6dfb23",
+    "docs/PREREGISTRO_P040.md": "2bf0b8b519f2ad1edfbb17d97dd390a95783f39d5876fd396a2492880262c16d"
+  }
+}

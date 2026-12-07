@@ -1,0 +1,6 @@
+{
+  "extends": "campana_gemini.json",
+  "findings_policy": {
+    "omit_raw_evidence_for_clean_specialists": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "unique_fields": 81,
+  "occurrences": 313,
+  "by_physical_unit_status": {
+    "proposed": 46,
+    "unknown": 33,
+    "confirmed": 1,
+    "not_applicable": 1
+  },
+  "by_operational_kind": {
+    "primary_timestamp": 3,
+    "native_numeric_signal": 75,
+    "auxiliary_timestamp": 1,
+    "categorical_code": 1,
+    "unparsed_temporal_text": 1
+  },
+  "new_physical_confirmations": 0,
+  "activated": false,
+  "interpretation": "Refines statusCode applicability and defines native-scale use; does not resolve missing collectors."
+}

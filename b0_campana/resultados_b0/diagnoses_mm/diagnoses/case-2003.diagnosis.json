@@ -1,0 +1,1365 @@
+{
+  "abstention_reason": null,
+  "alternatives": [
+    {
+      "rank_max": 2,
+      "rank_min": 2,
+      "score": 32,
+      "service": "frontend"
+    },
+    {
+      "rank_max": 5,
+      "rank_min": 3,
+      "score": 30,
+      "service": "adservice"
+    },
+    {
+      "rank_max": 5,
+      "rank_min": 3,
+      "score": 30,
+      "service": "productcatalogservice"
+    },
+    {
+      "rank_max": 5,
+      "rank_min": 3,
+      "score": 30,
+      "service": "recommendationservice"
+    },
+    {
+      "rank_max": 6,
+      "rank_min": 6,
+      "score": 20,
+      "service": "cartservice"
+    },
+    {
+      "rank_max": 8,
+      "rank_min": 7,
+      "score": 10,
+      "service": "checkoutservice"
+    },
+    {
+      "rank_max": 8,
+      "rank_min": 7,
+      "score": 10,
+      "service": "shippingservice"
+    }
+  ],
+  "candidates": [],
+  "case_id": "case-2003",
+  "caveats": [
+    "La ausencia de evidencia no es salud.",
+    "La localización no es prueba de causa.",
+    "Solo agregados PRE/POST; no persistencia por bloques."
+  ],
+  "diagnosis_variant": "b0_mm",
+  "inputs_sha256": {
+    "findings": "61f64dbf22819b552e76f877a2bd5907bee8ad17cb42101271b8acfe086cc721",
+    "k8s": "3bfb595d51e4edee873e9062c43aafccbbcdf9652eaf7e79a7cb1ce80ec190f1",
+    "manifest": "9c3a48e3c0a07dcdc39be29af9355f5dfbb75d1f91053edecf14306c537159e4",
+    "missing_signals": "75481134df4103a61785c550759e13faca9b8c5dd5f1a5f3c903b37c9cee77a7",
+    "prediction": "690e43442f56432548cc25d7b9c7a627d54fe8e563cb42f9a96a04244459065e",
+    "ranking": "6b105c2f96e2f812e1e575339cb6340a29777cf3907207c42c812a5291360a77",
+    "topology": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+    "traces_agg": "404a30bba514885249f8bd217dc931852c76273e8b3013aa1d68ab4f3dd1ba87"
+  },
+  "missing_signals": [
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    },
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    },
+    {
+      "reason": "unavailable",
+      "signal": "traces",
+      "source": "jaeger"
+    }
+  ],
+  "mm_profile_sha256": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+  "mm_version": "1.0.1",
+  "root_cause": {
+    "findings": {
+      "k8s": [],
+      "k8s_not_triggered": [
+        {
+          "rule": "K1",
+          "status": "not_triggered"
+        },
+        {
+          "rule": "K2",
+          "status": "not_triggered"
+        },
+        {
+          "rule": "K3",
+          "status": "not_triggered"
+        },
+        {
+          "rule": "K4",
+          "status": "not_triggered"
+        },
+        {
+          "rule": "K5",
+          "status": "not_triggered"
+        }
+      ],
+      "metrics": [
+        {
+          "data": {
+            "analysis": 0.199806,
+            "delta": 0.199806,
+            "effective_grade": 3,
+            "grade": 3,
+            "mad_ratio": null,
+            "reference": 0.0,
+            "supporting_post_blocks": 3,
+            "symmetric_effect": 1.0,
+            "zero_mad_fallback": true
+          },
+          "rule": "V2.LA.NATIVE_SHIFT",
+          "signals": [
+            "cpu"
+          ]
+        },
+        {
+          "data": {
+            "analysis": 45234176.0,
+            "delta": 45004800.0,
+            "effective_grade": 3,
+            "grade": 3,
+            "mad_ratio": 21975.0,
+            "reference": 229376.0,
+            "supporting_post_blocks": 3,
+            "symmetric_effect": 0.989909,
+            "zero_mad_fallback": false
+          },
+          "rule": "V2.LA.NATIVE_SHIFT",
+          "signals": [
+            "mem"
+          ]
+        }
+      ],
+      "traces": [
+        {
+          "effect": 0.933327,
+          "grade": 3,
+          "operation": "hipstershop.CurrencyService/Convert",
+          "post": {
+            "count": 113,
+            "error_count": 0,
+            "p50_ms": 1.565,
+            "p90_ms": 88.036
+          },
+          "pre": {
+            "count": 72,
+            "error_count": 20,
+            "p50_ms": 1.349,
+            "p90_ms": 3.036
+          },
+          "rule": "TR-LAT",
+          "service": "currencyservice",
+          "source": "checkoutservice"
+        },
+        {
+          "effect": 0.935775,
+          "grade": 3,
+          "operation": "hipstershop.CurrencyService/Convert",
+          "post": {
+            "count": 1660,
+            "error_count": 0,
+            "p50_ms": 1.482,
+            "p90_ms": 82.374
+          },
+          "pre": {
+            "count": 623,
+            "error_count": 0,
+            "p50_ms": 1.631,
+            "p90_ms": 2.733
+          },
+          "rule": "TR-LAT",
+          "service": "currencyservice",
+          "source": "frontend"
+        },
+        {
+          "effect": 0.943521,
+          "grade": 3,
+          "operation": "hipstershop.CurrencyService/GetSupportedCurrencies",
+          "post": {
+            "count": 672,
+            "error_count": 0,
+            "p50_ms": 1.966,
+            "p90_ms": 75.533
+          },
+          "pre": {
+            "count": 615,
+            "error_count": 434,
+            "p50_ms": 0.037,
+            "p90_ms": 2.195
+          },
+          "rule": "TR-LAT",
+          "service": "currencyservice",
+          "source": "frontend"
+        }
+      ]
+    },
+    "score": 33,
+    "score_breakdown": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 3,
+      "D": 1,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 1,
+      "callers_checked": [
+        {
+          "degraded_edge": true,
+          "service": "checkoutservice",
+          "symptom_only": true
+        },
+        {
+          "degraded_edge": true,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 33,
+      "trace_status": "assessable"
+    },
+    "secondary_types": [
+      "cpu"
+    ],
+    "service": "currencyservice",
+    "type": "memory",
+    "type_basis": [
+      "V2.LA.NATIVE_SHIFT[mem]"
+    ],
+    "type_evidence": {
+      "cpu": [
+        "V2.LA.NATIVE_SHIFT[cpu]"
+      ],
+      "memory": [
+        "V2.LA.NATIVE_SHIFT[mem]"
+      ]
+    }
+  },
+  "score_breakdown": {
+    "adservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "not_assessable"
+    },
+    "cartservice": {
+      "A": 2,
+      "A_metrics": 2,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": true
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 20,
+      "trace_status": "not_assessable"
+    },
+    "checkoutservice": {
+      "A": 1,
+      "A_metrics": 1,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 10,
+      "trace_status": "assessable"
+    },
+    "currencyservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 3,
+      "D": 1,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 1,
+      "callers_checked": [
+        {
+          "degraded_edge": true,
+          "service": "checkoutservice",
+          "symptom_only": true
+        },
+        {
+          "degraded_edge": true,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 33,
+      "trace_status": "assessable"
+    },
+    "emailservice": {
+      "A": 0,
+      "A_metrics": 0,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": true
+        }
+      ],
+      "total": 0,
+      "trace_status": "assessable"
+    },
+    "frontend": {
+      "A": 3,
+      "A_metrics": 2,
+      "A_trace": 3,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 1,
+      "callers_checked": [],
+      "total": 32,
+      "trace_status": "assessable"
+    },
+    "paymentservice": {
+      "A": 0,
+      "A_metrics": 0,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": true
+        }
+      ],
+      "total": 0,
+      "trace_status": "assessable"
+    },
+    "productcatalogservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": true
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        },
+        {
+          "degraded_edge": false,
+          "service": "recommendationservice",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "assessable"
+    },
+    "recommendationservice": {
+      "A": 3,
+      "A_metrics": 3,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 30,
+      "trace_status": "assessable"
+    },
+    "shippingservice": {
+      "A": 1,
+      "A_metrics": 1,
+      "A_trace": 0,
+      "D": 0,
+      "F": 0,
+      "F_k8s": 0,
+      "F_trace": 0,
+      "T": 0,
+      "callers_checked": [
+        {
+          "degraded_edge": false,
+          "service": "checkoutservice",
+          "symptom_only": true
+        },
+        {
+          "degraded_edge": false,
+          "service": "frontend",
+          "symptom_only": false
+        }
+      ],
+      "total": 10,
+      "trace_status": "not_assessable"
+    }
+  },
+  "service_details": {
+    "adservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.001325,
+              "delta": 0.001083,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 65.715555,
+              "reference": 0.000242,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.690677,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "adservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "cartservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.004169,
+              "delta": 0.002721,
+              "effective_grade": 2,
+              "grade": 2,
+              "mad_ratio": 15.542905,
+              "reference": 0.001448,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.484324,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 20,
+      "score_breakdown": {
+        "A": 2,
+        "A_metrics": 2,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": true
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 20,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "cartservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "checkoutservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.001031,
+              "delta": 0.000488,
+              "effective_grade": 1,
+              "grade": 1,
+              "mad_ratio": 10.853886,
+              "reference": 0.000542,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.310461,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 10,
+      "score_breakdown": {
+        "A": 1,
+        "A_metrics": 1,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 10,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "checkoutservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "currencyservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.199806,
+              "delta": 0.199806,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": null,
+              "reference": 0.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 1.0,
+              "zero_mad_fallback": true
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          },
+          {
+            "data": {
+              "analysis": 45234176.0,
+              "delta": 45004800.0,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 21975.0,
+              "reference": 229376.0,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.989909,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "mem"
+            ]
+          }
+        ],
+        "traces": [
+          {
+            "effect": 0.933327,
+            "grade": 3,
+            "operation": "hipstershop.CurrencyService/Convert",
+            "post": {
+              "count": 113,
+              "error_count": 0,
+              "p50_ms": 1.565,
+              "p90_ms": 88.036
+            },
+            "pre": {
+              "count": 72,
+              "error_count": 20,
+              "p50_ms": 1.349,
+              "p90_ms": 3.036
+            },
+            "rule": "TR-LAT",
+            "service": "currencyservice",
+            "source": "checkoutservice"
+          },
+          {
+            "effect": 0.935775,
+            "grade": 3,
+            "operation": "hipstershop.CurrencyService/Convert",
+            "post": {
+              "count": 1660,
+              "error_count": 0,
+              "p50_ms": 1.482,
+              "p90_ms": 82.374
+            },
+            "pre": {
+              "count": 623,
+              "error_count": 0,
+              "p50_ms": 1.631,
+              "p90_ms": 2.733
+            },
+            "rule": "TR-LAT",
+            "service": "currencyservice",
+            "source": "frontend"
+          },
+          {
+            "effect": 0.943521,
+            "grade": 3,
+            "operation": "hipstershop.CurrencyService/GetSupportedCurrencies",
+            "post": {
+              "count": 672,
+              "error_count": 0,
+              "p50_ms": 1.966,
+              "p90_ms": 75.533
+            },
+            "pre": {
+              "count": 615,
+              "error_count": 434,
+              "p50_ms": 0.037,
+              "p90_ms": 2.195
+            },
+            "rule": "TR-LAT",
+            "service": "currencyservice",
+            "source": "frontend"
+          }
+        ]
+      },
+      "score": 33,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 3,
+        "D": 1,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 1,
+        "callers_checked": [
+          {
+            "degraded_edge": true,
+            "service": "checkoutservice",
+            "symptom_only": true
+          },
+          {
+            "degraded_edge": true,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 33,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [
+        "cpu"
+      ],
+      "service": "currencyservice",
+      "type": "memory",
+      "type_basis": [
+        "V2.LA.NATIVE_SHIFT[mem]"
+      ],
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ],
+        "memory": [
+          "V2.LA.NATIVE_SHIFT[mem]"
+        ]
+      }
+    },
+    "emailservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [],
+        "traces": []
+      },
+      "score": 0,
+      "score_breakdown": {
+        "A": 0,
+        "A_metrics": 0,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": true
+          }
+        ],
+        "total": 0,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "emailservice",
+      "type": "unknown",
+      "type_evidence": {}
+    },
+    "frontend": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.012353,
+              "delta": 0.009189,
+              "effective_grade": 2,
+              "grade": 2,
+              "mad_ratio": 29.997859,
+              "reference": 0.003164,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.592169,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": [
+          {
+            "effect": 0.836558,
+            "grade": 3,
+            "operation": "frontend",
+            "post": {
+              "count": 869,
+              "error_count": 1,
+              "p50_ms": 50.617,
+              "p90_ms": 171.878
+            },
+            "pre": {
+              "count": 837,
+              "error_count": 454,
+              "p50_ms": 1.043,
+              "p90_ms": 15.296
+            },
+            "rule": "TR-LAT",
+            "service": "frontend",
+            "source": "__root__"
+          }
+        ]
+      },
+      "score": 32,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 2,
+        "A_trace": 3,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 1,
+        "callers_checked": [],
+        "total": 32,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "frontend",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "paymentservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [],
+        "traces": []
+      },
+      "score": 0,
+      "score_breakdown": {
+        "A": 0,
+        "A_metrics": 0,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": true
+          }
+        ],
+        "total": 0,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "paymentservice",
+      "type": "unknown",
+      "type_evidence": {}
+    },
+    "productcatalogservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.006289,
+              "delta": 0.004927,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 60.155254,
+              "reference": 0.001361,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.644057,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": true
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          },
+          {
+            "degraded_edge": false,
+            "service": "recommendationservice",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "productcatalogservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "recommendationservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.009532,
+              "delta": 0.007782,
+              "effective_grade": 3,
+              "grade": 3,
+              "mad_ratio": 108.915048,
+              "reference": 0.00175,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.689721,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 30,
+      "score_breakdown": {
+        "A": 3,
+        "A_metrics": 3,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 30,
+        "trace_status": "assessable"
+      },
+      "secondary_types": [],
+      "service": "recommendationservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    },
+    "shippingservice": {
+      "findings": {
+        "k8s": [],
+        "k8s_not_triggered": [
+          {
+            "rule": "K1",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K2",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K3",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K4",
+            "status": "not_triggered"
+          },
+          {
+            "rule": "K5",
+            "status": "not_triggered"
+          }
+        ],
+        "metrics": [
+          {
+            "data": {
+              "analysis": 0.00078,
+              "delta": 0.00042,
+              "effective_grade": 1,
+              "grade": 1,
+              "mad_ratio": 12.570386,
+              "reference": 0.000361,
+              "supporting_post_blocks": 3,
+              "symmetric_effect": 0.367748,
+              "zero_mad_fallback": false
+            },
+            "rule": "V2.LA.NATIVE_SHIFT",
+            "signals": [
+              "cpu"
+            ]
+          }
+        ],
+        "traces": []
+      },
+      "score": 10,
+      "score_breakdown": {
+        "A": 1,
+        "A_metrics": 1,
+        "A_trace": 0,
+        "D": 0,
+        "F": 0,
+        "F_k8s": 0,
+        "F_trace": 0,
+        "T": 0,
+        "callers_checked": [
+          {
+            "degraded_edge": false,
+            "service": "checkoutservice",
+            "symptom_only": true
+          },
+          {
+            "degraded_edge": false,
+            "service": "frontend",
+            "symptom_only": false
+          }
+        ],
+        "total": 10,
+        "trace_status": "not_assessable"
+      },
+      "secondary_types": [],
+      "service": "shippingservice",
+      "type": "cpu",
+      "type_evidence": {
+        "cpu": [
+          "V2.LA.NATIVE_SHIFT[cpu]"
+        ]
+      }
+    }
+  },
+  "statement": "Causa raíz: currencyservice — memory. Evidencia: V2.LA.NATIVE_SHIFT[mem]. Puntuación 10×A(3) + 3×F(0) + 2×T(1) + 1×D(1) = 33.",
+  "statement_mm": "Causa raíz: currencyservice — memory. Evidencia: V2.LA.NATIVE_SHIFT[mem]. Puntuación 10×A(3) + 3×F(0) + 2×T(1) + 1×D(1) = 33.",
+  "status": "diagnosed",
+  "top_band_services": [
+    "currencyservice"
+  ],
+  "trace_audit": {
+    "edges_qualified": 10,
+    "edges_total": 29,
+    "edges_triggered": 4
+  },
+  "unranked_services": [
+    "emailservice",
+    "paymentservice"
+  ],
+  "variant": {
+    "abstention_reason": null,
+    "bands": [
+      {
+        "rank_max": 1,
+        "rank_min": 1,
+        "score": 33,
+        "services": [
+          "currencyservice"
+        ]
+      },
+      {
+        "rank_max": 2,
+        "rank_min": 2,
+        "score": 32,
+        "services": [
+          "frontend"
+        ]
+      },
+      {
+        "rank_max": 5,
+        "rank_min": 3,
+        "score": 30,
+        "services": [
+          "adservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      {
+        "rank_max": 6,
+        "rank_min": 6,
+        "score": 20,
+        "services": [
+          "cartservice"
+        ]
+      },
+      {
+        "rank_max": 8,
+        "rank_min": 7,
+        "score": 10,
+        "services": [
+          "checkoutservice",
+          "shippingservice"
+        ]
+      }
+    ],
+    "n_ranked": 8,
+    "n_services": 10,
+    "selected_service": "currencyservice",
+    "unranked": [
+      "emailservice",
+      "paymentservice"
+    ]
+  }
+}

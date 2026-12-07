@@ -1,0 +1,199 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r1\\runs\\p1-case-0004-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0004",
+  "case_id": "case-0004",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 508160,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-b6d800ee",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-cfb78284",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3ed3ff09",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-a9145f49",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-90b13ac2",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-e0e24076",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e626cccd",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3b54f583",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-99cec4cd",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-29e45b74",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-ebe09c17",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a949b34b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-2c5b86db",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "recommendationservice es el candidato principal: sus spans de servidor y sus métricas propias de latencia aumentan fuertemente junto con memoria y sockets. Esto localiza mejor el deterioro que la señal del llamador, pero no confirma saturación de memoria ni establece su mecanismo.",
+        "productcatalogservice presenta errores, latencias y memoria propios en métricas. Sin embargo, en las llamadas medidas desde recommendationservice y frontendservice, el tiempo dentro de productcatalogservice se mantiene casi igual entre ventanas mientras crece enormemente la duración cliente. Esto debilita la atribución al catálogo y deja abierta demora en el llamador, colas o red.",
+        "checkoutservice también muestra aumento en su duración de servidor y en métricas de latencia. La degradación de solicitudes a dependencias podría contribuir; los registros disponibles no prueban que checkoutservice sea el origen.",
+        "No hay estado de Kubernetes ni series por pod, límites de memoria, terminaciones o reinicios. Las duraciones de trazas tienen unidades no certificadas. Por ello no se puede confirmar OOMKilled, CrashLoopBackOff ni clasificar con certeza la demora cliente como red."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El tiempo de servidor de ListRecommendations crece marcadamente y las métricas propias muestran un gran aumento de latencia, memoria y sockets. La llamada hacia productcatalogservice también se alarga, pero el tiempo medido dentro del catálogo permanece casi estable; esto apoya a recommendationservice como origen más probable. El cambio de memoria es compatible con una anomalía de recursos, aunque no demuestra saturación.",
+          "confidence": 0.76,
+          "evidence_ids": [
+            "EV-b6d800ee",
+            "EV-cfb78284",
+            "EV-3ed3ff09",
+            "EV-a9145f49",
+            "EV-90b13ac2",
+            "EV-e0e24076"
+          ],
+          "failure_type": "memory",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Sus métricas propias muestran errores nuevos y aumentos pronunciados de latencia y memoria. También hay errores UNAVAILABLE al llamar a ListProducts. Sin embargo, las perspectivas servidor de las llamadas al catálogo apenas cambian, mientras las duraciones cliente se disparan; la evidencia hace del catálogo una alternativa plausible, pero no establece que origine esa demora.",
+          "confidence": 0.43,
+          "evidence_ids": [
+            "EV-e626cccd",
+            "EV-3b54f583",
+            "EV-99cec4cd",
+            "EV-29e45b74",
+            "EV-2c5b86db"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "PlaceOrder aumenta de duración tanto en la perspectiva servidor de checkoutservice como en sus métricas. El alza puede ser propia, pero también puede reflejar latencia propagada desde dependencias; no se observa un cambio comparable de CPU o memoria que precise el mecanismo.",
+          "confidence": 0.3,
+          "evidence_ids": [
+            "EV-ebe09c17",
+            "EV-a949b34b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 690249,
+    "output_tokens": 14520,
+    "ranking": [
+      "recommendationservice",
+      "productcatalogservice",
+      "checkoutservice"
+    ],
+    "seconds": 381.565315,
+    "status": "diagnosed",
+    "tool_calls": 101,
+    "top1": "recommendationservice",
+    "top1_type": "memory",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

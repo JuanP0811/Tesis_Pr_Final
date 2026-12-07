@@ -1,0 +1,133 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0014-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0014",
+  "case_id": "case-0014",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 197760,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "fault_identification"
+          ],
+          "evidence_id": "EV-94fed9ce",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-a05a33dd",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-8ddb9e2d",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-b440695c",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-23811b09",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-4605f6d9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-815793a7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice destaca por el fuerte aumento de su CPU y latencia propias con workload prácticamente estable; esto apoya su localización, aunque las unidades de las métricas no están certificadas y no hay umbrales para confirmar saturación.",
+        "Los spans de llamadas muestran mayores duraciones desde el cliente que dentro de varios destinos, lo que deja abierta una contribución de red o espera. En currencyservice, el aumento de duración interna fue mucho menor que el observado desde checkoutservice.",
+        "frontendservice muestra el impacto de PlaceOrder, pero esa duración por sí sola no localiza el origen. Kubernetes, reinicios y motivos de terminación no están recolectados; no hay base para afirmar OOM o CrashLoop."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La CPU de checkoutservice aumenta marcadamente entre PRE y POST mientras su workload apenas cambia. También aumentan su latency-50 y la duración del span servidor de PlaceOrder. Esto localiza mejor el problema en checkoutservice que en sus dependencias, aunque no prueba saturación.",
+          "confidence": 0.77,
+          "evidence_ids": [
+            "EV-94fed9ce",
+            "EV-a05a33dd",
+            "EV-8ddb9e2d",
+            "EV-b440695c"
+          ],
+          "failure_type": "cpu",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: la duración cliente de la llamada a CurrencyService sube mucho, por lo que podría contribuir el trayecto o la espera asociada a esa llamada. El tiempo interno de currencyservice aumenta poco y sus spans mantienen estado correcto, así que el origen en ese servicio no queda establecido.",
+          "confidence": 0.14,
+          "evidence_ids": [
+            "EV-23811b09",
+            "EV-4605f6d9"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "Alternativa de baja plausibilidad: PlaceOrder también se observa lento desde frontendservice. Esa perspectiva incluye el tiempo en checkoutservice y el trayecto, por lo que puede reflejar propagación del síntoma y no un fallo propio de frontendservice.",
+          "confidence": 0.07,
+          "evidence_ids": [
+            "EV-815793a7"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 261688,
+    "output_tokens": 5653,
+    "ranking": [
+      "checkoutservice",
+      "currencyservice",
+      "frontendservice"
+    ],
+    "seconds": 115.4210000000021,
+    "status": "diagnosed",
+    "tool_calls": 38,
+    "top1": "checkoutservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

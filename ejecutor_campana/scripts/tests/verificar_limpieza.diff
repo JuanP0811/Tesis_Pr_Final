@@ -1,0 +1,98 @@
+--- antes/scripts/verificar_limpieza.py
++++ despues/scripts/verificar_limpieza.py
+@@ -1,7 +1,9 @@
+ """Verificacion offline independiente: nunca usa limpieza como entrada al calculo.
+ 
+-CPU en cores, mem en bytes. metrics.json admite services[servicio].PRE.cpu/mem
+-o services[servicio].cpu/mem.PRE. Series: numeros o pares [timestamp, valor].
++CPU en cores, mem en bytes. El esquema exportado usa services[servicio].series
++con cpu_usage_cores/memory_working_set_bytes y grupos con points [unix, valor].
++PRE se recorta con window.start <= unix < window.t_inject. Tambien admite
++services[servicio].PRE.cpu/mem o services[servicio].cpu/mem.PRE ya recortados.
+ Esquemas desconocidos/muestras ausentes fallan cerrados. p95/error_rate no forman
+ parte de la guarda CPU/mem; no se inventan valores a partir de resumenes.
+ """
+@@ -12,6 +14,17 @@
+ import json
+ import math
+ from pathlib import Path
++import sys
++
++# Permite tambien la invocacion directa: python scripts/verificar_limpieza.py.
++if __package__ in (None, ""):
++    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from ejecutor.runner import SIGNAL_METRICS_BY_SERVICE
++from ejecutor.signal_check import band_from_baseline, in_band
++
++
++SERIES_BY_METRIC = {"cpu": "cpu_usage_cores", "mem": "memory_working_set_bytes"}
+ 
+ 
+ def timestamp(value):
+@@ -21,23 +34,35 @@
+     return parsed
+ 
+ 
+-def baseline_band(values):
+-    # Implementacion independiente del modulo del runner.
+-    ordered = sorted(float(v) for v in values)
+-    if not ordered or not all(math.isfinite(v) for v in ordered):
+-        raise ValueError("linea base ausente/no finita")
+-    def quantile(q):
+-        index = (len(ordered) - 1) * q
+-        lower = math.floor(index)
+-        upper = math.ceil(index)
+-        return ordered[lower] * (1 - (index - lower)) + ordered[upper] * (index - lower)
+-    low, high = quantile(.005), quantile(.995)
+-    return low - abs(low) * .1, high + abs(high) * .1
+-
+-
+ def metric_values(metrics, service, metric):
+     node = metrics.get("services", metrics)[service]
+-    values = node["PRE"][metric] if "PRE" in node else node[metric]["PRE"]
++    if "series" in node:
++        window = metrics["window"]
++        if not all(isinstance(window[key], str) for key in ("start", "t_inject")):
++            raise ValueError("limites PRE invalidos")
++        start = timestamp(window["start"]).timestamp()
++        injection = timestamp(window["t_inject"]).timestamp()
++        if start >= injection:
++            raise ValueError("ventana PRE invalida")
++        groups = node["series"][SERIES_BY_METRIC[metric]]
++        if not isinstance(groups, list):
++            raise ValueError("grupos de serie invalidos")
++        values = []
++        for group in groups:
++            points = group["points"]
++            if not isinstance(points, list):
++                raise ValueError("points invalidos")
++            for point in points:
++                if not isinstance(point, list) or len(point) != 2:
++                    raise ValueError("punto invalido")
++                ts = float(point[0])
++                # NaN/inf tampoco pueden ocultar una muestra sin tiempo valido.
++                if not math.isfinite(ts):
++                    raise ValueError("timestamp no finito")
++                if start <= ts < injection:
++                    values.append(point[1])
++    else:
++        values = node["PRE"][metric] if "PRE" in node else node[metric]["PRE"]
+     if isinstance(values, dict):
+         values = values["values"]
+     if not isinstance(values, list) or not values:
+@@ -69,11 +94,11 @@
+     if not baseline:
+         outside.append("linea_base_ausente")
+     for service, samples in baseline.items():
+-        for metric in ("cpu", "mem"):
++        for metric in SIGNAL_METRICS_BY_SERVICE.get(service, ("cpu", "mem")):
+             try:
+-                low, high = baseline_band(samples[metric])
++                band = band_from_baseline(samples[metric])
+                 values = metric_values(metrics, service, metric)
+-                if any(not math.isfinite(v) or not low <= v <= high for v in values):
++                if any(not in_band(v, band) for v in values):
+                     outside.append(f"{service}/{metric}")
+             except (KeyError, TypeError, ValueError, IndexError):
+                 outside.append(f"{service}/{metric}:sin_datos")

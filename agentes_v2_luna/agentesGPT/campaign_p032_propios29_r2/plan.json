@@ -1,0 +1,357 @@
+{
+  "cases_lock_sha256": "14c343939b44e07caa8e448d8ae88732fef3622382fe15396b4feebf6fac1635",
+  "created_at": "2026-12-05T23:23:38.355920+00:00",
+  "jobs": [
+    {
+      "case": "case-2014",
+      "job": "p1/case-2014",
+      "method": "p1",
+      "position": 1
+    },
+    {
+      "case": "case-2014",
+      "job": "b1/case-2014",
+      "method": "b1",
+      "position": 2
+    },
+    {
+      "case": "case-2023",
+      "job": "p1/case-2023",
+      "method": "p1",
+      "position": 3
+    },
+    {
+      "case": "case-2023",
+      "job": "b1/case-2023",
+      "method": "b1",
+      "position": 4
+    },
+    {
+      "case": "case-2003",
+      "job": "b1/case-2003",
+      "method": "b1",
+      "position": 5
+    },
+    {
+      "case": "case-2003",
+      "job": "p1/case-2003",
+      "method": "p1",
+      "position": 6
+    },
+    {
+      "case": "case-2013",
+      "job": "b1/case-2013",
+      "method": "b1",
+      "position": 7
+    },
+    {
+      "case": "case-2013",
+      "job": "p1/case-2013",
+      "method": "p1",
+      "position": 8
+    },
+    {
+      "case": "case-2021",
+      "job": "p1/case-2021",
+      "method": "p1",
+      "position": 9
+    },
+    {
+      "case": "case-2021",
+      "job": "b1/case-2021",
+      "method": "b1",
+      "position": 10
+    },
+    {
+      "case": "case-2016",
+      "job": "p1/case-2016",
+      "method": "p1",
+      "position": 11
+    },
+    {
+      "case": "case-2016",
+      "job": "b1/case-2016",
+      "method": "b1",
+      "position": 12
+    },
+    {
+      "case": "case-2005",
+      "job": "p1/case-2005",
+      "method": "p1",
+      "position": 13
+    },
+    {
+      "case": "case-2005",
+      "job": "b1/case-2005",
+      "method": "b1",
+      "position": 14
+    },
+    {
+      "case": "case-2001",
+      "job": "p1/case-2001",
+      "method": "p1",
+      "position": 15
+    },
+    {
+      "case": "case-2001",
+      "job": "b1/case-2001",
+      "method": "b1",
+      "position": 16
+    },
+    {
+      "case": "case-2026",
+      "job": "p1/case-2026",
+      "method": "p1",
+      "position": 17
+    },
+    {
+      "case": "case-2026",
+      "job": "b1/case-2026",
+      "method": "b1",
+      "position": 18
+    },
+    {
+      "case": "case-2028",
+      "job": "b1/case-2028",
+      "method": "b1",
+      "position": 19
+    },
+    {
+      "case": "case-2028",
+      "job": "p1/case-2028",
+      "method": "p1",
+      "position": 20
+    },
+    {
+      "case": "case-2007",
+      "job": "p1/case-2007",
+      "method": "p1",
+      "position": 21
+    },
+    {
+      "case": "case-2007",
+      "job": "b1/case-2007",
+      "method": "b1",
+      "position": 22
+    },
+    {
+      "case": "case-2024",
+      "job": "p1/case-2024",
+      "method": "p1",
+      "position": 23
+    },
+    {
+      "case": "case-2024",
+      "job": "b1/case-2024",
+      "method": "b1",
+      "position": 24
+    },
+    {
+      "case": "case-2019",
+      "job": "p1/case-2019",
+      "method": "p1",
+      "position": 25
+    },
+    {
+      "case": "case-2019",
+      "job": "b1/case-2019",
+      "method": "b1",
+      "position": 26
+    },
+    {
+      "case": "case-2025",
+      "job": "p1/case-2025",
+      "method": "p1",
+      "position": 27
+    },
+    {
+      "case": "case-2025",
+      "job": "b1/case-2025",
+      "method": "b1",
+      "position": 28
+    },
+    {
+      "case": "case-2010",
+      "job": "p1/case-2010",
+      "method": "p1",
+      "position": 29
+    },
+    {
+      "case": "case-2010",
+      "job": "b1/case-2010",
+      "method": "b1",
+      "position": 30
+    },
+    {
+      "case": "case-2009",
+      "job": "p1/case-2009",
+      "method": "p1",
+      "position": 31
+    },
+    {
+      "case": "case-2009",
+      "job": "b1/case-2009",
+      "method": "b1",
+      "position": 32
+    },
+    {
+      "case": "case-2029",
+      "job": "b1/case-2029",
+      "method": "b1",
+      "position": 33
+    },
+    {
+      "case": "case-2029",
+      "job": "p1/case-2029",
+      "method": "p1",
+      "position": 34
+    },
+    {
+      "case": "case-2008",
+      "job": "b1/case-2008",
+      "method": "b1",
+      "position": 35
+    },
+    {
+      "case": "case-2008",
+      "job": "p1/case-2008",
+      "method": "p1",
+      "position": 36
+    },
+    {
+      "case": "case-2015",
+      "job": "p1/case-2015",
+      "method": "p1",
+      "position": 37
+    },
+    {
+      "case": "case-2015",
+      "job": "b1/case-2015",
+      "method": "b1",
+      "position": 38
+    },
+    {
+      "case": "case-2020",
+      "job": "p1/case-2020",
+      "method": "p1",
+      "position": 39
+    },
+    {
+      "case": "case-2020",
+      "job": "b1/case-2020",
+      "method": "b1",
+      "position": 40
+    },
+    {
+      "case": "case-2004",
+      "job": "b1/case-2004",
+      "method": "b1",
+      "position": 41
+    },
+    {
+      "case": "case-2004",
+      "job": "p1/case-2004",
+      "method": "p1",
+      "position": 42
+    },
+    {
+      "case": "case-2011",
+      "job": "b1/case-2011",
+      "method": "b1",
+      "position": 43
+    },
+    {
+      "case": "case-2011",
+      "job": "p1/case-2011",
+      "method": "p1",
+      "position": 44
+    },
+    {
+      "case": "case-2012",
+      "job": "b1/case-2012",
+      "method": "b1",
+      "position": 45
+    },
+    {
+      "case": "case-2012",
+      "job": "p1/case-2012",
+      "method": "p1",
+      "position": 46
+    },
+    {
+      "case": "case-2027",
+      "job": "b1/case-2027",
+      "method": "b1",
+      "position": 47
+    },
+    {
+      "case": "case-2027",
+      "job": "p1/case-2027",
+      "method": "p1",
+      "position": 48
+    },
+    {
+      "case": "case-2018",
+      "job": "b1/case-2018",
+      "method": "b1",
+      "position": 49
+    },
+    {
+      "case": "case-2018",
+      "job": "p1/case-2018",
+      "method": "p1",
+      "position": 50
+    },
+    {
+      "case": "case-2002",
+      "job": "b1/case-2002",
+      "method": "b1",
+      "position": 51
+    },
+    {
+      "case": "case-2002",
+      "job": "p1/case-2002",
+      "method": "p1",
+      "position": 52
+    },
+    {
+      "case": "case-2022",
+      "job": "p1/case-2022",
+      "method": "p1",
+      "position": 53
+    },
+    {
+      "case": "case-2022",
+      "job": "b1/case-2022",
+      "method": "b1",
+      "position": 54
+    },
+    {
+      "case": "case-2006",
+      "job": "b1/case-2006",
+      "method": "b1",
+      "position": 55
+    },
+    {
+      "case": "case-2006",
+      "job": "p1/case-2006",
+      "method": "p1",
+      "position": 56
+    },
+    {
+      "case": "case-2017",
+      "job": "b1/case-2017",
+      "method": "b1",
+      "position": 57
+    },
+    {
+      "case": "case-2017",
+      "job": "p1/case-2017",
+      "method": "p1",
+      "position": 58
+    }
+  ],
+  "model": "gpt-6-luna",
+  "plan_sha256": "a86491161fe3fbb9d89673a26ebf1a2fc9e0c75fdaf636c9592c2231749545b0",
+  "seed": 20261208
+}

@@ -1,0 +1,138 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-cea6a966",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-3d155b96",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-3fada1d0",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-8f711b57",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-5a8e2171",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-0fee0d22",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-4d94c792",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-eb5bf7ea",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-10a7f379",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-726b4bc9",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "El aumento de memoria de checkoutservice es marcado, pero el POST llegó a alrededor del 55% del límite. Los agregados no demuestran que ese cambio causara el incidente ni permiten atribuirle las latencias entre servicios.",
+    "Las latencias de llamada aumentaron sin errores observados; esas trazas no distinguen entre demora en el cliente, el servicio llamado o la red.",
+    "El reinicio de emailservice y su terminación con código 137 ocurrieron antes de PRE; no acreditan un fallo durante las ventanas ni un OOM.",
+    "La evidencia disponible no demuestra una causa única ni permite identificar una familia con certeza."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La memoria propia de checkoutservice aumentó de unos 11 MB a 74 MB de media, con CPU también al alza. Es el cambio propio más marcado entre los candidatos y hace que checkoutservice sea el origen más plausible, aunque la memoria quedó por debajo del límite y la relación causal no está probada.",
+      "confidence": 0.62,
+      "evidence_ids": ["EV-cea6a966"],
+      "failure_type": "memory",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "La latencia de SendOrderConfirmation hacia emailservice aumentó en p50 y p90, sin errores. Es una alternativa plausible por el cambio sostenido de latencia, pero la llamada no localiza cuál extremo originó la demora y los logs citados muestran solicitudes recibidas, no errores propios.",
+      "confidence": 0.24,
+      "evidence_ids": ["EV-3d155b96", "EV-3fada1d0", "EV-8f711b57"],
+      "failure_type": "unknown",
+      "service": "emailservice"
+    },
+    {
+      "causal_explanation": "La latencia de GetProduct aumentó y hay spans propios disponibles para productcatalogservice, pero sus promedios de CPU y memoria bajaron. La evidencia permite mantenerlo como alternativa débil, sin establecer que el servicio llamado causara la demora.",
+      "confidence": 0.14,
+      "evidence_ids": ["EV-5a8e2171", "EV-0fee0d22"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "Aceptado como principal candidato: la medición propia muestra un aumento grande de memoria entre PRE y POST, aunque no prueba causalidad ni saturación.",
+      "role": "metrics",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como principal candidato: el aumento de memoria propio respalda un cambio en checkoutservice. Las llamadas de checkout bajaron y sus errores observados fueron cero, así que las trazas no establecen un fallo de llamada como mecanismo.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como alternativa débil: aumentó la latencia de la llamada a emailservice. Los logs propios citados registran solicitudes recibidas y menos líneas, sin error explícito; la terminación registrada ocurrió antes de PRE.",
+      "role": "traces",
+      "service": "emailservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como alternativa débil: GetProduct mostró aumentos de latencia con spans propios disponibles. Las métricas propias de CPU y memoria descendieron, lo que reduce el sustento de una falla de recursos.",
+      "role": "traces",
+      "service": "productcatalogservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Rechazado como candidato del ranking: la llamada AddItem tuvo un aumento de p90 sin errores, pero la traza no localiza el extremo causante. Los logs de cartservice muestran actividad de solicitudes en ambas ventanas, sin evidencia citada de un fallo propio.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "rejected"
+    },
+    {
+      "reason": "Rechazado como candidato del ranking: AddItem aumentó en p90, pero GetCart y EmptyCart no mostraron ese patrón y todas las aristas citadas tuvieron cero errores. Los logs muestran actividad, sin fallo propio explícito.",
+      "role": "traces",
+      "service": "cartservice",
+      "verdict": "rejected"
+    },
+    {
+      "reason": "Aceptado como alternativa débil: la llamada cliente observó más latencia hacia emailservice. La evidencia no separa el servicio llamado, checkoutservice y la red.",
+      "role": "k8s",
+      "service": "emailservice",
+      "verdict": "accepted"
+    }
+  ],
+  "status": "diagnosed"
+}

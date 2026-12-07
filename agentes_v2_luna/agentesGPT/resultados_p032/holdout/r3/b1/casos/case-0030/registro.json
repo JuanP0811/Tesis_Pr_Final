@@ -1,0 +1,124 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0030-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0030",
+  "case_id": "case-0030",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 172032,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "fault_identification"
+          ],
+          "evidence_id": "EV-f4a63067",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-6bf8a3c0",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-9901cf41",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-eecfeb04",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-be3d6b4e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-7da3130f",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el origen más sustentado: sus métricas propias muestran un fuerte aumento de CPU y latencia p90, mientras su workload baja ligeramente. Las unidades de las métricas no están certificadas, así que el cambio de CPU permite sospechar esa familia pero no demuestra saturación.",
+        "Las trazas de llamadas al catálogo muestran un gran aumento de latencia desde los clientes, pero tiempos server estables para las operaciones GetProduct y ListProducts. Esto deja abiertas espera previa o demora de red; no permite confirmar el mecanismo ni excluir saturación.",
+        "La latencia alta de recommendationservice y frontend puede ser propagación de la demora del catálogo. Kubernetes no fue recolectado y no hay evidencia para afirmar OOMKilled o CrashLoopBackOff."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Candidato principal: el aumento propio de CPU y de latencia p90 de productcatalogservice coincide con llamadas de catálogo mucho más lentas desde checkoutservice y frontendservice. Los spans server de las operaciones se mantienen estables, así que CPU es una hipótesis causal plausible, no una confirmación; la espera previa o la red también podrían explicar parte de la demora.",
+          "confidence": 0.74,
+          "evidence_ids": [
+            "EV-f4a63067",
+            "EV-6bf8a3c0",
+            "EV-9901cf41",
+            "EV-eecfeb04"
+          ],
+          "failure_type": "cpu",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "recommendationservice muestra una fuerte subida de latencia propia, pero sus llamadas al catálogo también se vuelven muy lentas mientras el tiempo server del catálogo permanece estable. Es una alternativa débil como origen independiente y podría ser un servicio afectado por la dependencia.",
+          "confidence": 0.29,
+          "evidence_ids": [
+            "EV-be3d6b4e"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La latencia de frontend también aumenta y la llamada client a GetProduct se alarga; esto podría señalar demora en el llamador o en el trayecto. Sin embargo, el patrón en varios llamadores y las señales propias del catálogo hacen que frontend sea una explicación menos probable.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-7da3130f"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 231937,
+    "output_tokens": 5308,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontend"
+    ],
+    "seconds": 110.31299999999464,
+    "status": "diagnosed",
+    "tool_calls": 66,
+    "top1": "productcatalogservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

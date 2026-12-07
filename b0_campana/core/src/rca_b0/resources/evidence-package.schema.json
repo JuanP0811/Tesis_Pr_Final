@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-package.schema.json",
+  "title": "RCA Evidence Package — Evidence Layer v1.0 candidate",
+  "description": "Contrato de intercambio final, una vez enriquecida la evidencia producida por B0/B1/P1 con metadatos verificados por el pipeline. No contiene etiquetas de Evidence Ground Truth ni metadatos de inyección.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidences", "signal_availability"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0-rc.1",
+      "description": "Versión de candidato; cambiar a 1.0.0 cuando se congele el contrato."
+    },
+    "evidences": {
+      "type": "array",
+      "description": "Conjunto de evidencias presentadas por el método. Puede estar vacío si no se obtuvo ninguna.",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "signal_availability": {
+      "type": "array",
+      "description": "Registro comprobado por el pipeline de disponibilidad de fuentes para entidades relevantes. Un elemento unavailable no representa evidencia negativa.",
+      "items": {"$ref": "#/$defs/signalAvailability"}
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": ["metrics", "logs", "traces", "kubernetes"]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["service", "pod", "container", "node", "namespace", "cluster", "deployment", "operation", "endpoint", "other"]
+        },
+        "name": {"$ref": "#/$defs/nonEmptyString"}
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "category"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Nombre concreto de métrica, patrón de log, operación de traza o señal Kubernetes."
+        },
+        "kind": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Tipo lógico de señal (p. ej., utilization, duration, count, message, event, state). Taxonomía ampliable; todavía no fijada por el estudio."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["application", "resource", "telemetry", "infrastructure"]
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary"],
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Descripción estrictamente observacional: no equivale automáticamente a una atribución causal."
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "statistic", "reference_value", "analysis_value"],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": ["global", "service", "operation", "client", "server", "paired", "entity"],
+          "description": "Perspectiva de la medición, incluida la comparación caller/server."
+        },
+        "statistic": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Estadístico calculado: mean, median, p50, p90, p95, p99, count, etc. No se impone una lista cerrada hasta revisar todos los faults."
+        },
+        "reference_value": {"type": "number"},
+        "analysis_value": {"type": "number"},
+        "absolute_change": {
+          "type": "number",
+          "description": "analysis_value - reference_value. Validación aritmética fuera de JSON Schema."
+        },
+        "relative_change": {
+          "type": "number",
+          "description": "(analysis_value - reference_value) / abs(reference_value); fracción, NO porcentaje; omitir si baseline = 0. Validación aritmética fuera de JSON Schema."
+        },
+        "unit": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Opcional hasta resolver las unidades del dataset. No inventar una unidad cuando se desconoce."
+        }
+      }
+    },
+    "anomaly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "score"],
+      "properties": {
+        "method": {"$ref": "#/$defs/nonEmptyString"},
+        "score": {"type": "number"}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caller", "callee"],
+      "properties": {
+        "caller": {"$ref": "#/$defs/nonEmptyString"},
+        "callee": {"$ref": "#/$defs/nonEmptyString"},
+        "operation": {"$ref": "#/$defs/nonEmptyString"},
+        "perspective": {
+          "type": "string",
+          "enum": ["client", "server", "paired"]
+        }
+      },
+      "description": "Usar solo si la evidencia describe una relación caller/callee identificable."
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inference_level", "diagnostic_function"],
+      "properties": {
+        "localization": {"$ref": "#/$defs/nonEmptyString"},
+        "fault_family": {"$ref": "#/$defs/nonEmptyString"},
+        "suspected_fault": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Hipótesis del método, nunca etiqueta oficial del benchmark."
+        },
+        "inference_level": {
+          "type": "string",
+          "enum": ["direct", "inferred"]
+        },
+        "diagnostic_function": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["localization", "fault_identification", "exclusion", "impact", "context"]
+          },
+          "description": "Función asignada POR EL MÉTODO. No representa etiquetas Required/Supporting/Non-diagnostic del EGT."
+        },
+        "exclusion": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonEmptyString"}
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Segundo Unix UTC del inicio de la ventana."
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Segundo Unix UTC del fin de la ventana; semántica del límite de ventana por confirmar."
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "case_id", "source_file", "time_window"],
+      "properties": {
+        "dataset": {"$ref": "#/$defs/nonEmptyString"},
+        "case_id": {
+          "type": "string",
+          "pattern": "^case-[0-9]{4,8}$",
+          "description": "ID opaco del pipeline, p. ej. case-0001; NO utilizar re2ob_checkoutservice_cpu_1 u otro ID que revele fault/root cause."
+        },
+        "source_file": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Alias o referencia verificada a la fuente. Si el filename original revela el fault, el pipeline DEBE usar un alias neutral y guardar el mapeo por separado."
+        },
+        "time_window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reference", "analysis"],
+          "properties": {
+            "reference": {"$ref": "#/$defs/window"},
+            "analysis": {"$ref": "#/$defs/window"}
+          }
+        }
+      },
+      "description": "Campos completados/verificados por el pipeline. No entregar al agente metadatos que permitan reconstruir inject_time o el Ground Truth."
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "source", "entity", "signal", "observation", "interpretation", "provenance"],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/nonEmptyString"},
+        "source": {"$ref": "#/$defs/source"},
+        "entity": {"$ref": "#/$defs/entity"},
+        "signal": {"$ref": "#/$defs/signal"},
+        "observation": {"$ref": "#/$defs/observation"},
+        "comparisons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/comparison"}
+        },
+        "anomaly": {"$ref": "#/$defs/anomaly"},
+        "relation": {"$ref": "#/$defs/relation"},
+        "interpretation": {"$ref": "#/$defs/interpretation"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "signalAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "entity", "status", "reason"],
+      "properties": {
+        "source": {"$ref": "#/$defs/source"},
+        "entity": {"$ref": "#/$defs/entity"},
+        "status": {
+          "type": "string",
+          "enum": ["available", "partial", "unavailable", "not_collected", "unknown"]
+        },
+        "reason": {"$ref": "#/$defs/nonEmptyString"}
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_propios29_r1\\runs\\p1-case-2005-a1",
+  "status": "completed",
+  "reason": null,
+  "usage": {
+    "input_tokens": 298715,
+    "cached_input_tokens": 238208,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4728,
+    "reasoning_output_tokens": 2166
+  },
+  "elapsed_seconds": 102.71799999999348,
+  "ranking": [
+    {
+      "service": "productcatalogservice",
+      "confidence": 0.76
+    },
+    {
+      "service": "recommendationservice",
+      "confidence": 0.43
+    },
+    {
+      "service": "frontend",
+      "confidence": 0.24
+    }
+  ],
+  "consultas_emitidas": 1
+}

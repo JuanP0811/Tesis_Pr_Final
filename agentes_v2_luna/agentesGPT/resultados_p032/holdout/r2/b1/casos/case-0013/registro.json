@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0013-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0013",
+  "case_id": "case-0013",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 202368,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-a9049b85",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-17a88254",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-3aa7d926",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-ae52b2e0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-fa0546a5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-2997e3e3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-c0504dd7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La CPU de checkoutservice aumenta marcadamente junto con la latencia propia y el tiempo servidor de PlaceOrder, lo que sustenta localizar allí el origen probable. Las unidades de métricas y trazas no están certificadas, así que la familia CPU es una hipótesis, no una prueba de saturación.",
+        "Shippingservice tiene un aumento extremo del p90 cliente de ShipOrder, pero esa perspectiva mezcla red, colas y destino; sus métricas propias de CPU y latencia no muestran un aumento comparable. Paymentservice tampoco muestra una demora servidor que explique el salto del cliente.",
+        "No hay estado de Kubernetes, límites de recursos, reinicios ni motivos de terminación; no se pueden evaluar OOMKilled ni CrashLoopBackOff. Los conteos de spans y solicitudes bajan en POST, por lo que el cambio de latencia debe interpretarse con cautela."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La CPU de checkoutservice sube de forma marcada mientras aumenta su latencia de aplicación. El span servidor de PlaceOrder también casi duplica su p50 y más que duplica su p90, localizando la demora dentro de checkoutservice y haciendo menos probable que sea solo una demora de red desde frontendservice. Los aumentos en llamadas cliente a algunas dependencias pueden ser propagación o efectos adicionales.",
+          "confidence": 0.82,
+          "evidence_ids": [
+            "EV-a9049b85",
+            "EV-17a88254",
+            "EV-3aa7d926"
+          ],
+          "failure_type": "cpu",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "El p90 cliente de ShipOrder aumenta mucho y podría contribuir a la lentitud observada. Sin embargo, esa duración incluye red y tiempo en el destino, y las métricas propias disponibles de shippingservice no muestran un aumento correspondiente de CPU o latencia; es una alternativa débil.",
+          "confidence": 0.17,
+          "evidence_ids": [
+            "EV-ae52b2e0",
+            "EV-fa0546a5",
+            "EV-2997e3e3"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "El p90 cliente de Charge aumenta, así que paymentservice podría ser una alternativa. La perspectiva servidor de paymentservice muestra p50 apenas mayor y p90 menor en POST, lo que debilita la hipótesis de que el servicio llamado origine la demora.",
+          "confidence": 0.1,
+          "evidence_ids": [
+            "EV-c0504dd7"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 259958,
+    "output_tokens": 3703,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "paymentservice"
+    ],
+    "seconds": 84.43799999999464,
+    "status": "diagnosed",
+    "tool_calls": 61,
+    "top1": "checkoutservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

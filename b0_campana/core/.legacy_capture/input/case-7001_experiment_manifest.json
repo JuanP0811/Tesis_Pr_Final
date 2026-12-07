@@ -1,0 +1,1 @@
+{"case_id": "case-7001", "manifest_version": "0.1.0", "sources": {"metrics": "case-7001_metrics.parquet"}, "temporal_policy": {"interval_convention": "[start,end)", "reference": {"start": 1700000000, "end": 1700000720}, "analysis": {"start": 1700000720, "end": 1700001440}}}

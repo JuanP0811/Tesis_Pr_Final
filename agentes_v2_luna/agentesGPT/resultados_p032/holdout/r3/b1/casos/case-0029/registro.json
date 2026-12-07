@@ -1,0 +1,148 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0029-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0029",
+  "case_id": "case-0029",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 152064,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-b11b1bd9",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d4f18e40",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-f578c693",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-c6677561",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4a43a48a",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3e3a59d1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-02d9964e",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-02e32559",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el candidato causal más respaldado: sus métricas propias muestran un aumento marcado de CPU y latencia entre PRE y POST, y las llamadas a catálogo desde frontendservice y recommendationservice se vuelven mucho más lentas.",
+        "Las trazas de catálogo muestran duraciones de cliente muy elevadas, pero duraciones de servidor casi estables. Esto permite considerar demora de red o espera fuera del servicio; las trazas no demuestran que el tiempo adicional ocurra dentro de productcatalogservice.",
+        "La CPU de catálogo cambió, pero las unidades no están certificadas y no hay límites ni evidencia de saturación. Por eso la familia de fallo queda como unknown.",
+        "recommendationservice y frontendservice presentan latencias elevadas compatibles con propagación de la demora en sus llamadas a catálogo o recomendaciones. No se establece que sean el origen.",
+        "No hay estado de Kubernetes recolectado ni logs de productcatalogservice en este caso."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas propias de productcatalogservice muestran un fuerte aumento de CPU y latencia POST frente a PRE. Las llamadas a catálogo desde dos llamadores también se ralentizan notablemente, aunque sus spans de servidor permanecen casi estables; esto localiza la anomalía alrededor de catálogo, pero no establece el mecanismo.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-b11b1bd9",
+            "EV-d4f18e40",
+            "EV-f578c693",
+            "EV-c6677561",
+            "EV-4a43a48a"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La latencia propia de recommendationservice aumenta mucho y su llamada cliente a productcatalogservice se demora marcadamente. Sin embargo, la duración de servidor de la operación de recomendaciones también aumenta, y la llamada descendente a catálogo es una explicación plausible de esa propagación.",
+          "confidence": 0.24,
+          "evidence_ids": [
+            "EV-3e3a59d1",
+            "EV-4a43a48a"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "frontendservice muestra una subida de latencia y su llamada a recommendationservice se vuelve mucho más lenta. La duración de servidor de recomendaciones también aumenta, así que frontendservice parece un servicio afectado; no se descarta que contribuya, pero las señales apuntan más abajo en la cadena.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-02e32559",
+            "EV-02d9964e"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 220862,
+    "output_tokens": 5195,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontendservice"
+    ],
+    "seconds": 110.21799999999348,
+    "status": "diagnosed",
+    "tool_calls": 69,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

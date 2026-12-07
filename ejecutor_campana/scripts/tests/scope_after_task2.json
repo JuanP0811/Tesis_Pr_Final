@@ -1,0 +1,37 @@
+{
+  "outside_files_before": 264,
+  "outside_files_after": 264,
+  "outside_changes": [
+    "out_fix_verificar2b.jsonl"
+  ],
+  "scripts_files": [
+    "scripts/INFORME_fix_verificar_limpieza.md",
+    "scripts/__pycache__/verificar_limpieza.cpython-314.pyc",
+    "scripts/tests/artifacts/export_demo/baseline.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-1/manifest.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-1/metrics.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-2/manifest.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-2/metrics.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-3/manifest.json",
+    "scripts/tests/artifacts/export_demo/export/synthetic-3/metrics.json",
+    "scripts/tests/artifacts/export_demo/private/synthetic-1/limpieza.json",
+    "scripts/tests/artifacts/export_demo/private/synthetic-2/limpieza.json",
+    "scripts/tests/artifacts/export_demo/private/synthetic-3/limpieza.json",
+    "scripts/tests/artifacts/export_demo/reports/informe_limpieza_v2.json",
+    "scripts/tests/artifacts/export_demo/reports/informe_limpieza_v2.md",
+    "scripts/tests/artifacts/export_demo/truth.jsonl",
+    "scripts/tests/artifacts/suite_results.txt",
+    "scripts/tests/audit_scope.py",
+    "scripts/tests/fixtures/metrics_real_schema.json",
+    "scripts/tests/fixtures/pre_recovery.json",
+    "scripts/tests/run_suite.py",
+    "scripts/tests/scope_after.json",
+    "scripts/tests/scope_after_task2.json",
+    "scripts/tests/scope_before.json",
+    "scripts/tests/scope_before_task2.json",
+    "scripts/tests/test_verificar_limpieza.py",
+    "scripts/tests/verificar_limpieza.diff",
+    "scripts/tests/verificar_limpieza_task2.diff",
+    "scripts/verificar_limpieza.py"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "diagnosis_version": "1.0.0",
+  "localization_freeze": {
+    "path": "FREEZE.json",
+    "sha256": "84b5475f3f875dbe8bb3b11368cd28dd4bdcdad6912fab0011fa703c5cf25a37"
+  },
+  "profile_sha256": "0826b40f6d03641c18897e8a4e4467259a92e6952f011e12453c817b474d4dc8",
+  "python_sha256": {
+    "__init__.py": "b43a8f02d0add73f1312603a50f837141d4b8c811ad71c06d9796c2c9a2655cd",
+    "__main__.py": "3d2438ae92f4746e9ffaa1f837b1fe803f6281091d1f31f8c95643716f257d9a",
+    "cli.py": "ba544b989139aa457bb362646061e7df2b0b850f091b180b3690ed444bd09208",
+    "diagnose.py": "752394d4721b4e91df8ea88adaaecf9e17d211e4c882e84a793bffa14940cc92",
+    "freeze.py": "b832ac8e65ec14378a8b5f6e5c7dbf482a64f27a905dade036e7283c653d6e81",
+    "rules.py": "b5f8477bc8597b8c27885098599341dd3b8deef265217e8c4f3528539657f13b",
+    "scoring.py": "ff921b292124b10f1e531d51cfd853ac7032508f32ffc9e68bca66b18034c0af"
+  },
+  "run": {
+    "path": "../../../../../../rca_runs/b0_campana/campana_run1",
+    "sha256": {
+      "predictions_aggregate.json": "d97dd6d5ab5eea110f7e98bcdf3fe93caa682ca952ade4b0a259e3c431251cf3",
+      "summary.json": "093f4e94a21eb9c7ac422c605f12c88ce15e43a55c28fd0558b0797dd98da9b2"
+    }
+  }
+}

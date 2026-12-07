@@ -1,0 +1,100 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-e576c6dc",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["impact"],
+      "evidence_id": "EV-48b78708",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-7822b264",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-2e81ec5c",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-6a5a5c0d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-ccbdb7b5",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "La evidencia apunta principalmente a productcatalogservice: su CPU propia aumentó con fuerza y varias operaciones de negocio dirigidas al servicio elevaron mucho su p90. La coincidencia no demuestra por sí sola que la CPU causara la latencia; los agregados no distinguen carga de una falla.",
+    "Las trazas son agregadas y no muestran el tramo lento dentro de cada llamada. Los errores medidos fueron cero, pero eso no descarta retrasos. Las señales de recommendationservice y frontend pueden ser efectos de la latencia de sus dependencias."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Es el candidato más respaldado: su CPU propia subió de 0.008 a 0.173 cores en promedio, hasta 86.5% del límite, mientras GetProduct y ListProducts desde frontend mostraron aumentos marcados del p90. La evidencia permite sospechar una limitación de CPU, aunque no establece si el aumento de consumo fue causa o respuesta a la carga.",
+      "confidence": 0.82,
+      "evidence_ids": ["EV-e576c6dc", "EV-48b78708", "EV-7822b264", "EV-2e81ec5c"],
+      "failure_type": "cpu",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "Su operación ListRecommendations también presentó un aumento grande del p90. Puede ser un problema propio, pero sus llamadas a productcatalogservice se ralentizaron a la vez, así que la latencia observada puede ser propagada.",
+      "confidence": 0.34,
+      "evidence_ids": ["EV-6a5a5c0d"],
+      "failure_type": "unknown",
+      "service": "recommendationservice"
+    },
+    {
+      "causal_explanation": "La latencia p50 y p90 de la operación raíz aumentó. Como la raíz puede incluir esperas en dependencias y no hay evidencia propia que localice el origen en frontend, queda como alternativa débil.",
+      "confidence": 0.23,
+      "evidence_ids": ["EV-ccbdb7b5"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "Aceptado como principal candidato: las métricas muestran un aumento propio fuerte de CPU y uso medio cercano al límite, coincidente con la latencia elevada de operaciones de negocio.",
+      "role": "metrics",
+      "service": "productcatalogservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como principal candidato: las llamadas a sus operaciones desde frontend muestran grandes aumentos de p90 en GetProduct y ListProducts.",
+      "role": "traces",
+      "service": "productcatalogservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como alternativa débil: el p90 de ListRecommendations aumentó, aunque la llamada del servicio a productcatalogservice también se ralentizó y puede explicar parte del síntoma.",
+      "role": "traces",
+      "service": "recommendationservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Aceptado como alternativa débil: aumentó la latencia de la operación raíz, pero las trazas no permiten separar trabajo propio de espera en dependencias.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "La llamada desde checkoutservice a GetProduct se ralentizó, pero es una señal de la llamada compartida con el servicio llamado; otros llamadores también observaron lentitud en productcatalogservice, que además tiene un aumento propio de CPU. Los registros citados de checkout muestran pedidos completados y un menor conteo, sin identificar un fallo propio.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "rejected"
+    }
+  ],
+  "status": "diagnosed"
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "quality_failure",
+      "detail": "el finalizador rechazó la salida del rca",
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0022-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0022",
+  "case_id": "case-0022",
+  "method": "p1",
+  "state": "quality_failure"
+}

@@ -1,0 +1,79 @@
+## 1 integridad
+casos 29 hashes/bytes malos [] cambios vs v2 {'logs.jsonl': 29, 'manifest.json': 29, 'metrics.json': 29, 'missing_signals.json': 28, 'metrics:log_volume': 29}
+exporter Counter({'0.3.0': 29})
+truncados []
+## 2 ventanas y limpieza
+pre/post Counter({(300, 300): 29})
+casos con other_intervals no vacío: 28 | ventana_limpia: Counter({True: 29})
+huecos entre fin del caso anterior (cronológico) e inicio PRE (s): min 200.0 solapes: []
+menores de 240s: [('case-2002', 'case-2001', 239), ('case-2003', 'case-2002', 237), ('case-2011', 'case-2010', 230), ('case-2013', 'case-2012', 236), ('case-2008', 'case-2007', 203), ('case-2019', 'case-2018', 200), ('case-2026', 'case-2022', 208)]
+## 3 logs vs Loki
+celdas comparadas 580 discrepancias 0 []
+líneas por caso 10155 14870 15727
+antiguos 10546 14987 25859
+  adservice              fases sin logs: nuevo  3/58  antiguo 16/58
+  cartservice            fases sin logs: nuevo  0/58  antiguo 12/58
+  checkoutservice        fases sin logs: nuevo  0/58  antiguo 12/58
+  currencyservice        fases sin logs: nuevo  0/58  antiguo 12/58
+  emailservice           fases sin logs: nuevo  6/58  antiguo 19/58
+  frontend               fases sin logs: nuevo  0/58  antiguo 12/58
+  paymentservice         fases sin logs: nuevo  6/58  antiguo 19/58
+  productcatalogservice  fases sin logs: nuevo 57/58  antiguo 56/58
+  recommendationservice  fases sin logs: nuevo  2/58  antiguo 15/58
+  shippingservice        fases sin logs: nuevo  3/58  antiguo 15/58
+log_volume vs archivo / fase mal asignada: [] 0
+## 4 métricas
+series: ['container_ready', 'cpu_usage_cores', 'memory_working_set_bytes', 'restarts_total']
+  cobertura container_ready              nuevo 290/290 antiguo 290/290
+  cobertura cpu_usage_cores              nuevo 290/290 antiguo 290/290
+  cobertura memory_working_set_bytes     nuevo 290/290 antiguo 290/290
+  cobertura restarts_total               nuevo 290/290 antiguo 290/290
+## 5 trazas
+  (True, False, True) 29
+  ('adservice', 'unavailable') 29
+  ('cartservice', 'unavailable') 29
+  ('checkoutservice', 'available') 29
+  ('currencyservice', 'available') 29
+  ('emailservice', 'available') 29
+  ('frontend', 'available') 29
+  ('paymentservice', 'available') 29
+  ('productcatalogservice', 'available') 29
+  ('recommendationservice', 'available') 29
+  ('shippingservice', 'unavailable') 29
+  pre min [(10993, 'case-2004'), (11481, 'case-2008'), (11506, 'case-2002')] mediana 12318 max 13051
+  post min [(1975, 'case-2004'), (2145, 'case-2002'), (2202, 'case-2011')] mediana 11570 max 13070
+  u min [(2888, 'case-2011'), (2912, 'case-2019'), (2928, 'case-2026')] mediana 3165 max 3282
+  antiguos unique_traces 2867 3148 11035
+## 6 salud en PRE (contaminación residual)
+  case-2022 1 [('paymentservice', 'memory_working_set_bytes', 528703488.0, 254873600.0)]
+  case-2026 1 [('paymentservice', 'memory_working_set_bytes', 534530048.0, 254873600.0)]
+  casos con PRE atípico: 2
+## 7 kubernetes
+  (servicios con pod creado en la ventana, creados después): {(0, 0): 22, (1, 0): 7}
+   case-2002 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2004 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2007 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2008 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2009 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2011 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2013 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2014 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2016 creado_en_ventana 1 creado_despues 0 varios_pods_en_metricas 1 con_reinicios 1
+   case-2018 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2019 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2022 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2024 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2025 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+   case-2026 creado_en_ventana 0 creado_despues 0 varios_pods_en_metricas 0 con_reinicios 1
+  grupos de eventos por caso [0, 10, 0, 11, 0, 0, 0, 0, 10, 0, 10, 0, 10, 10, 0, 10, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  razones {'ScalingReplicaSet': 7, 'SuccessfulDelete': 7, 'Killing': 8, 'Scheduled': 7, 'SuccessfulCreate': 7, 'Created': 7, 'Pulled': 7, 'Started': 7, 'Unhealthy': 19, 'BackOff': 7, 'Updated': 12}
+## 8 fugas de texto en lo que ve el agente
+  logs.jsonl {'fault': 23805}
+  metrics.json {'inject': 87}
+  k8s_state.json {'inject': 87, 'networkchaos': 12}
+  traces_agg.json {'inject': 87}
+  missing_signals.json {'inject': 87}
+  missing ('jaeger', 'adservice', 'traces', 'unavailable') 29
+  missing ('jaeger', 'cartservice', 'traces', 'unavailable') 29
+  missing ('jaeger', 'shippingservice', 'traces', 'unavailable') 29
+  missing ('loki', 'productcatalogservice', 'logs', 'missing') 28

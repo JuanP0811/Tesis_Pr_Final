@@ -1,0 +1,13 @@
+position,job,state,attempts,status,top1,top1_type,ranking,input_tokens,cached_input_tokens,output_tokens,tool_calls,seconds,forced_roles,usage_complete
+1,b1/case-0009,quality_failure,1,,,,,,,,,,,
+3,b1/case-0008,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",156786,92288,4751,59,114.35999999998603,[],True
+6,b1/case-0010,accepted,1,diagnosed,currencyservice,memory,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",426331,361728,5613,71,149.64100000000326,[],True
+7,b1/case-0001,accepted,1,diagnosed,checkoutservice,cpu,"[""checkoutservice"", ""shippingservice"", ""cartservice""]",267226,203008,5083,31,115.46900000001187,[],True
+9,b1/case-0004,accepted,1,diagnosed,recommendationservice,unknown,"[""recommendationservice"", ""checkoutservice"", ""productcatalogservice""]",205636,150528,4193,41,93.98399999999674,[],True
+11,b1/case-0007,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""paymentservice""]",143556,103168,2719,32,65.5460000000021,[],True
+14,b1/case-0006,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""shippingservice""]",326972,229632,6961,66,147.76599999997416,[],True
+15,b1/case-0003,accepted,1,diagnosed,productcatalogservice,network_delay,"[""productcatalogservice"", ""checkoutservice"", ""frontend""]",270241,199552,4564,50,101.31299999999464,[],True
+17,b1/case-0002,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontend""]",271726,188672,4258,108,93.375,[],True
+19,b1/case-0011,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""frontendservice""]",274535,163968,4087,30,87.21900000001187,[],True
+21,b1/case-0012,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",244523,189184,5687,41,120.34399999998277,[],True
+23,b1/case-0005,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""emailservice"", ""currencyservice""]",120770,75264,1755,20,41.46799999999348,[],True

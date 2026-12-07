@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rca-b0:run-manifest:0.1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_version", "mode", "run_id", "case_id", "dataset_alias", "system_entity", "observation_windows", "sources", "read_capabilities", "technical_limits"],
+  "properties": {
+    "contract_version": {"const": "0.1.0"}, "mode": {"const": "offline"},
+    "run_id": {"type": "string", "pattern": "^run-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+    "case_id": {"type": "string", "pattern": "^case-[1-9][0-9]{7}$"},
+    "dataset_alias": {"type": "string", "pattern": "^dataset-[0-9a-f]{12}$"},
+    "system_entity": {"type": "object", "additionalProperties": false, "required": ["type", "name"], "properties": {"type": {"const": "cluster"}, "name": {"type": "string", "pattern": "^system-[0-9a-f]{12}$"}}},
+    "observation_windows": {"type": "object", "additionalProperties": false, "required": ["reference", "analysis"], "properties": {"reference": {"$ref": "#/$defs/window"}, "analysis": {"$ref": "#/$defs/window"}}},
+    "sources": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/source"}},
+    "read_capabilities": {"type": "object", "additionalProperties": false, "required": ["listed_files_only", "network", "discovery", "plugins"], "properties": {"listed_files_only": {"const": true}, "network": {"const": false}, "discovery": {"const": false}, "plugins": {"const": false}}},
+    "technical_limits": {"type": "object", "additionalProperties": false, "required": ["max_input_bytes", "max_rows_per_source", "max_context_records", "max_wall_seconds"], "properties": {"max_input_bytes": {"type": "integer", "minimum": 1, "maximum": 134217728}, "max_rows_per_source": {"type": "integer", "minimum": 1, "maximum": 1000000}, "max_context_records": {"type": "integer", "minimum": 0, "maximum": 100}, "max_wall_seconds": {"type": "integer", "minimum": 1, "maximum": 600}}}
+  },
+  "$defs": {
+    "window": {"type": "object", "additionalProperties": false, "required": ["start", "end_exclusive"], "properties": {"start": {"type": "integer", "minimum": 0, "maximum": 9223372036}, "end_exclusive": {"type": "integer", "minimum": 1, "maximum": 9223372036}}},
+    "column": {"type": "object", "additionalProperties": false, "required": ["name", "logical_type", "nullable", "role"], "properties": {"name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,127}$"}, "logical_type": {"enum": ["int64", "float64", "string", "large_string", "bool"]}, "nullable": {"type": "boolean"}, "role": {"enum": ["timestamp", "measurement", "entity", "message", "signal", "value", "trace_id", "span_id", "parent_span_id", "operation", "duration", "status", "auxiliary"]}}},
+    "unit": {"type": "object", "additionalProperties": false, "required": ["field", "unit", "status", "native_identity"], "properties": {"field": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,127}$"}, "unit": {"enum": ["unknown", "s", "ms", "us", "ns", "count", "bytes", "percent", "fraction"]}, "status": {"enum": ["documented", "unknown"]}, "native_identity": {"type": "string", "pattern": "^field-[A-Za-z0-9_.-]{1,128}$"}}},
+    "timestamp": {"type": "object", "additionalProperties": false, "required": ["column", "encoding", "unit", "timezone"], "properties": {"column": {"type": "string", "minLength": 1}, "encoding": {"const": "unix_integer"}, "unit": {"enum": ["s", "ms", "us", "ns"]}, "timezone": {"const": "UTC"}}},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "alias", "format", "relative_path", "sha256", "adapter_id", "availability", "schema_columns", "column_map", "timestamp", "units", "semantics"],
+      "properties": {
+        "source": {"enum": ["metrics", "logs", "traces", "kubernetes"]}, "alias": {"type": "string", "pattern": "^src-[0-9a-f]{12}$"},
+        "format": {"enum": ["parquet", null]}, "relative_path": {"type": ["string", "null"], "maxLength": 160},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "adapter_id": {"enum": ["metrics_wide_v1", "metrics_long_v1", "logs_table_v1", "traces_table_v1", null]},
+        "availability": {"type": "object", "additionalProperties": false, "required": ["status", "reason_code"], "properties": {"status": {"enum": ["available", "partial", "unavailable", "not_collected", "unknown"]}, "reason_code": {"enum": ["CAPTURED", "PARTIAL_CAPTURE", "MISSING_CAPTURE", "NOT_COLLECTED", "NOT_VERIFIED"]}}},
+        "schema_columns": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/column"}},
+        "column_map": {"type": "object", "additionalProperties": false, "properties": {"timestamp": {"type": "string"}, "entity": {"type": "string"}, "message": {"type": "string"}, "signal": {"type": "string"}, "value": {"type": "string"}, "trace_id": {"type": "string"}, "span_id": {"type": "string"}, "parent_span_id": {"type": "string"}, "operation": {"type": "string"}, "duration": {"type": "string"}, "status": {"type": "string"}}},
+        "timestamp": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "units": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/unit"}},
+        "semantics": {"type": "object", "additionalProperties": false, "properties": {"instrumentation_profile": {"const": "tabular-v1"}, "metric_kind": {"enum": ["unknown", "gauge", "counter", "quantile_series"]}}}
+      }
+    }
+  }
+}

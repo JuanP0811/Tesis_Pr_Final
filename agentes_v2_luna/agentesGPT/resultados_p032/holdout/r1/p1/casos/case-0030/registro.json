@@ -1,0 +1,236 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0030-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0030",
+  "case_id": "case-0030",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 422656,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "fault_identification",
+            "impact"
+          ],
+          "evidence_id": "EV-f4a63067",
+          "inference_level": "inferred",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-44d8913d",
+          "inference_level": "inferred",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-40673cb6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6bf8a3c0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-36a86ed4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-ba94880e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-e44fd74f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-acd9e9d3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-12348b40",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-0155700e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-fd97e9d6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-1195249a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e51c7ba8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-4cd0f84c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-cc1dab6d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-64b654f7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4928657a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las métricas muestran aumentos propios de CPU y memoria en productcatalogservice, pero sus unidades no están certificadas y no hay umbrales que permitan confirmar saturación.",
+        "En las llamadas hacia productcatalogservice crece mucho la duración client mientras la duración server permanece casi estable. Las trazas no separan red, espera previa al span ni otros factores.",
+        "Las métricas de frontend y las trazas de recommendationservice y checkoutservice reflejan demoras que pueden propagarse desde dependencias; no identifican por sí solas un fallo local.",
+        "No se recolectaron Kubernetes ni logs de productcatalogservice. No se puede confirmar OOMKilled, CrashLoopBackOff ni excluir otros mecanismos."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato con mayor sustento: sus métricas propias muestran aumentos marcados de CPU y memoria junto con mayor latencia p90, pese a una ligera caída del workload. Además, varios llamadores observan más demora client al invocarlo, aunque el tiempo server permanece casi estable; esto vincula al servicio con el impacto, pero no determina el mecanismo. La familia de fallo queda sin establecer.",
+          "confidence": 0.58,
+          "evidence_ids": [
+            "EV-f4a63067",
+            "EV-44d8913d",
+            "EV-40673cb6",
+            "EV-6bf8a3c0",
+            "EV-36a86ed4",
+            "EV-ba94880e",
+            "EV-e44fd74f",
+            "EV-acd9e9d3",
+            "EV-12348b40"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "Su latencia propia y la duración server de ListRecommendations aumentan mucho; también crece la duración client de su llamada a productcatalogservice mientras el tiempo server de este último se mantiene estable. Puede tener una demora local o estar afectado por la llamada dependiente; los registros no separan esas posibilidades.",
+          "confidence": 0.3,
+          "evidence_ids": [
+            "EV-0155700e",
+            "EV-fd97e9d6",
+            "EV-1195249a",
+            "EV-e51c7ba8",
+            "EV-4cd0f84c"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La latencia agregada propia aumenta y la duración server de PlaceOrder también sube. checkoutservice llama a productcatalogservice, donde la duración client crece pero el tiempo server permanece estable; el retraso observado en checkoutservice puede ser local o propagado desde esa dependencia.",
+          "confidence": 0.23,
+          "evidence_ids": [
+            "EV-cc1dab6d",
+            "EV-64b654f7",
+            "EV-4928657a",
+            "EV-acd9e9d3",
+            "EV-12348b40"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 627087,
+    "output_tokens": 18654,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 453.279056,
+    "status": "diagnosed",
+    "tool_calls": 80,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

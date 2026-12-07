@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rca-exporter"
+version = "0.3.1"
+description = "Exportador de evidencia RCA (solo lectura) para Kubernetes"
+requires-python = ">=3.9"
+dependencies = []  # solo biblioteca estandar
+
+[project.scripts]
+rca-exporter = "rca_exporter.cli:main"
+
+[tool.setuptools]
+packages = ["rca_exporter"]

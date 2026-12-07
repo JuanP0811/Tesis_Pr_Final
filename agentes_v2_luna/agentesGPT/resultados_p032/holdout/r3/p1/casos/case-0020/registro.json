@@ -1,0 +1,174 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0020-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0020",
+  "case_id": "case-0020",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 360576,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-36113b32",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-04aae171",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-47aea947",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-ef9c48cc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-fbcd10d3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-ae01b959",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-1729e9e4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-a20e0eed",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-9fea99c0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-5f30f054",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-c8a8e7b1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las métricas y trazas agregadas no identifican el mecanismo detrás del aumento de latencia de checkoutservice. La CPU propia bajó, así que no hay sustento para atribuir el cambio a CPU; tampoco hay datos por pod, límites o terminaciones para determinar saturación de memoria, OOMKilled o CrashLoopBackOff.",
+        "Varias llamadas cliente desde checkoutservice se alargaron mientras las duraciones servidor de currencyservice, paymentservice y productcatalogservice permanecieron estables o bajaron. Esto localiza mejor el problema en checkoutservice o en esperas/comunicación compartidas, pero no separa esas posibilidades. Las llamadas a cartservice y shippingservice no tienen perspectiva servidor disponible.",
+        "La evidencia de emailservice y paymentservice es más débil: sus métricas propias de latencia subieron en alguna medida, pero sus spans servidor no muestran un aumento comparable. La evidencia no demuestra que alguno de ellos origine la degradación.",
+        "Los logs de frontend registran más mensajes «request error», pero no precisan la operación ni la causa; son compatibles con propagación del fallo. Kubernetes no fue recolectado."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato con mayor sustento: su latencia propia de PlaceOrder aumenta marcadamente, en paralelo con la latencia que mide el llamador, mientras baja su workload y su CPU media también baja. Las grandes duraciones cliente en varias dependencias no aparecen como aumentos equivalentes dentro de los destinos instrumentados, lo que apunta a checkoutservice o a esperas/comunicación alrededor de sus llamadas. Las señales no permiten asignar una familia concreta.",
+          "confidence": 0.86,
+          "evidence_ids": [
+            "EV-36113b32",
+            "EV-04aae171",
+            "EV-47aea947",
+            "EV-ef9c48cc",
+            "EV-fbcd10d3",
+            "EV-ae01b959",
+            "EV-1729e9e4",
+            "EV-a20e0eed"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "emailservice es una alternativa débil: sus métricas propias de latencia suben y su duración servidor en SendOrderConfirmation aumenta ligeramente. El cambio servidor es pequeño frente al gran aumento cliente observado desde checkoutservice, así que no explica por sí solo la degradación principal.",
+          "confidence": 0.28,
+          "evidence_ids": [
+            "EV-9fea99c0",
+            "EV-1729e9e4"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "paymentservice es otra alternativa débil: su métrica agregada de latencia p90 sube, pero la duración servidor de Charge baja. Esa diferencia deja abierta la posibilidad de variación en la métrica o de efectos externos a la ejecución del destino y reduce el sustento para atribuirle la causa.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-c8a8e7b1",
+            "EV-5f30f054"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 534013,
+    "output_tokens": 13683,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "paymentservice"
+    ],
+    "seconds": 351.404344,
+    "status": "diagnosed",
+    "tool_calls": 146,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

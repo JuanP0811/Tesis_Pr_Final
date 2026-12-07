@@ -1,0 +1,222 @@
+{
+  "freeze_id": "B0-v2-heuristic-freeze-1",
+  "decision": "HEURISTIC_FROZEN_NOT_CALIBRATED",
+  "readiness_for_calibration": "INSUFFICIENT_CALIBRATION_DATA",
+  "experimental_calibration_executed": false,
+  "method_changed": false,
+  "scope": "Exact current pilot configuration and code/resources; no promotion of inner synthetic_only/fixture_defined tags",
+  "configuration": {
+    "version": "2.0.0-i4",
+    "mode": "multimodal",
+    "purpose": "synthetic_only",
+    "approval_status": "fixture_defined",
+    "extraction": {
+      "batch_rows": 16384,
+      "max_decoded_bytes": 536870912,
+      "context_records": 5,
+      "context_characters": 256,
+      "logs": {
+        "severity_column": null,
+        "event_id_column": null
+      },
+      "traces": {
+        "role_column": null,
+        "status_protocol": null,
+        "duration_unit_column": null,
+        "operation_normalization": "literal"
+      }
+    },
+    "detector": {
+      "version": "2.0.0-draft.1",
+      "purpose": "synthetic_only",
+      "approval_status": "fixture_defined",
+      "min_bins": 3,
+      "min_bins_per_block": 1,
+      "bin_width_ns": 1000000000,
+      "min_valid_fraction": {
+        "numerator": "4",
+        "denominator": "5"
+      },
+      "min_effect": {
+        "numerator": "1",
+        "denominator": "5"
+      },
+      "min_mad_effect": {
+        "numerator": "3",
+        "denominator": "1"
+      },
+      "grade_thresholds": [
+        {
+          "numerator": "1",
+          "denominator": "5"
+        },
+        {
+          "numerator": "2",
+          "denominator": "5"
+        },
+        {
+          "numerator": "3",
+          "denominator": "5"
+        }
+      ],
+      "persistence_blocks": 2,
+      "direction": "two_sided"
+    },
+    "ranking": {
+      "version": "2.0.0-draft.1",
+      "purpose": "synthetic_only",
+      "approval_status": "fixture_defined",
+      "top_k": 3,
+      "tie_margin_delta": 0,
+      "max_entities": 10000,
+      "max_claims": 100000,
+      "max_references": 1000000
+    },
+    "read_limits": {
+      "max_second_pass_bytes": 134217728,
+      "max_total_read_bytes": 268435456,
+      "max_rows_per_source": 1000000,
+      "max_decoded_bytes": 536870912,
+      "max_records_per_series": 1000000,
+      "batch_rows": 16384
+    },
+    "export": {
+      "max_evidences": 100000,
+      "max_artifact_bytes": 1048576,
+      "max_output_bytes": 8000000,
+      "max_wall_seconds": 600,
+      "budget_failure_policy": "abort_without_changing_decision"
+    },
+    "identity_bindings": [],
+    "multimodal": {
+      "failure_contracts": [],
+      "dependency_contracts": []
+    }
+  },
+  "scoring_weights": [
+    10,
+    3,
+    2,
+    1
+  ],
+  "semantic_policy": "raw-local; canonical null absent bindings; F/T/D unavailable when premises absent",
+  "frozen_files_sha256": {
+    "pyproject.toml": "2aaa66d4dadd3b669947d4f13fe7071d391a7f1945913af4be5aad9b301d5049",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/execution_report.md": "e7f73b3ef617baf3762cbda155d49b852ef876ff72edc66e2e3ec500ded35ab4",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/functional_scope.md": "ed0aadc7c829f9819f32297587fe675704240da12f52973f8cbb97945296e500",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/inventory.json": "c0ca1c49e3dc34f7537f40bf47ab0a836a4f49cc886414541c3ba94bb874c3d2",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/normal.log": "e97d6a896681fed154052c18046b41574392519f007176f634d7b4403fdccc2e",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/normal.xml": "d2d3e2af5a3eeaa3ad4b3453390326aacf6b83df47fb89b1123147172792a1d9",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/normal_receipt.json": "9c94f5ea87c7de9b67ab6bbb91b3b5d25f168a7f39a4645a922c76908173d7be",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/optimized.log": "cfbcecc43793e5aebb4acb18ce6d536764d58d86128cc13361de8e1b3510c649",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/optimized.xml": "f327ff362d20eef31c01d16e2bd999408b2e60a5d0a029b5eb474d45e644add9",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/optimized_receipt.json": "22a4b6d128d6557d4d620d6d808b978f14931238ae889761c869706c69ae1d3f",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/preservation_after.json": "9ea5298918920a3d4ae57d5125f8c88bf765389620569b19dc77813069bc1f26",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/preservation_before.json": "9ea5298918920a3d4ae57d5125f8c88bf765389620569b19dc77813069bc1f26",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/prior_delivery_verification.json": "397a34066fc8173290f84deef87fb47621690bf4e3e62d2f41a31bc871188446",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/readiness.md": "aa4cd7f0a0afa3a71a7c74c3c421ddf7cf6c798ab52c5f6519df1ce94b855b33",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/verification.json": "398cc93047654ffb5dd066f573e0d9eb52474d6f707b4242afee6ad5455072a0",
+    "reports/B0_V2_FUNCTIONAL_CLOSE_V1/verify_close.py": "a5d31f816b30bd50200178395c61ebb60431b9c03fa4d5232074936c011b6f9c",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/analysis.json": "65246a4e5d6de177b83cd2d143b8939c6d87448c318aed0a18f600d663223176",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/analytical_selfchecks.json": "f29eb2d2f42af5ede3ea4f0649c638ac8261cf5c5cfec31a2674d180913da9a4",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/case-0005_PRE.parquet": "ed0c783d4101227a611f988417ab4bbcfa43c46f3a44d449fb7a74a5023446a2",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/case-0007_PRE.parquet": "446bdf0f7e0e09325f5ba36eb546dfa793e22bad1b5ea3d7cb0b7f15f71ba4a2",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/inspect_pre.py": "a15d5c85d4a24afb24ca5ea390db27d8bacd5dce5e6a1aa6a5bbf4339eedf49a",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/inventory.json": "41c6824cb7ae0244d2df9c5dbe0c307b3beb12a8e0cba293e1948f5879c819f3",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/metadata_probe.json": "645a4f6e0e003c308b533f1960f9acd8ec18569e684dfde4a2cd4f4726b2a1b8",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/quality_report.md": "0ee434dc5dbcb462193a3e7948df505d03a47e9c2e25b3355cac65df0567baec",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/readiness_and_partition.md": "4f180cf70882cee8aad451a31218b4f0f8c66f2cd7fc2873f0bf961eb3943ad4",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/validation.md": "d012c26c690329a2acb83f4b011c4b1005ce3499f229bd5ccfec3a7448017f62",
+    "reports/B0_V2_I5_B0_PRE_CASES_0005_0007_V1/validation_receipt.json": "6a12d37b762da9829c27f09060851530bcca9fc5c350e7968677d1986b59235e",
+    "reports/B0_V2_I5_B0_PRE_V1/availability.json": "5dbfdb438477f64c0339059ad1ecd33a6621dd3af7996fe975feb24fc638d050",
+    "reports/B0_V2_I5_B0_PRE_V1/calibration_protocol_proposed.md": "59e7b80defa6c97d14b4f8c24aaaefb0fb94317534e8c74cfcff2d0df1f08fcd",
+    "reports/B0_V2_I5_B0_PRE_V1/inspect_availability.py": "8fce72dcda8c5edcef642700bd87d7107ea786c0ed57667d2adea3723cbd2ab2",
+    "reports/B0_V2_I5_B0_PRE_V1/inventory.json": "49d2e9787fcaf4b902e28f7b8275d0352713e4abf045816da76b91eeb46905ac",
+    "reports/B0_V2_I5_B0_PRE_V1/inventory_and_partition.md": "b10abc3f1b65e2fb3c2ca251290e1ce0363694c5de48f858f6e78f62afea94da",
+    "reports/B0_V2_I5_B0_PRE_V1/prior_close_verification.json": "8b46111d218c15ff7008c1dab1d86597472d5c616058e147f77c23a3b95e4978",
+    "reports/B0_V2_I5_B0_PRE_V1/quality_and_availability.md": "3224cff19a92a218bc264962a5390000ae07583ad1bd54f70db10779ab785779",
+    "reports/B0_V2_I5_B0_PRE_V1/readiness.md": "9ad3b007dbe6fadf3e27cec3494f16b54c5a1070a62bd88d45cac2466855d6fd",
+    "reports/B0_V2_I5_B0_PRE_V1/verification.json": "2372ed676231037b4ccfe2ec3f0bbef18edcf41217f8c1be71591b869178cd4e",
+    "src/rca_b0/__init__.py": "b37babfdc1cc27e90d266fc36e7299c591b3775ca3ac0f218b3c4c356d8613fc",
+    "src/rca_b0/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/rca_b0/access.py": "56d655b13df1f2288089e7f36c42edca1e2e4f295f4e8dae0e048b0f834508aa",
+    "src/rca_b0/adapters/__init__.py": "ab9ecc18e8237da48fcf663e8698c7ca9bb173a2e887a8acca3e6143666f37b1",
+    "src/rca_b0/adapters/tabular_offline.py": "36e4ba965c90d71a8bc65b828c1816ba69887d91024c40c583d63355234f8726",
+    "src/rca_b0/cli.py": "38eef34485c012da6eaf8c10de4dd6d4541058dee40e0dc040df658211f520c1",
+    "src/rca_b0/contracts.py": "815fd2bca7f9cccb4e402e3f9c74d691a6b5cac9cc4f46f5f842d0959547c297",
+    "src/rca_b0/correlation.py": "bc2b84a81e50a4947ccc6644db01f871e8a4dde5f3189a0e6d6a26ead86e1cb3",
+    "src/rca_b0/decision_input.py": "1cf7636adf7cd64f1d5399b6c9405a306f7697602a7b50536ab39e9bb4602243",
+    "src/rca_b0/diagnosis.py": "d8170d297222f76f6bd3a677874962b68416b95483aee2eed29f2632a5fbd118",
+    "src/rca_b0/errors.py": "b887b85a38228f2517fab95234baaf53a8ff3b7c91463a14f14c02806ec1ac95",
+    "src/rca_b0/evidence.py": "fbdc18a44fb512a2ca16de955d853ea255629bfe5a9561f8f906f3b5f5f94fca",
+    "src/rca_b0/extraction.py": "3b2fcb0379bc0b68a76641e3346f887020089f97ecae066110d6f735d795b931",
+    "src/rca_b0/fact_catalog.py": "026f35fa480de26852aeb7eee58771a022c5e53432f7f94c1c9f807cde7843ea",
+    "src/rca_b0/final_contracts.py": "06a0e81451b007303e84680f2a7bafe9784baa994515b9e7bb58f728e90ee6e2",
+    "src/rca_b0/ingestion.py": "a8933a3a8e01b21e306ae0ea89671bc7b692ee02c62495759a2eeefb0e5e5b93",
+    "src/rca_b0/launcher.py": "7fbcf40bc0916c79abf1d3a91fe3f7287e7cb267dfa8105b8d0cd98d6f15423a",
+    "src/rca_b0/logs.py": "8ef74d827c7238aa67903ecdbb21a9342777bda0106901af8524a75b9a36944c",
+    "src/rca_b0/metrics.py": "4395ed8a2a3441fd5951f0cb18ebb64c3515c9029e32b24a9993a007db2766dd",
+    "src/rca_b0/models.py": "4bdc8e7f272ea732d87f2f070ac90dd3e67242dcdaee7c2a5458ce1d89fdc396",
+    "src/rca_b0/pipeline.py": "9a83d1f9b22a35117c4433e192c95d38b714bcea11a61798529e907c27709495",
+    "src/rca_b0/predicates.py": "df00d89cd55bd36358ca8b54a9deb451f78a324470609ca21143300489bd6546",
+    "src/rca_b0/publishing.py": "fa46777cbd8d767c5127ea48bbfa6e45727373cc99a2aa4c4fbcaf9d4877325d",
+    "src/rca_b0/ranking.py": "ff62ed08bbea0e1c3dc89e1327054c5419d3cba91b0e8db373f30ff50f2e51b2",
+    "src/rca_b0/ranking_policy.py": "c0200136719686ed8f76363a89e5d49f6e0ab34d22cb885087a5fcc63ec69114",
+    "src/rca_b0/resources/diagnosis.schema.json": "8707c58e34e9014bab8681db45eeadde587e32ce92c95727a39f8143504f3518",
+    "src/rca_b0/resources/evidence-package.schema.json": "87b773de79495f93a1c03f868e7ee3fd6a088a7aa2364fe2c39e76a7d64ff1bf",
+    "src/rca_b0/resources/ranking-decision.schema.json": "259a6e665ad4a1d031e878fca049061098837e8254463f05cd100cf32babe839",
+    "src/rca_b0/resources/rule-run.schema.json": "a906819b792bd7131d890d0e45e22a53e745e1e8de08c822ae64cec1770414df",
+    "src/rca_b0/resources/run-manifest.schema.json": "327ffa9f33435d7fd095094bc197d602827dcd89c665b90e0e83753dfaefbf0d",
+    "src/rca_b0/resources/run-report.schema.json": "b0995f2d5f17661d0dfe117b05284f0ef42f896ff443c14249d11272728f85e3",
+    "src/rca_b0/resources/v2-interpretation-shards.schema.json": "3cefd0bd438f96061dff5f15881ebb63ecf7cb022435f01fb556205d880f372c",
+    "src/rca_b0/resources/v2-interpretation.schema.json": "1456c3016ff3834f9b28343e1e8268336de0e1fd75bc583285ef3d52f1c39273",
+    "src/rca_b0/resources/v2-multimodal.schema.json": "2e794fca78bd7a2a9c10febecee9cab053b7bf994938695134849ff7129e73f6",
+    "src/rca_b0/resources/v2-pilot.schema.json": "685bdb2c6db9f8da1e515363ad3621988cc2a7f13f51fa0cf78e55011ca36120",
+    "src/rca_b0/resources/v2-pipeline.schema.json": "fe116d8ced6a363b22023215b42792c5e01ce0e61321c891c0aa72981549f7c3",
+    "src/rca_b0/rule_models.py": "fe4c0234cb47bcdfaece6f45864a408a7d40c8b997768a28fd3dc15ddd204a3f",
+    "src/rca_b0/rule_profiles.py": "fc65ab9b79557e923c07bd0d8195c60f75425439e825fede3133fb526784bf7e",
+    "src/rca_b0/rules.py": "efa2208855d7e95a93f7c63bf3c0aab916a28d3a9f83238fda17a1b874764106",
+    "src/rca_b0/run_report.py": "535fb9896aff06dccbd84d0a993a71012bf92e46de82f3ce8e37c194b55d0a05",
+    "src/rca_b0/semantic_registry.py": "7c91137c44055173fb5a4fd5c29609604fc328253a36466af2f88bf7ce5d96df",
+    "src/rca_b0/statistics.py": "63f8f1a19912cef245d1f98ebf2fcd2fb4b5957816685164f7ae90ab7ab1dee0",
+    "src/rca_b0/traces.py": "4d1c0163e45501078002e2c485b445e46891ca41e8b36eba063bca106e36e771",
+    "src/rca_b0/v2/__init__.py": "dc4e984a08c95bae926c2bdbdd2068252890d477407d7af965131b937717dc90",
+    "src/rca_b0/v2/__main__.py": "44a8ad5aa600b59ed6a2d170c9c66af2ebe747d3ceadeb8a21b1d3454b597622",
+    "src/rca_b0/v2/aggregation.py": "05d25b603e819ccc8eedb2f202e2b7176df18021e15117e4c7a2ea918f5dcb74",
+    "src/rca_b0/v2/contracts.py": "6618cb088cfff1830c402393148a1a2bb170dc4499e8e124979a6cd900d625ac",
+    "src/rca_b0/v2/detectors.py": "62e4c73908e87bef940210ba3719717b3a0a0ea95d28ff644713a28c93ba361c",
+    "src/rca_b0/v2/diagnosis.py": "3771d9e61b4e0b3c3f547e9df8b32294deba4279cbf34847976041a853722601",
+    "src/rca_b0/v2/export.py": "6f6afed34adc02724c33b2686738d786ab8b56e006e506959c7fb632eae1b2f0",
+    "src/rca_b0/v2/interpretation.py": "46c370ba4b76c17dfa0ad3432c995bb0db20f4b7e9b77468a0ea8a6e9d99b1a8",
+    "src/rca_b0/v2/interpretation_cli.py": "802b51e6072aa9799c800df692377a2fc8245f67114a683e98479a9e65016b67",
+    "src/rca_b0/v2/interpretation_io.py": "c8475d9b988497be938f385f5b1ccf252450071fe194409cc64a96e95ef313f9",
+    "src/rca_b0/v2/interpretation_shards.py": "b98974b12a2f33945e25665edc3e211c0222a1ffe0f936d8949098ca63bfaa2a",
+    "src/rca_b0/v2/interpretation_shards_cli.py": "26b9618e27c3ce3fc147f887c056223e675a414e5b6aec9eee6ccd791d2d8b22",
+    "src/rca_b0/v2/launcher.py": "7a66c906c7b0f54751b72bcb0611ac63dd2c9d61dea7e426582be5cda93e21a6",
+    "src/rca_b0/v2/models.py": "06e626c8b45748f8cef461133820099fcc8f105bf421b00bc741ea951c58b37a",
+    "src/rca_b0/v2/multimodal.py": "0274ef116134db2184c1872a43e39bd0010d8a389d5e9d63c62b9da26d902591",
+    "src/rca_b0/v2/multimodal_cli.py": "6b3d6a4932f76ba2a87f3bfcf2c29c3c57c1b0bfdc27bc72d5d393105ace54e4",
+    "src/rca_b0/v2/multimodal_pipeline.py": "39b9a4b52461b23e62f05944bfbb70836168a28051fe0aa64506e572e45312fa",
+    "src/rca_b0/v2/observations.py": "ce21cdd9f1d39fd33ff5a64e85f05386813aa6641820623cb6b5cf5ee8a742c7",
+    "src/rca_b0/v2/pilot_cli.py": "4805e7af3df933cfc57e3f2c49421ffa4c9c818c54c074a00bdec0a9683ec901",
+    "src/rca_b0/v2/pilot_engine.py": "d40b9a3ea9ddb6005884dd27a35298495142bc4dc58a28c60844f663f066ed02",
+    "src/rca_b0/v2/pilot_guard.py": "ab54cee680b707aabdccdca46db100d7785c9f7db1d0842f730bb9b34eeb1773",
+    "src/rca_b0/v2/pilot_transport.py": "861de91942a5e666718712cca7d504b725512c84094a841c8269773fa99f499b",
+    "src/rca_b0/v2/pipeline.py": "d06cc7c4533b872e1426d2b01057f595474847faf6bec2b77225f631d47927f2",
+    "src/rca_b0/v2/publishing.py": "ff4f7b01bed3f3a1a457a7f5214570d200a64f2659983e042dcd8c7b902ce3f2",
+    "src/rca_b0/v2/ranking.py": "c5a5045309cf0aecdc6badf8a2f1352c1db52409c30cf339d01736123df3ea3a",
+    "src/rca_b0/v2/ranking_models.py": "4014b4a57c17b07ab9e5da4ab97bacd19623cc65857c97bf1a76bc2c0760a0cd",
+    "src/rca_b0/v2/units.py": "8b7c10bc411ff9b51c88a37850177f479328ef2adf066404ec4a4b1bfc50978a"
+  },
+  "environment": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.2",
+      "pyarrow": "21.0.0",
+      "jsonschema": "4.25.1",
+      "pytest": "8.4.2"
+    }
+  }
+}

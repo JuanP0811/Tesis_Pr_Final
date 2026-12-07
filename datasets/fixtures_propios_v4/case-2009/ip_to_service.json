@@ -1,0 +1,204 @@
+{
+  "source": "kubectl get svc -o json (snapshot en el momento de exportar)",
+  "cluster_ip": {
+    "10.100.139.174": {
+      "service": "productcatalogservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 3550,
+          "target_port": 3550,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.103.111.3": {
+      "service": "emailservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 5000,
+          "target_port": 8080,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.103.202.164": {
+      "service": "frontend-external",
+      "candidate": false,
+      "type": "LoadBalancer",
+      "ports": [
+        {
+          "port": 80,
+          "target_port": 8080,
+          "protocol": "TCP",
+          "name": "http"
+        }
+      ]
+    },
+    "10.104.89.128": {
+      "service": "recommendationservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 8080,
+          "target_port": 8080,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.105.192.188": {
+      "service": "adservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 9555,
+          "target_port": 9555,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.106.246.223": {
+      "service": "paymentservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 50051,
+          "target_port": 50051,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.106.47.246": {
+      "service": "currencyservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 7000,
+          "target_port": 7000,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.107.87.233": {
+      "service": "frontend",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 80,
+          "target_port": 8080,
+          "protocol": "TCP",
+          "name": "http"
+        }
+      ]
+    },
+    "10.109.104.148": {
+      "service": "shippingservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 50051,
+          "target_port": 50051,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.111.165.175": {
+      "service": "cartservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 7070,
+          "target_port": 7070,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.96.153.30": {
+      "service": "checkoutservice",
+      "candidate": true,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 5050,
+          "target_port": 5050,
+          "protocol": "TCP",
+          "name": "grpc"
+        }
+      ]
+    },
+    "10.96.82.111": {
+      "service": "redis-cart",
+      "candidate": false,
+      "type": "ClusterIP",
+      "ports": [
+        {
+          "port": 6379,
+          "target_port": 6379,
+          "protocol": "TCP",
+          "name": "tcp-redis"
+        }
+      ]
+    }
+  },
+  "pod_ip_snapshot": {
+    "10.1.0.211": {
+      "pod": "adservice-7dd46d9b8d-c9pmz",
+      "service": "adservice"
+    },
+    "10.1.0.212": {
+      "pod": "cartservice-7ffdf988dc-74t75",
+      "service": "cartservice"
+    },
+    "10.1.0.220": {
+      "pod": "shippingservice-5454f646c8-8hrh8",
+      "service": "shippingservice"
+    },
+    "10.1.0.221": {
+      "pod": "frontend-77ffb95f54-fwfkl",
+      "service": "frontend"
+    },
+    "10.1.0.224": {
+      "pod": "emailservice-66c94495b-t9j5l",
+      "service": "emailservice"
+    },
+    "10.1.0.227": {
+      "pod": "recommendationservice-5d48f77999-rvj7x",
+      "service": "recommendationservice"
+    },
+    "10.1.1.17": {
+      "pod": "productcatalogservice-66fdc58947-n9wxn",
+      "service": "productcatalogservice"
+    },
+    "10.1.1.25": {
+      "pod": "paymentservice-bc64f59b-gm8h8",
+      "service": "paymentservice"
+    },
+    "10.1.1.26": {
+      "pod": "currencyservice-67dc9c5c64-5mxz7",
+      "service": "currencyservice"
+    },
+    "10.1.1.27": {
+      "pod": "checkoutservice-79fbb7cf7c-kv22r",
+      "service": "checkoutservice"
+    }
+  },
+  "note": "pod_ip_snapshot refleja pods vivos al exportar; pods ya eliminados no aparecen."
+}

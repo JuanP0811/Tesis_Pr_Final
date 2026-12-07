@@ -1,0 +1,63 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["fault_identification", "localization", "impact"],
+      "evidence_id": "EV-4fffe519",
+      "inference_level": "direct",
+      "suspected_fault": "oom_killed"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-361500d2",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-e7f3d22b",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-0aa6762a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-ec242863",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "La terminación OOMKilled, el código 137 y el CrashLoopBackOff sitúan una falla propia de currencyservice durante POST; sus eventos Kubernetes son una fotografía posterior y no describen todo el historial.",
+    "Frontend registra connection refused y sus solicitudes a GetSupportedCurrencies fallan en POST. Esto concuerda con el pod no disponible, pero las observaciones no permiten excluir una falla de red entre servicios ni determinar su origen.",
+    "Las trazas son agregados por fase; para GetSupportedCurrencies muestran errores y latencia de las llamadas fallidas, pero no spans individuales que determinen la causa. La escasez de logs del servidor de currencyservice tampoco demuestra ausencia de actividad."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "currencyservice es el origen más sustentado: su pod registra terminación OOMKilled con código 137 y CrashLoopBackOff; su memoria llegó cerca del límite. En POST, frontend tuvo 628 fallos de 628 llamadas a GetSupportedCurrencies y registró connection refused, consistente con el servicio reiniciándose. La familia OOMKilled está respaldada, aunque la evidencia no determina por completo el mecanismo previo al OOM.",
+      "confidence": 0.94,
+      "evidence_ids": ["EV-4fffe519", "EV-361500d2", "EV-e7f3d22b"],
+      "failure_type": "oom_killed",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa menos probable porque concentra errores de conexión y solicitudes fallidas en POST. Esas señales describen el impacto observado en el llamador y no establecen una falla propia de frontend.",
+      "confidence": 0.14,
+      "evidence_ids": ["EV-0aa6762a"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "checkoutservice también muestra fallos de PlaceOrder en POST. Podrían ser consecuencia de la conversión de moneda fallida; la evidencia citada no señala una causa propia en checkoutservice.",
+      "confidence": 0.09,
+      "evidence_ids": ["EV-ec242863"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    }
+  ],
+  "status": "diagnosed"
+}

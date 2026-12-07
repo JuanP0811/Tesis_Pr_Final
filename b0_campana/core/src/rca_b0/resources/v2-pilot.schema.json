@@ -1,0 +1,28 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:rca-b0:v2:pilot:2.0.0-i5a",
+  "type":"object","additionalProperties":false,
+  "required":["pilot_format_version","input_origin","purpose","artifact_name","frozen_view_semantics","provenance","frozen_contract_view"],
+  "properties":{
+    "pilot_format_version":{"const":"2.0.0-i5a"},
+    "input_origin":{"const":"authorized_neutral_pilot"},
+    "purpose":{"enum":["development_integration_not_reserved_evaluation","campaign_evaluation"]},
+    "artifact_name":{"type":"string"},
+    "frozen_view_semantics":{"const":"I1_I4_contract_tags_not_actual_data_origin"},
+    "provenance":{"type":"object","required":["authorization_sha256","original_manifest_sha256","snapshot_manifest_sha256","source_adapter_receipt","parameters_status"]},
+    "frozen_contract_view":{"type":"object"}
+  },
+  "allOf":[{
+    "if":{"properties":{"purpose":{"const":"campaign_evaluation"}}},
+    "then":{"properties":{
+      "provenance":{"required":["excluded_from_reserved","campaign_scope_sha256"],"properties":{
+        "excluded_from_reserved":{"const":false},
+        "campaign_scope_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}
+      }},
+      "frozen_contract_view":{"if":{"properties":{},"required":["authorization"]},
+        "then":{"required":["purpose"],"properties":{"purpose":{"const":"campaign_evaluation"}}}}
+    }},
+    "else":{"properties":{"provenance":{"properties":{"excluded_from_reserved":{"const":true}},
+      "not":{"required":["campaign_scope_sha256"]}}}}
+  }]
+}

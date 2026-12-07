@@ -1,0 +1,187 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0019-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0019",
+  "case_id": "case-0019",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 213120,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-ed353d81",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-d1259240",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-c33b16ab",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-024d31bd",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-f67beeb0",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-d3f756d2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-a2ca99c4",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-254e3b0b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-c7fd064c",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-f0371654",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-e740c5b4",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-f8982a2e",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        }
+      ],
+      "limitations": [
+        "checkoutservice presenta un aumento pronunciado de latencia propia y menor workload. En varias llamadas salientes, la latencia desde el cliente crece mucho mientras las duraciones servidoras y los códigos de estado de paymentservice, productcatalogservice y emailservice permanecen estables. Esto localiza el retraso en el lado llamador o en la ruta hacia los destinos, pero no separa demora de red de espera en checkoutservice.",
+        "Las métricas de CPU y memoria de checkoutservice cambian poco; no sustentan CPU ni memory como causa. No hay medidas directas de red, estado de Kubernetes ni recursos por pod. La atribución a network_delay es una hipótesis apoyada por la diferencia cliente-servidor, no una medición directa de la red."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato más probable: su latencia de aplicación aumenta marcadamente y la operación PlaceOrder también se alarga. Las llamadas salientes hacia varios destinos muestran p90 mucho mayor desde el cliente, mientras el tiempo dentro de destinos con spans permanece aproximadamente estable. Esto apunta a demora en checkoutservice o en sus rutas salientes; los datos no distinguen red de espera previa en el llamador.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-ed353d81",
+            "EV-d1259240",
+            "EV-c33b16ab",
+            "EV-024d31bd",
+            "EV-f67beeb0",
+            "EV-d3f756d2",
+            "EV-a2ca99c4",
+            "EV-254e3b0b",
+            "EV-c7fd064c",
+            "EV-f0371654",
+            "EV-e740c5b4",
+            "EV-f8982a2e"
+          ],
+          "failure_type": "network_delay",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "paymentservice es una alternativa menos probable porque participa en una llamada cuyo tiempo cliente aumenta mucho. Sin embargo, la duración servidora de Charge se mantiene estable, lo que debilita que el retraso se origine dentro de paymentservice.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-f67beeb0",
+            "EV-d3f756d2"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        },
+        {
+          "causal_explanation": "productcatalogservice es otra alternativa débil: aumenta el tiempo cliente de GetProduct, pero su duración servidora permanece estable, por lo que las observaciones favorecen retraso fuera del procesamiento interno del destino.",
+          "confidence": 0.08,
+          "evidence_ids": [
+            "EV-a2ca99c4",
+            "EV-254e3b0b"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 294111,
+    "output_tokens": 4887,
+    "ranking": [
+      "checkoutservice",
+      "paymentservice",
+      "productcatalogservice"
+    ],
+    "seconds": 103.93700000000536,
+    "status": "diagnosed",
+    "tool_calls": 41,
+    "top1": "checkoutservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

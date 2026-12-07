@@ -1,0 +1,64 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-6592e892",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["localization"],
+      "evidence_id": "EV-ba60dded",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-e00826a2",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-2051d57a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-23499962",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "La CPU media de checkoutservice sube de 0.0014 a 0.1722 cores frente a un límite de 0.2; la razón CPU/límite sube de 0.0069 a 0.861. Esta señal propia destaca frente a los retardos observados en llamadas, por lo que checkoutservice es el origen más sustentado.",
+    "PlaceOrder desde frontend hacia checkoutservice aumenta en p50 de 25.431 a 132.903 ms y en p90 de 59.991 a 192.569 ms. Las colas también aumentan en algunas llamadas salientes de checkoutservice. Las trazas no muestran errores en esas aristas; los agregados de latencia no prueban por sí solos que la CPU causara el retraso.",
+    "paymentservice muestra un aumento de latencia p90 en su operación Charge, y las llamadas checkoutservice→cartservice tienen colas p90 pronunciadas. Son explicaciones alternativas parciales y con menos sustento; las métricas de CPU y memoria de esos servicios no muestran cambios comparables.",
+    "Las fuentes no incluyen métricas directas de red. Kubernetes es una fotografía posterior a las ventanas y los agregados de las métricas no describen variaciones dentro de cada ventana."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La evidencia más sólida es un aumento propio y grande de CPU en checkoutservice, junto con un aumento de latencia en las llamadas entrantes PlaceOrder y en algunas llamadas salientes. La CPU es una hipótesis causal plausible para la degradación, aunque las trazas agregadas no demuestran el mecanismo.",
+      "confidence": 0.88,
+      "evidence_ids": ["EV-6592e892", "EV-ba60dded", "EV-e00826a2"],
+      "failure_type": "cpu",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "La latencia p90 de PaymentService/Charge aumenta en la perspectiva raíz del servicio. Podría explicar parte del retraso de checkout, pero no explica por sí sola el aumento de latencia en otras dependencias.",
+      "confidence": 0.28,
+      "evidence_ids": ["EV-2051d57a"],
+      "failure_type": "unknown",
+      "service": "paymentservice"
+    },
+    {
+      "causal_explanation": "La llamada checkoutservice→cartservice presenta colas p90 mucho mayores en POST. Es una alternativa posible para parte del síntoma; la evidencia de esta arista cliente no permite localizar el origen dentro de cartservice.",
+      "confidence": 0.19,
+      "evidence_ids": ["EV-23499962"],
+      "failure_type": "unknown",
+      "service": "cartservice"
+    }
+  ],
+  "status": "diagnosed"
+}

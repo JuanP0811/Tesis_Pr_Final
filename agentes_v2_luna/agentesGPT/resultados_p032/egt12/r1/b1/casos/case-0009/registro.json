@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "quality_failure",
+      "detail": "Codex entregó una salida y el finalizador la rechazó",
+      "folder": "campaign_p032_egt12_r1\\runs\\b1-case-0009-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0009",
+  "case_id": "case-0009",
+  "method": "b1",
+  "state": "quality_failure"
+}

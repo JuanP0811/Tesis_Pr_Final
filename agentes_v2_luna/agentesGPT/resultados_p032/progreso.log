@@ -1,0 +1,252 @@
+2026-12-02T18:26:52-05:00 INICIO CAMPAÑA pid=2417
+2026-12-02T18:26:52-05:00 INICIO CARPETA campaign_p032_holdout_r1
+2026-12-02T18:29:04-05:00 [holdout r1] b1/case-0023 -> accepted
+2026-12-02T18:36:27-05:00 [holdout r1] p1/case-0023 -> accepted
+2026-12-02T18:38:02-05:00 [holdout r1] b1/case-0026 -> accepted
+2026-12-02T18:43:46-05:00 [holdout r1] p1/case-0026 -> accepted
+2026-12-02T18:50:30-05:00 [holdout r1] p1/case-0016 -> accepted
+2026-12-02T18:52:12-05:00 [holdout r1] b1/case-0016 -> accepted
+2026-12-02T18:53:21-05:00 [holdout r1] b1/case-0019 -> accepted
+2026-12-02T18:58:56-05:00 [holdout r1] p1/case-0019 -> accepted
+2026-12-02T19:00:32-05:00 [holdout r1] b1/case-0025 -> accepted
+2026-12-02T19:05:39-05:00 [holdout r1] p1/case-0025 -> accepted
+2026-12-02T19:07:26-05:00 [holdout r1] b1/case-0024 -> accepted
+2026-12-02T19:14:52-05:00 [holdout r1] p1/case-0024 -> accepted
+2026-12-02T19:22:05-05:00 [holdout r1] p1/case-0027 -> accepted
+2026-12-02T19:24:19-05:00 [holdout r1] b1/case-0027 -> accepted
+2026-12-02T19:26:02-05:00 [holdout r1] b1/case-0014 -> accepted
+2026-12-02T19:33:01-05:00 [holdout r1] p1/case-0014 -> accepted
+2026-12-02T19:39:53-05:00 [holdout r1] p1/case-0034 -> accepted
+2026-12-02T19:41:40-05:00 [holdout r1] b1/case-0034 -> accepted
+2026-12-02T19:43:27-05:00 [holdout r1] b1/case-0015 -> accepted
+2026-12-02T19:50:42-05:00 [holdout r1] p1/case-0015 -> accepted
+2026-12-02T19:52:11-05:00 [holdout r1] b1/case-0036 -> quality_failure
+2026-12-02T19:59:16-05:00 [holdout r1] p1/case-0036 -> quality_failure
+2026-12-02T20:06:43-05:00 [holdout r1] p1/case-0028 -> accepted
+2026-12-02T20:08:23-05:00 [holdout r1] b1/case-0028 -> accepted
+2026-12-02T20:10:05-05:00 [holdout r1] b1/case-0021 -> accepted
+2026-12-02T20:16:37-05:00 [holdout r1] p1/case-0021 -> accepted
+2026-12-02T20:23:38-05:00 [holdout r1] p1/case-0031 -> accepted
+2026-12-02T20:25:07-05:00 [holdout r1] b1/case-0031 -> accepted
+2026-12-02T20:27:16-05:00 [holdout r1] b1/case-0035 -> accepted
+2026-12-02T20:34:17-05:00 [holdout r1] p1/case-0035 -> accepted
+2026-12-02T20:36:01-05:00 [holdout r1] b1/case-0033 -> accepted
+2026-12-02T20:42:52-05:00 [holdout r1] p1/case-0033 -> accepted
+2026-12-02T20:44:06-05:00 [holdout r1] b1/case-0030 -> accepted
+2026-12-02T20:51:42-05:00 [holdout r1] p1/case-0030 -> accepted
+2026-12-02T20:58:42-05:00 [holdout r1] p1/case-0020 -> accepted
+2026-12-02T21:01:05-05:00 [holdout r1] b1/case-0020 -> accepted
+2026-12-02T21:03:02-05:00 [holdout r1] b1/case-0029 -> accepted
+2026-12-02T21:09:35-05:00 [holdout r1] p1/case-0029 -> accepted
+2026-12-02T21:11:23-05:00 [holdout r1] b1/case-0017 -> accepted
+2026-12-02T21:18:42-05:00 [holdout r1] p1/case-0017 -> accepted
+2026-12-02T21:25:59-05:00 [holdout r1] p1/case-0013 -> quality_failure
+2026-12-02T21:27:49-05:00 [holdout r1] b1/case-0013 -> accepted
+2026-12-02T21:35:47-05:00 [holdout r1] p1/case-0022 -> accepted
+2026-12-02T21:37:55-05:00 [holdout r1] b1/case-0022 -> accepted
+2026-12-02T21:45:05-05:00 [holdout r1] p1/case-0032 -> accepted
+2026-12-02T21:46:25-05:00 [holdout r1] b1/case-0032 -> accepted
+2026-12-02T21:48:31-05:00 [holdout r1] b1/case-0018 -> accepted
+2026-12-02T21:54:25-05:00 [holdout r1] p1/case-0018 -> accepted
+2026-12-02T21:54:25-05:00 [holdout r1] trabajos ejecutados en esta tanda: 48
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-02T21:54:27-05:00 ESTADO campaign_p032_holdout_r1 {'accepted': 45, 'quality_failure': 3}
+2026-12-02T21:54:27-05:00 FIN CARPETA campaign_p032_holdout_r1
+2026-12-02T21:54:27-05:00 INICIO CARPETA campaign_p032_egt12_r1
+2026-12-02T21:56:27-05:00 [egt12 r1] b1/case-0009 -> quality_failure
+2026-12-02T22:03:01-05:00 [egt12 r1] p1/case-0009 -> accepted
+2026-12-02T22:05:11-05:00 [egt12 r1] b1/case-0008 -> accepted
+2026-12-02T22:12:21-05:00 [egt12 r1] p1/case-0008 -> accepted
+2026-12-02T22:20:27-05:00 [egt12 r1] p1/case-0010 -> accepted
+2026-12-02T22:23:10-05:00 [egt12 r1] b1/case-0010 -> accepted
+2026-12-02T22:25:20-05:00 [egt12 r1] b1/case-0001 -> accepted
+2026-12-02T22:32:09-05:00 [egt12 r1] p1/case-0001 -> accepted
+2026-12-02T22:33:57-05:00 [egt12 r1] b1/case-0004 -> accepted
+2026-12-02T22:40:20-05:00 [egt12 r1] p1/case-0004 -> accepted
+2026-12-02T22:41:40-05:00 [egt12 r1] b1/case-0007 -> accepted
+2026-12-02T22:49:09-05:00 [egt12 r1] p1/case-0007 -> accepted
+2026-12-02T22:56:21-05:00 [egt12 r1] p1/case-0006 -> accepted
+2026-12-02T22:59:08-05:00 [egt12 r1] b1/case-0006 -> accepted
+2026-12-02T23:01:02-05:00 [egt12 r1] b1/case-0003 -> accepted
+2026-12-02T23:08:50-05:00 [egt12 r1] p1/case-0003 -> accepted
+2026-12-02T23:10:38-05:00 [egt12 r1] b1/case-0002 -> accepted
+2026-12-02T23:17:15-05:00 [egt12 r1] p1/case-0002 -> accepted
+2026-12-02T23:18:57-05:00 [egt12 r1] b1/case-0011 -> accepted
+2026-12-02T23:25:34-05:00 [egt12 r1] p1/case-0011 -> accepted
+2026-12-02T23:27:48-05:00 [egt12 r1] b1/case-0012 -> accepted
+2026-12-02T23:34:59-05:00 [egt12 r1] p1/case-0012 -> accepted
+2026-12-02T23:35:54-05:00 [egt12 r1] b1/case-0005 -> accepted
+2026-12-02T23:41:38-05:00 [egt12 r1] p1/case-0005 -> accepted
+2026-12-02T23:41:39-05:00 [egt12 r1] trabajos ejecutados en esta tanda: 24
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-02T23:41:43-05:00 ESTADO campaign_p032_egt12_r1 {'quality_failure': 1, 'accepted': 23}
+2026-12-02T23:41:43-05:00 FIN CARPETA campaign_p032_egt12_r1
+2026-12-02T23:41:43-05:00 INICIO CARPETA campaign_p032_holdout_r2
+2026-12-02T23:48:08-05:00 [holdout r2] p1/case-0013 -> accepted
+2026-12-02T23:49:48-05:00 [holdout r2] b1/case-0013 -> accepted
+2026-12-02T23:51:41-05:00 [holdout r2] b1/case-0034 -> infra_failure
+2026-12-02T23:59:04-05:00 [holdout r2] p1/case-0034 -> accepted
+2026-12-03T00:06:01-05:00 [holdout r2] p1/case-0016 -> accepted
+2026-12-03T00:07:43-05:00 [holdout r2] b1/case-0016 -> accepted
+2026-12-03T00:09:32-05:00 [holdout r2] b1/case-0031 -> accepted
+2026-12-03T00:16:26-05:00 [holdout r2] p1/case-0031 -> quality_failure
+2026-12-03T00:17:59-05:00 [holdout r2] b1/case-0028 -> accepted
+2026-12-03T00:23:29-05:00 [holdout r2] p1/case-0028 -> accepted
+2026-12-03T00:30:15-05:00 [holdout r2] p1/case-0027 -> accepted
+2026-12-03T00:32:36-05:00 [holdout r2] b1/case-0027 -> accepted
+2026-12-03T00:34:11-05:00 [holdout r2] b1/case-0029 -> accepted
+2026-12-03T00:41:04-05:00 [holdout r2] p1/case-0029 -> accepted
+2026-12-03T00:48:04-05:00 [holdout r2] p1/case-0025 -> accepted
+2026-12-03T00:49:58-05:00 [holdout r2] b1/case-0025 -> accepted
+2026-12-03T00:51:55-05:00 [holdout r2] b1/case-0030 -> accepted
+2026-12-03T00:57:47-05:00 [holdout r2] p1/case-0030 -> accepted
+2026-12-03T01:05:01-05:00 [holdout r2] p1/case-0020 -> accepted
+2026-12-03T01:06:14-05:00 [holdout r2] b1/case-0020 -> accepted
+2026-12-03T01:09:01-05:00 [holdout r2] b1/case-0019 -> accepted
+2026-12-03T01:16:47-05:00 [holdout r2] p1/case-0019 -> accepted
+2026-12-03T01:19:00-05:00 [holdout r2] b1/case-0032 -> accepted
+2026-12-03T01:25:55-05:00 [holdout r2] p1/case-0032 -> accepted
+2026-12-03T01:28:01-05:00 [holdout r2] b1/case-0023 -> accepted
+2026-12-03T01:36:50-05:00 [holdout r2] p1/case-0023 -> accepted
+2026-12-03T01:38:52-05:00 [holdout r2] b1/case-0035 -> accepted
+2026-12-03T01:46:48-05:00 [holdout r2] p1/case-0035 -> accepted
+2026-12-03T01:48:37-05:00 [holdout r2] b1/case-0026 -> accepted
+2026-12-03T01:55:23-05:00 [holdout r2] p1/case-0026 -> accepted
+2026-12-03T01:57:21-05:00 [holdout r2] b1/case-0036 -> accepted
+2026-12-03T02:05:19-05:00 [holdout r2] p1/case-0036 -> accepted
+2026-12-03T02:07:28-05:00 [holdout r2] b1/case-0024 -> accepted
+2026-12-03T02:15:14-05:00 [holdout r2] p1/case-0024 -> accepted
+2026-12-03T02:21:30-05:00 [holdout r2] p1/case-0015 -> accepted
+2026-12-03T02:22:48-05:00 [holdout r2] b1/case-0015 -> accepted
+2026-12-03T02:31:03-05:00 [holdout r2] p1/case-0033 -> accepted
+2026-12-03T02:32:40-05:00 [holdout r2] b1/case-0033 -> accepted
+2026-12-03T02:34:29-05:00 [holdout r2] b1/case-0021 -> accepted
+2026-12-03T02:41:34-05:00 [holdout r2] p1/case-0021 -> accepted
+2026-12-03T02:48:22-05:00 [holdout r2] p1/case-0022 -> quality_failure
+2026-12-03T02:50:32-05:00 [holdout r2] b1/case-0022 -> infra_failure
+2026-12-03T02:58:27-05:00 [holdout r2] p1/case-0018 -> accepted
+2026-12-03T02:59:56-05:00 [holdout r2] b1/case-0018 -> quality_failure
+2026-12-03T03:01:53-05:00 [holdout r2] b1/case-0014 -> accepted
+2026-12-03T03:09:39-05:00 [holdout r2] p1/case-0014 -> accepted
+2026-12-03T03:16:28-05:00 [holdout r2] p1/case-0017 -> accepted
+2026-12-03T03:18:20-05:00 [holdout r2] b1/case-0017 -> accepted
+2026-12-03T03:18:20-05:00 [holdout r2] trabajos ejecutados en esta tanda: 48
+2026-12-03T03:18:21-05:00 REINTENTO INFRA campaign_p032_holdout_r2
+2026-12-03T03:20:40-05:00 [holdout r2] b1/case-0034 -> accepted
+2026-12-03T03:22:05-05:00 [holdout r2] b1/case-0022 -> accepted
+2026-12-03T03:22:05-05:00 [holdout r2] trabajos ejecutados en esta tanda: 2
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-03T03:22:10-05:00 ESTADO campaign_p032_holdout_r2 {'accepted': 45, 'quality_failure': 3}
+2026-12-03T03:22:10-05:00 FIN CARPETA campaign_p032_holdout_r2
+2026-12-03T03:22:10-05:00 INICIO CARPETA campaign_p032_egt12_r2
+2026-12-03T03:28:28-05:00 [egt12 r2] p1/case-0003 -> accepted
+2026-12-03T03:30:41-05:00 [egt12 r2] b1/case-0003 -> quality_failure
+2026-12-03T03:32:41-05:00 [egt12 r2] b1/case-0002 -> accepted
+2026-12-03T03:39:43-05:00 [egt12 r2] p1/case-0002 -> accepted
+2026-12-03T03:47:41-05:00 [egt12 r2] p1/case-0011 -> accepted
+2026-12-03T03:49:09-05:00 [egt12 r2] b1/case-0011 -> accepted
+2026-12-03T03:55:45-05:00 [egt12 r2] p1/case-0001 -> accepted
+2026-12-03T03:57:41-05:00 [egt12 r2] b1/case-0001 -> accepted
+2026-12-03T04:05:56-05:00 [egt12 r2] p1/case-0007 -> accepted
+2026-12-03T04:08:04-05:00 [egt12 r2] b1/case-0007 -> accepted
+2026-12-03T04:15:03-05:00 [egt12 r2] p1/case-0004 -> accepted
+2026-12-03T04:17:28-05:00 [egt12 r2] b1/case-0004 -> accepted
+2026-12-03T04:25:11-05:00 [egt12 r2] p1/case-0010 -> accepted
+2026-12-03T04:26:42-05:00 [egt12 r2] b1/case-0010 -> accepted
+2026-12-03T04:34:13-05:00 [egt12 r2] p1/case-0008 -> accepted
+2026-12-03T04:36:05-05:00 [egt12 r2] b1/case-0008 -> accepted
+2026-12-03T04:37:39-05:00 [egt12 r2] b1/case-0009 -> accepted
+2026-12-03T04:44:16-05:00 [egt12 r2] p1/case-0009 -> accepted
+2026-12-03T04:50:58-05:00 [egt12 r2] p1/case-0012 -> accepted
+2026-12-03T04:52:54-05:00 [egt12 r2] b1/case-0012 -> accepted
+2026-12-03T04:55:07-05:00 [egt12 r2] b1/case-0006 -> accepted
+2026-12-03T05:02:43-05:00 [egt12 r2] p1/case-0006 -> accepted
+2026-12-03T05:09:54-05:00 [egt12 r2] p1/case-0005 -> accepted
+2026-12-03T05:11:31-05:00 [egt12 r2] b1/case-0005 -> accepted
+2026-12-03T05:11:31-05:00 [egt12 r2] trabajos ejecutados en esta tanda: 24
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-03T05:11:34-05:00 ESTADO campaign_p032_egt12_r2 {'accepted': 23, 'quality_failure': 1}
+2026-12-03T05:11:35-05:00 FIN CARPETA campaign_p032_egt12_r2
+2026-12-03T05:11:35-05:00 INICIO CARPETA campaign_p032_holdout_r3
+2026-12-03T05:13:28-05:00 [holdout r3] b1/case-0035 -> accepted
+2026-12-03T05:20:38-05:00 [holdout r3] p1/case-0035 -> accepted
+2026-12-03T05:22:31-05:00 [holdout r3] b1/case-0022 -> accepted
+2026-12-03T05:29:29-05:00 [holdout r3] p1/case-0022 -> accepted
+2026-12-03T05:35:26-05:00 [holdout r3] p1/case-0025 -> accepted
+2026-12-03T05:37:11-05:00 [holdout r3] b1/case-0025 -> accepted
+2026-12-03T05:44:21-05:00 [holdout r3] p1/case-0029 -> accepted
+2026-12-03T05:46:26-05:00 [holdout r3] b1/case-0029 -> accepted
+2026-12-03T05:48:04-05:00 [holdout r3] b1/case-0020 -> accepted
+2026-12-03T05:53:57-05:00 [holdout r3] p1/case-0020 -> accepted
+2026-12-03T05:55:47-05:00 [holdout r3] b1/case-0026 -> accepted
+2026-12-03T06:01:04-05:00 [holdout r3] p1/case-0026 -> accepted
+2026-12-03T06:07:48-05:00 [holdout r3] p1/case-0017 -> quality_failure
+2026-12-03T06:10:25-05:00 [holdout r3] b1/case-0017 -> accepted
+2026-12-03T06:12:35-05:00 [holdout r3] b1/case-0014 -> accepted
+2026-12-03T06:18:42-05:00 [holdout r3] p1/case-0014 -> accepted
+2026-12-03T06:25:25-05:00 [holdout r3] p1/case-0033 -> accepted
+2026-12-03T06:27:42-05:00 [holdout r3] b1/case-0033 -> accepted
+2026-12-03T06:35:17-05:00 [holdout r3] p1/case-0034 -> accepted
+2026-12-03T06:37:30-05:00 [holdout r3] b1/case-0034 -> accepted
+2026-12-03T06:44:21-05:00 [holdout r3] p1/case-0027 -> accepted
+2026-12-03T06:46:39-05:00 [holdout r3] b1/case-0027 -> accepted
+2026-12-03T06:54:00-05:00 [holdout r3] p1/case-0023 -> accepted
+2026-12-03T06:55:20-05:00 [holdout r3] b1/case-0023 -> accepted
+2026-12-03T06:57:01-05:00 [holdout r3] b1/case-0021 -> accepted
+2026-12-03T07:03:24-05:00 [holdout r3] p1/case-0021 -> accepted
+2026-12-03T07:09:54-05:00 [holdout r3] p1/case-0032 -> accepted
+2026-12-03T07:11:49-05:00 [holdout r3] b1/case-0032 -> accepted
+2026-12-03T07:13:54-05:00 [holdout r3] b1/case-0030 -> accepted
+2026-12-03T07:21:06-05:00 [holdout r3] p1/case-0030 -> quality_failure
+2026-12-03T07:29:45-05:00 [holdout r3] p1/case-0031 -> accepted
+2026-12-03T07:31:23-05:00 [holdout r3] b1/case-0031 -> accepted
+2026-12-03T07:38:20-05:00 [holdout r3] p1/case-0016 -> accepted
+2026-12-03T07:40:02-05:00 [holdout r3] b1/case-0016 -> accepted
+2026-12-03T07:46:59-05:00 [holdout r3] p1/case-0018 -> accepted
+2026-12-03T07:49:10-05:00 [holdout r3] b1/case-0018 -> accepted
+2026-12-03T07:55:54-05:00 [holdout r3] p1/case-0019 -> accepted
+2026-12-03T07:57:52-05:00 [holdout r3] b1/case-0019 -> accepted
+2026-12-03T08:04:57-05:00 [holdout r3] p1/case-0015 -> accepted
+2026-12-03T08:07:05-05:00 [holdout r3] b1/case-0015 -> accepted
+2026-12-03T08:15:24-05:00 [holdout r3] p1/case-0024 -> accepted
+2026-12-03T08:17:17-05:00 [holdout r3] b1/case-0024 -> accepted
+2026-12-03T08:19:01-05:00 [holdout r3] b1/case-0013 -> accepted
+2026-12-03T08:26:07-05:00 [holdout r3] p1/case-0013 -> accepted
+2026-12-03T08:34:13-05:00 [holdout r3] p1/case-0028 -> accepted
+2026-12-03T08:36:12-05:00 [holdout r3] b1/case-0028 -> accepted
+2026-12-03T08:44:08-05:00 [holdout r3] p1/case-0036 -> accepted
+2026-12-03T08:46:06-05:00 [holdout r3] b1/case-0036 -> accepted
+2026-12-03T08:46:06-05:00 [holdout r3] trabajos ejecutados en esta tanda: 48
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-03T08:46:11-05:00 ESTADO campaign_p032_holdout_r3 {'accepted': 46, 'quality_failure': 2}
+2026-12-03T08:46:12-05:00 FIN CARPETA campaign_p032_holdout_r3
+2026-12-03T08:46:12-05:00 INICIO CARPETA campaign_p032_egt12_r3
+2026-12-03T08:53:51-05:00 [egt12 r3] p1/case-0010 -> accepted
+2026-12-03T08:55:27-05:00 [egt12 r3] b1/case-0010 -> accepted
+2026-12-03T09:01:52-05:00 [egt12 r3] p1/case-0011 -> accepted
+2026-12-03T09:04:22-05:00 [egt12 r3] b1/case-0011 -> accepted
+2026-12-03T09:10:56-05:00 [egt12 r3] p1/case-0004 -> accepted
+2026-12-03T09:13:12-05:00 [egt12 r3] b1/case-0004 -> accepted
+2026-12-03T09:20:32-05:00 [egt12 r3] p1/case-0003 -> accepted
+2026-12-03T09:22:23-05:00 [egt12 r3] b1/case-0003 -> accepted
+2026-12-03T09:24:23-05:00 [egt12 r3] b1/case-0008 -> accepted
+2026-12-03T09:31:37-05:00 [egt12 r3] p1/case-0008 -> accepted
+2026-12-03T09:37:53-05:00 [egt12 r3] p1/case-0007 -> accepted
+2026-12-03T09:39:59-05:00 [egt12 r3] b1/case-0007 -> accepted
+2026-12-03T09:46:38-05:00 [egt12 r3] p1/case-0009 -> accepted
+2026-12-03T09:48:27-05:00 [egt12 r3] b1/case-0009 -> accepted
+2026-12-03T09:56:01-05:00 [egt12 r3] p1/case-0001 -> quality_failure
+2026-12-03T09:57:54-05:00 [egt12 r3] b1/case-0001 -> accepted
+2026-12-03T10:06:45-05:00 [egt12 r3] p1/case-0012 -> accepted
+2026-12-03T10:08:44-05:00 [egt12 r3] b1/case-0012 -> accepted
+2026-12-03T10:16:01-05:00 [egt12 r3] p1/case-0006 -> accepted
+2026-12-03T10:17:46-05:00 [egt12 r3] b1/case-0006 -> accepted
+2026-12-03T10:24:08-05:00 [egt12 r3] p1/case-0005 -> accepted
+2026-12-03T10:25:43-05:00 [egt12 r3] b1/case-0005 -> accepted
+2026-12-03T10:32:34-05:00 [egt12 r3] p1/case-0002 -> accepted
+2026-12-03T10:34:23-05:00 [egt12 r3] b1/case-0002 -> accepted
+2026-12-03T10:34:23-05:00 [egt12 r3] trabajos ejecutados en esta tanda: 24
+exportadas 216 filas a C:\Users\JPbau\Documents\Ultimo Semestre\Tesis\agentes_v2_luna\agentesGPT\resultados_p032
+2026-12-03T10:34:27-05:00 ESTADO campaign_p032_egt12_r3 {'accepted': 23, 'quality_failure': 1}
+2026-12-03T10:34:27-05:00 FIN CARPETA campaign_p032_egt12_r3
+2026-12-03T10:34:27-05:00 FIN CAMPAÑA

@@ -1,0 +1,69 @@
+{
+  "freeze_sha256": "95501bca0206597ca9f93c57af73bb79daf668262fbcb74b03c5628fbf20cd39",
+  "profile_sha256": {
+    "diagnose_lib": "0826b40f6d03641c18897e8a4e4467259a92e6952f011e12453c817b474d4dc8",
+    "mm": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+    "pipeline": "0f98a0afa09dac051567e423dc98b2e756b65dd305d0178c4184a975cbf45241"
+  },
+  "steps": [
+    {
+      "args": [
+        "<ROOT>/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "b0_drive",
+        "run",
+        "--mode",
+        "campaign",
+        "--cases-root",
+        "<CASES>",
+        "--work-root",
+        "<WORK>",
+        "--freeze",
+        "../FREEZE.json"
+      ],
+      "cwd": "<ROOT>/drive",
+      "exit_code": 0,
+      "name": "drive",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6c3de0802ca7cb229c297204b9bf0c21b06821e73a75d6600ace5f592c7384b6"
+    },
+    {
+      "args": [
+        "<ROOT>/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "<MODULE:mm>",
+        "batch",
+        "--run-dir",
+        "<WORK>",
+        "--cases-dir",
+        "<CASES>",
+        "--out-dir",
+        "<WORK>/diagnoses_mm"
+      ],
+      "cwd": "<ROOT>/mm",
+      "exit_code": 0,
+      "name": "mm",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c2bbee14efb5d4f9383bd60571cdc1203108df1928860534fdf85ebaab5ce2d4"
+    },
+    {
+      "args": [],
+      "exit_code": 0,
+      "name": "official",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "versions": {
+    "combine": "1.0.0",
+    "convert": "1.0.0",
+    "core": "0.1.0",
+    "diagnose_lib": "1.0.0",
+    "drive": "1.0.0",
+    "k8s": "1.0.0",
+    "mm": "1.0.1",
+    "pipeline": "1.1.0"
+  }
+}

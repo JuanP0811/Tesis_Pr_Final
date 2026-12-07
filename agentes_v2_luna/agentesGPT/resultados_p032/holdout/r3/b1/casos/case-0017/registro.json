@@ -1,0 +1,171 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0017-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0017",
+  "case_id": "case-0017",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 235648,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6f167b6c",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-3dd1b3bd",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-33ac8452",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-05378803",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-ea0f8d71",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-0faa22f5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-62428184",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-eb5cbde9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-25d7aacd",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-bfaa278e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-47e10caa",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el foco más probable: PlaceOrder se ralentiza marcadamente y las llamadas salientes a varios destinos también se alargan, mientras los tiempos de servidor observados en paymentservice y emailservice permanecen casi iguales entre PRE y POST. Esto apunta a demora fuera del procesamiento de esos destinos, posiblemente en la red o en la espera del llamador; las señales no separan esos mecanismos con certeza.",
+        "La carga, CPU y memoria medidas de checkoutservice no muestran un cambio propio que explique la latencia. Las métricas no incluyen estado de pods ni motivos de terminación, y no hay telemetría de red directa. Las unidades de métricas y trazas no están certificadas.",
+        "shippingservice y emailservice son alternativas débiles por cambios en sus métricas de latencia. Para shippingservice falta la perspectiva de servidor; para emailservice, la duración de servidor observada permanece estable."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El aumento de latencia de PlaceOrder coincide con demoras en llamadas de checkoutservice a varios destinos. Las perspectivas de servidor de paymentservice y emailservice se mantienen estables, por lo que checkoutservice y la demora en sus llamadas salientes son más probables que una lentitud propia de esos destinos. La familia network_delay es plausible, pero no queda probada de forma directa.",
+          "confidence": 0.76,
+          "evidence_ids": [
+            "EV-6f167b6c",
+            "EV-3dd1b3bd",
+            "EV-33ac8452",
+            "EV-05378803",
+            "EV-ea0f8d71",
+            "EV-0faa22f5",
+            "EV-62428184",
+            "EV-eb5cbde9"
+          ],
+          "failure_type": "network_delay",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La métrica de latencia p90 de shippingservice aumenta y checkoutservice observa demoras al llamar a ShippingService. Como shippingservice no aporta una perspectiva de servidor para contrastar su tiempo de procesamiento, podría contribuir al retraso, aunque la señal no lo distingue del camino de llamada.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-bfaa278e",
+            "EV-25d7aacd"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "La métrica p90 de emailservice sube notablemente, lo que lo deja como alternativa. Sin embargo, la duración de servidor de SendOrderConfirmation se mantiene estable mientras la duración vista por checkoutservice aumenta, debilitando la hipótesis de una demora causada dentro de emailservice.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-47e10caa",
+            "EV-ea0f8d71",
+            "EV-0faa22f5"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 327805,
+    "output_tokens": 6889,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "emailservice"
+    ],
+    "seconds": 142.67199999999139,
+    "status": "diagnosed",
+    "tool_calls": 64,
+    "top1": "checkoutservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

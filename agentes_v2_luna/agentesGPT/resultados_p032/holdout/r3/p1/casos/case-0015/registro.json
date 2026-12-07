@@ -1,0 +1,120 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0015-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0015",
+  "case_id": "case-0015",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 619648,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-dad442f6",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-53cddf2a",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-3e14039f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-af354ad0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-1202a89a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el candidato con mayor sustento: coinciden grandes aumentos propios de CPU, memoria y latencia con una fuerte subida del tiempo servidor de PlaceOrder. Las métricas no establecen saturación ni un mecanismo de terminación.",
+        "Las demoras hacia cartservice y shippingservice son duraciones de llamadas sin perspectiva servidor; no permiten distinguir demora del destino, del llamador, espera o red. Los registros disponibles no bastan para asignarles una familia de fallo.",
+        "Las comparaciones de métricas y trazas tienen unidades no certificadas; Kubernetes no fue recolectado."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La CPU y memoria propias aumentan marcadamente con carga media casi estable; además, el p90 servidor de PlaceOrder crece más de diez veces. La combinación señala checkoutservice como origen más probable de la degradación, aunque no determina el mecanismo.",
+          "confidence": 0.86,
+          "evidence_ids": [
+            "EV-dad442f6",
+            "EV-53cddf2a",
+            "EV-3e14039f"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa plausible por el aumento pronunciado de la duración observada en llamadas GetCart desde checkoutservice. Al no haber perspectiva servidor para cartservice, el retraso también podría estar fuera del servicio.",
+          "confidence": 0.25,
+          "evidence_ids": [
+            "EV-af354ad0"
+          ],
+          "failure_type": "unknown",
+          "service": "cartservice"
+        },
+        {
+          "causal_explanation": "Alternativa plausible porque las llamadas GetQuote desde checkoutservice muestran un gran aumento de p90. La medición sin perspectiva servidor no localiza el retraso en shippingservice.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-1202a89a"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 829867,
+    "output_tokens": 16901,
+    "ranking": [
+      "checkoutservice",
+      "cartservice",
+      "shippingservice"
+    ],
+    "seconds": 423.327555,
+    "status": "diagnosed",
+    "tool_calls": 102,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

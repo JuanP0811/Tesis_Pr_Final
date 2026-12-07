@@ -1,0 +1,476 @@
+[
+ {
+  "position": 1,
+  "job": "p1/case-0013",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "cpu",
+  "ranking": [
+   "checkoutservice",
+   "redis",
+   "frontend-external"
+  ],
+  "input_tokens": 772863,
+  "cached_input_tokens": 586624,
+  "output_tokens": 15452,
+  "tool_calls": 131,
+  "seconds": 382.294119,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 4,
+  "job": "p1/case-0034",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "productcatalogservice",
+   "recommendationservice",
+   "frontend"
+  ],
+  "input_tokens": 626340,
+  "cached_input_tokens": 448000,
+  "output_tokens": 18470,
+  "tool_calls": 93,
+  "seconds": 440.264271,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 5,
+  "job": "p1/case-0016",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "cartservice",
+   "shippingservice"
+  ],
+  "input_tokens": 610780,
+  "cached_input_tokens": 453888,
+  "output_tokens": 16404,
+  "tool_calls": 78,
+  "seconds": 415.271475,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 8,
+  "job": "p1/case-0031",
+  "state": "quality_failure",
+  "attempts": 1
+ },
+ {
+  "position": 10,
+  "job": "p1/case-0028",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "frontendservice",
+   "currencyservice"
+  ],
+  "input_tokens": 545259,
+  "cached_input_tokens": 419328,
+  "output_tokens": 12805,
+  "tool_calls": 99,
+  "seconds": 328.419478,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 11,
+  "job": "p1/case-0027",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "currencyservice",
+   "frontend"
+  ],
+  "input_tokens": 625164,
+  "cached_input_tokens": 461696,
+  "output_tokens": 16830,
+  "tool_calls": 166,
+  "seconds": 404.442521,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 14,
+  "job": "p1/case-0029",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "cpu",
+  "ranking": [
+   "productcatalogservice",
+   "recommendationservice",
+   "frontendservice"
+  ],
+  "input_tokens": 648166,
+  "cached_input_tokens": 470144,
+  "output_tokens": 17238,
+  "tool_calls": 127,
+  "seconds": 410.938577,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 15,
+  "job": "p1/case-0025",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "currencyservice",
+   "frontend"
+  ],
+  "input_tokens": 805333,
+  "cached_input_tokens": 606336,
+  "output_tokens": 17161,
+  "tool_calls": 129,
+  "seconds": 417.671473,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 18,
+  "job": "p1/case-0030",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "recommendationservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "recommendationservice",
+   "productcatalogservice",
+   "checkoutservice"
+  ],
+  "input_tokens": 829487,
+  "cached_input_tokens": 607104,
+  "output_tokens": 14018,
+  "tool_calls": 75,
+  "seconds": 349.737534,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 19,
+  "job": "p1/case-0020",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "paymentservice",
+   "frontend"
+  ],
+  "input_tokens": 1105481,
+  "cached_input_tokens": 932608,
+  "output_tokens": 16849,
+  "tool_calls": 118,
+  "seconds": 430.575284,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 22,
+  "job": "p1/case-0019",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "paymentservice",
+   "shippingservice"
+  ],
+  "input_tokens": 661388,
+  "cached_input_tokens": 476544,
+  "output_tokens": 19724,
+  "tool_calls": 104,
+  "seconds": 463.770672,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 24,
+  "job": "p1/case-0032",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "productcatalogservice",
+   "recommendationservice",
+   "checkoutservice"
+  ],
+  "input_tokens": 717662,
+  "cached_input_tokens": 522496,
+  "output_tokens": 16834,
+  "tool_calls": 135,
+  "seconds": 413.544938,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 26,
+  "job": "p1/case-0023",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "frontendservice",
+   "currencyservice"
+  ],
+  "input_tokens": 757105,
+  "cached_input_tokens": 551808,
+  "output_tokens": 23302,
+  "tool_calls": 103,
+  "seconds": 527.207148,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 28,
+  "job": "p1/case-0035",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "productcatalogservice",
+   "recommendationservice",
+   "checkoutservice"
+  ],
+  "input_tokens": 991758,
+  "cached_input_tokens": 801664,
+  "output_tokens": 19900,
+  "tool_calls": 80,
+  "seconds": 474.995245,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 30,
+  "job": "p1/case-0026",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "currencyservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "currencyservice",
+   "checkoutservice",
+   "frontendservice"
+  ],
+  "input_tokens": 781330,
+  "cached_input_tokens": 605568,
+  "output_tokens": 16816,
+  "tool_calls": 101,
+  "seconds": 403.824336,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 32,
+  "job": "p1/case-0036",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "productcatalogservice",
+   "recommendationservice",
+   "checkoutservice"
+  ],
+  "input_tokens": 812260,
+  "cached_input_tokens": 587904,
+  "output_tokens": 18616,
+  "tool_calls": 120,
+  "seconds": 476.403375,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 34,
+  "job": "p1/case-0024",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "currencyservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "currencyservice",
+   "checkoutservice",
+   "adservice"
+  ],
+  "input_tokens": 672774,
+  "cached_input_tokens": 515328,
+  "output_tokens": 18991,
+  "tool_calls": 96,
+  "seconds": 464.152097,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 35,
+  "job": "p1/case-0015",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "frontend",
+   "paymentservice"
+  ],
+  "input_tokens": 577886,
+  "cached_input_tokens": 400768,
+  "output_tokens": 14469,
+  "tool_calls": 107,
+  "seconds": 374.691792,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 37,
+  "job": "p1/case-0033",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "productcatalogservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "productcatalogservice",
+   "checkoutservice",
+   "frontend"
+  ],
+  "input_tokens": 1032506,
+  "cached_input_tokens": 776320,
+  "output_tokens": 20936,
+  "tool_calls": 91,
+  "seconds": 493.750559,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 40,
+  "job": "p1/case-0021",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "currencyservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "currencyservice",
+   "checkoutservice",
+   "frontendservice"
+  ],
+  "input_tokens": 783530,
+  "cached_input_tokens": 577664,
+  "output_tokens": 16993,
+  "tool_calls": 95,
+  "seconds": 422.98611,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 41,
+  "job": "p1/case-0022",
+  "state": "quality_failure",
+  "attempts": 1
+ },
+ {
+  "position": 43,
+  "job": "p1/case-0018",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "shippingservice",
+   "emailservice"
+  ],
+  "input_tokens": 722480,
+  "cached_input_tokens": 495488,
+  "output_tokens": 19271,
+  "tool_calls": 148,
+  "seconds": 472.898988,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 46,
+  "job": "p1/case-0014",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "cpu",
+  "ranking": [
+   "checkoutservice",
+   "shippingservice",
+   "cartservice"
+  ],
+  "input_tokens": 773746,
+  "cached_input_tokens": 586368,
+  "output_tokens": 19227,
+  "tool_calls": 108,
+  "seconds": 463.473895,
+  "forced_roles": [],
+  "usage_complete": true
+ },
+ {
+  "position": 47,
+  "job": "p1/case-0017",
+  "state": "accepted",
+  "attempts": 1,
+  "status": "diagnosed",
+  "top1": "checkoutservice",
+  "top1_type": "unknown",
+  "ranking": [
+   "checkoutservice",
+   "emailservice",
+   "paymentservice"
+  ],
+  "input_tokens": 506528,
+  "cached_input_tokens": 324864,
+  "output_tokens": 16405,
+  "tool_calls": 113,
+  "seconds": 407.109351,
+  "forced_roles": [],
+  "usage_complete": true
+ }
+]

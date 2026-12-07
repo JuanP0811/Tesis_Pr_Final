@@ -1,0 +1,107 @@
+--- antes/scripts/verificar_limpieza.py
++++ despues/scripts/verificar_limpieza.py
+@@ -4,6 +4,8 @@
+ con cpu_usage_cores/memory_working_set_bytes y grupos con points [unix, valor].
+ PRE se recorta con window.start <= unix < window.t_inject. Tambien admite
+ services[servicio].PRE.cpu/mem o services[servicio].cpu/mem.PRE ya recortados.
++La guarda exige los ultimos consecutive_required puntos PRE dentro de banda
++por metrica requerida, ordenados por timestamp (listas sin tiempo: orden dado).
+ Esquemas desconocidos/muestras ausentes fallan cerrados. p95/error_rate no forman
+ parte de la guarda CPU/mem; no se inventan valores a partir de resumenes.
+ """
+@@ -11,6 +13,7 @@
+ 
+ import argparse
+ import datetime as dt
++import inspect
+ import json
+ import math
+ from pathlib import Path
+@@ -21,10 +24,12 @@
+     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ 
+ from ejecutor.runner import SIGNAL_METRICS_BY_SERVICE
+-from ejecutor.signal_check import band_from_baseline, in_band
++from ejecutor.signal_check import band_from_baseline, in_band, wait_for_steady_state
+ 
+ 
+ SERIES_BY_METRIC = {"cpu": "cpu_usage_cores", "mem": "memory_working_set_bytes"}
++# _signal del runner no sobreescribe este parametro: usa el default compartido.
++DEFAULT_CONSECUTIVE_REQUIRED = inspect.signature(wait_for_steady_state).parameters["consecutive_required"].default
+ 
+ 
+ def timestamp(value):
+@@ -60,17 +65,24 @@
+                 if not math.isfinite(ts):
+                     raise ValueError("timestamp no finito")
+                 if start <= ts < injection:
+-                    values.append(point[1])
++                    values.append([ts, point[1]])
+     else:
+         values = node["PRE"][metric] if "PRE" in node else node[metric]["PRE"]
+     if isinstance(values, dict):
+         values = values["values"]
+     if not isinstance(values, list) or not values:
+         raise ValueError("serie PRE ausente/vacia")
++    if all(isinstance(v, list) and len(v) == 2 for v in values):
++        if not all(math.isfinite(float(v[0])) for v in values):
++            raise ValueError("timestamp no finito")
++        values = sorted(values, key=lambda v: float(v[0]))
+     return [float(v[1] if isinstance(v, list) else v) for v in values]
+ 
+ 
+-def recalculate(case_id, record, history, baseline, metrics, pre, tail):
++def recalculate(case_id, record, history, baseline, metrics, pre, tail,
++                consecutive_required=DEFAULT_CONSECUTIVE_REQUIRED):
++    if not isinstance(consecutive_required, int) or isinstance(consecutive_required, bool) or consecutive_required < 1:
++        raise ValueError("consecutive_required debe ser un entero positivo")
+     injection = timestamp(record["t_inject"])
+     start = injection - dt.timedelta(seconds=pre)
+     overlaps, separations, missing = [], [], []
+@@ -98,7 +110,9 @@
+             try:
+                 band = band_from_baseline(samples[metric])
+                 values = metric_values(metrics, service, metric)
+-                if any(not in_band(v, band) for v in values):
++                if len(values) < consecutive_required:
++                    raise ValueError("lecturas PRE insuficientes")
++                if any(not in_band(v, band) for v in values[-consecutive_required:]):
+                     outside.append(f"{service}/{metric}")
+             except (KeyError, TypeError, ValueError, IndexError):
+                 outside.append(f"{service}/{metric}:sin_datos")
+@@ -107,7 +121,8 @@
+             "metricas_fuera_de_banda": outside, "restauraciones_ausentes": missing}
+ 
+ 
+-def verify(export_dir, truth_log, state_path, baseline_path, private_dir, pre=300, tail=120):
++def verify(export_dir, truth_log, state_path, baseline_path, private_dir, pre=300, tail=120,
++           consecutive_required=DEFAULT_CONSECUTIVE_REQUIRED):
+     history = [json.loads(line) for line in Path(truth_log).read_text(encoding="utf-8").splitlines() if line.strip()]
+     state = json.loads(Path(state_path).read_text(encoding="utf-8")) if state_path else {}
+     for record in history:
+@@ -129,7 +144,8 @@
+         errors = []
+         try:
+             metrics = json.loads((Path(export_dir) / case_id / "metrics.json").read_text(encoding="utf-8"))
+-            row = recalculate(case_id, latest[case_id], history, baseline, metrics, pre, tail)
++            row = recalculate(case_id, latest[case_id], history, baseline, metrics, pre, tail,
++                              consecutive_required=consecutive_required)
+         except (OSError, ValueError, KeyError, TypeError) as exc:
+             row = {"case_id": case_id, "a_temporal_ok": False, "c_senal_ok": False,
+                    "separacion_s": None, "solape_maximo_s": None, "metricas_fuera_de_banda": ["sin_datos"]}
+@@ -177,10 +193,14 @@
+     parser.add_argument("--private-dir", required=True, help="carpeta privada que contiene <case_id>/limpieza.json")
+     parser.add_argument("--pre-seconds", type=int, default=300)
+     parser.add_argument("--tail-seconds", type=int, default=120)
++    parser.add_argument("--consecutive-required", type=int, default=DEFAULT_CONSECUTIVE_REQUIRED,
++                        help="lecturas finales PRE dentro de banda (default: igual al runner, %(default)s)")
+     parser.add_argument("--report-dir", help="default: carpeta del truth log (privada)")
+     args = parser.parse_args(argv)
++    if args.consecutive_required < 1:
++        parser.error("--consecutive-required debe ser positivo")
+     report = verify(args.export_dir, args.truth_log, args.state, args.baseline, args.private_dir,
+-                    args.pre_seconds, args.tail_seconds)
++                    args.pre_seconds, args.tail_seconds, consecutive_required=args.consecutive_required)
+     out = Path(args.report_dir or Path(args.truth_log).parent)
+     out.mkdir(parents=True, exist_ok=True)
+     (out / "informe_limpieza_v2.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

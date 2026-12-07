@@ -1,0 +1,53 @@
+{
+  "phamquiluan/baro": {
+    "commit": "e35f4ec1095e5cac891d52de9ad18a5b32a37ec8",
+    "truncated": false,
+    "candidates": []
+  },
+  "phamquiluan/microservices-demo": {
+    "commit": "1f79e6cbbf4541518fa0820fcc740bcb6ed1365e",
+    "truncated": false,
+    "candidates": [
+      "helm-chart/templates/opentelemetry-collector.yaml",
+      "kustomize/components/google-cloud-operations/collector-model.png",
+      "kustomize/components/google-cloud-operations/otel-collector.yaml"
+    ]
+  },
+  "phamquiluan/sock-shop": {
+    "commit": "44d4bf3b2c3704aa807609c5feee5f47d276e2df",
+    "truncated": false,
+    "candidates": [
+      "deploy/docker-compose/docker-compose.monitoring.yml",
+      "deploy/docker-compose/grafana/import.sh",
+      "deploy/docker-compose/grafana/prometheus-datasource.json",
+      "deploy/docker-compose/grafana/prometheus-node-exporter-dashboard.json",
+      "deploy/docker-compose/grafana/sock-shop-performance-dashboard.json",
+      "deploy/docker-compose/prometheus.yml",
+      "deploy/kubernetes/autoscaling/grafana-deployment.yaml",
+      "deploy/kubernetes/autoscaling/grafana-service.yaml",
+      "deploy/kubernetes/manifests-monitoring/00-monitoring-ns.yaml",
+      "deploy/kubernetes/manifests-monitoring/01-prometheus-sa.yaml",
+      "deploy/kubernetes/manifests-monitoring/02-prometheus-cr.yaml",
+      "deploy/kubernetes/manifests-monitoring/03-prometheus-crb.yaml",
+      "deploy/kubernetes/manifests-monitoring/04-prometheus-configmap.yaml",
+      "deploy/kubernetes/manifests-monitoring/05-prometheus-alertrules.yaml",
+      "deploy/kubernetes/manifests-monitoring/06-prometheus-dep.yaml",
+      "deploy/kubernetes/manifests-monitoring/07-prometheus-svc.yaml",
+      "deploy/kubernetes/manifests-monitoring/08-prometheus-exporter-disk-usage-ds.yaml",
+      "deploy/kubernetes/manifests-monitoring/10-kube-state-sa.yaml",
+      "deploy/kubernetes/manifests-monitoring/11-kube-state-cr.yaml",
+      "deploy/kubernetes/manifests-monitoring/12-kube-state-crb.yaml",
+      "deploy/kubernetes/manifests-monitoring/13-kube-state-dep.yaml",
+      "deploy/kubernetes/manifests-monitoring/14-kube-state-svc.yaml",
+      "deploy/kubernetes/manifests-monitoring/20-grafana-configmap.yaml",
+      "deploy/kubernetes/manifests-monitoring/21-grafana-dep.yaml",
+      "deploy/kubernetes/manifests-monitoring/22-grafana-svc.yaml",
+      "deploy/kubernetes/manifests-monitoring/23-grafana-import-dash-batch.yaml",
+      "deploy/kubernetes/manifests-monitoring/24-prometheus-node-exporter-sa.yaml",
+      "deploy/kubernetes/manifests-monitoring/25-prometheus-node-exporter-daemonset.yaml",
+      "deploy/kubernetes/manifests-monitoring/26-prometheus-node-exporter-svc.yaml",
+      "deploy/kubernetes/manifests-monitoring/README.md",
+      "graphs/prometheus.dashboard.py"
+    ]
+  }
+}

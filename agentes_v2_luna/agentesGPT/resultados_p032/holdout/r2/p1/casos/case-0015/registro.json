@@ -1,0 +1,217 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0015-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0015",
+  "case_id": "case-0015",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 400768,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-e7e5498b",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-f80c196a",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-a3437366",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fe9fb061",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-db567f28",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-c905e41a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-d659abb9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-c32b966c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-77cd2fd3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-fe2af9d4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-7d18a885",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-c65fd53a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-4063695c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-d95c4e2b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-73fc6842",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las unidades de métricas y trazas no están certificadas. No hay estado de Kubernetes, límites de recursos ni métricas por pod para confirmar saturación, OOMKilled o reinicios.",
+        "Las duraciones de llamadas sin perspectiva servidor no permiten separar servicio destino y red. Las plantillas de logs no incluyen ejemplos ni marcas de tiempo por línea.",
+        "Frontend y paymentservice tienen señales propias compatibles con anomalías, pero son mucho más débiles que el cambio combinado de recursos y duración observado en checkoutservice."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato más respaldado: su CPU y memoria propias cambian marcadamente con workload casi estable, y la duración de PlaceOrder aumenta también en la perspectiva servidor. Esto localiza una parte importante de la demora dentro de checkoutservice; la perspectiva cliente y los errores del llamador son compatibles con propagación. Los datos no determinan el mecanismo.",
+          "confidence": 0.91,
+          "evidence_ids": [
+            "EV-e7e5498b",
+            "EV-f80c196a",
+            "EV-a3437366",
+            "EV-fe9fb061",
+            "EV-db567f28",
+            "EV-c905e41a"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: frontend registra errores nuevos y un aumento moderado de latencia propia. Sin embargo, esos errores pueden ser síntomas de la demora localizada en checkoutservice, y los registros no identifican la operación que falló.",
+          "confidence": 0.34,
+          "evidence_ids": [
+            "EV-77cd2fd3",
+            "EV-fe2af9d4",
+            "EV-7d18a885"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        },
+        {
+          "causal_explanation": "Alternativa débil: aumentan moderadamente las latencias propias de paymentservice con workload similar. En Charge, la gran subida de latencia cliente contrasta con un aumento pequeño en la perspectiva servidor de paymentservice, lo que reduce el sustento para ubicar allí el origen principal.",
+          "confidence": 0.23,
+          "evidence_ids": [
+            "EV-c65fd53a",
+            "EV-4063695c",
+            "EV-d95c4e2b",
+            "EV-73fc6842",
+            "EV-d659abb9",
+            "EV-c32b966c"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 577886,
+    "output_tokens": 14469,
+    "ranking": [
+      "checkoutservice",
+      "frontend",
+      "paymentservice"
+    ],
+    "seconds": 374.691792,
+    "status": "diagnosed",
+    "tool_calls": 107,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

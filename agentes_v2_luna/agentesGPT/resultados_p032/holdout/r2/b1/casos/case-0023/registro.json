@@ -1,0 +1,144 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0023-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0023",
+  "case_id": "case-0023",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 209024,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-64204ed4",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-2cfbc2c1",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-93cbd9cc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-97ffa880",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-fd5af483",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-6f3cf4ed",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-b9c64d05",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-fd6fc440",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La memoria de currencyservice aumenta junto con su latencia propia y CPU mientras su workload disminuye; esto apoya memory como hipótesis principal, pero las unidades son no certificadas y no hay límites de memoria para demostrar presión.",
+        "Las spans cliente hacia currencyservice se alargan, pero las spans servidor de currencyservice se mantienen breves. Esto deja abierta demora de red, cola o espera previa; las métricas disponibles no permiten distinguir esos mecanismos.",
+        "No hay estado de Kubernetes para confirmar OOMKilled o CrashLoopBackOff. Los logs están agrupados por plantilla y no incluyen severidad ni líneas de ejemplo."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "currencyservice es el candidato principal: el aumento propio de memoria coincide con el aumento marcado de latencia y CPU, pese a la caída del workload. Las llamadas cliente se alargan mientras la duración medida dentro del servicio permanece breve, así que la demora observada puede incluir espera o cola; memory es una hipótesis compatible, no un mecanismo demostrado.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-64204ed4",
+            "EV-2cfbc2c1",
+            "EV-93cbd9cc",
+            "EV-97ffa880",
+            "EV-fd5af483",
+            "EV-6f3cf4ed"
+          ],
+          "failure_type": "memory",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "checkoutservice muestra mayor duración en PlaceOrder y su latencia propia aumenta, pero CPU, memoria y workload no muestran un cambio equivalente. La demora de llamadas a currencyservice puede propagarse a checkoutservice, por lo que sus señales no lo establecen como origen independiente.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-b9c64d05",
+            "EV-fd5af483",
+            "EV-6f3cf4ed"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "frontendservice registra mayor duración cliente al llamar a checkoutservice. Esto encaja con propagación de la lentitud observada en checkoutservice y no distingue una causa propia del frontendservice.",
+          "confidence": 0.1,
+          "evidence_ids": [
+            "EV-fd6fc440",
+            "EV-b9c64d05"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 271514,
+    "output_tokens": 5356,
+    "ranking": [
+      "currencyservice",
+      "checkoutservice",
+      "frontendservice"
+    ],
+    "seconds": 111.0,
+    "status": "diagnosed",
+    "tool_calls": 37,
+    "top1": "currencyservice",
+    "top1_type": "memory",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

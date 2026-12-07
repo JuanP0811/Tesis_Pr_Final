@@ -1,0 +1,356 @@
+## verdad_resumen
+
+gt_type                cpu  crashloop  delay  loss  memory  oom  All
+gt_service                                                          
+checkoutservice          2          3      2     2       2    0   11
+currencyservice          2          0      2     2       0    3    9
+productcatalogservice    2          1      2     2       2    0    9
+All                      6          4      6     6       4    3   29
+
+## rollout_vs_tipo
+
+gt_type       cpu  crashloop  delay  loss  memory  oom  All
+row_0                                                      
+resto           6          0      6     6       4    0   22
+rollout (R1)    0          4      0     0       0    3    7
+All             6          4      6     6       4    3   29
+
+## estados
+
+state       accepted  quality_failure
+method rep                           
+b1     1          26                3
+       2          27                2
+p1_032 1          24                5
+       2          26                3
+p1_v4  1          26                3
+       2          28                1
+
+## intentos_extra
+
+    method  rep       case  attempts            state
+264  p1_v4    1  case-2017         2  quality_failure
+288  p1_v4    1  case-2029         2         accepted
+
+## P1_diferencias
+
+             estrato   métrica      a         b  media a  media b  dif a-b  IC95 bajo  IC95 alto
+0         todos (29)      top1     B1  P1 0.3.2    0.879    0.845    0.034     -0.069      0.138
+1         todos (29)      top1     B1     P1 v4    0.879    0.828    0.052     -0.086      0.190
+2         todos (29)      top1  P1 v4  P1 0.3.2    0.828    0.845   -0.017     -0.155      0.121
+3         todos (29)      top3     B1  P1 0.3.2    0.879    0.862    0.017     -0.086      0.121
+4         todos (29)      top3     B1     P1 v4    0.879    0.931   -0.052     -0.155      0.052
+5         todos (29)      top3  P1 v4  P1 0.3.2    0.931    0.862    0.069     -0.034      0.190
+6         todos (29)        rr     B1  P1 0.3.2    0.879    0.851    0.029     -0.075      0.138
+7         todos (29)        rr     B1     P1 v4    0.879    0.876    0.003     -0.109      0.115
+8         todos (29)        rr  P1 v4  P1 0.3.2    0.876    0.851    0.026     -0.092      0.147
+9         todos (29)  raw_top1     B1  P1 0.3.2    0.966    0.983   -0.017     -0.052      0.000
+10        todos (29)  raw_top1     B1     P1 v4    0.966    0.897    0.069     -0.017      0.172
+11        todos (29)  raw_top1  P1 v4  P1 0.3.2    0.897    0.983   -0.086     -0.190      0.000
+12        todos (29)  accepted     B1  P1 0.3.2    0.914    0.862    0.052     -0.052      0.155
+13        todos (29)  accepted     B1     P1 v4    0.914    0.931   -0.017     -0.103      0.069
+14        todos (29)  accepted  P1 v4  P1 0.3.2    0.931    0.862    0.069     -0.034      0.190
+15  sin rollout (22)      top1     B1  P1 0.3.2    0.841    0.818    0.023     -0.114      0.159
+16  sin rollout (22)      top1     B1     P1 v4    0.841    0.795    0.045     -0.136      0.227
+17  sin rollout (22)      top1  P1 v4  P1 0.3.2    0.795    0.818   -0.023     -0.205      0.159
+18  sin rollout (22)      top3     B1  P1 0.3.2    0.841    0.841    0.000     -0.136      0.136
+19  sin rollout (22)      top3     B1     P1 v4    0.841    0.932   -0.091     -0.205      0.023
+20  sin rollout (22)      top3  P1 v4  P1 0.3.2    0.932    0.841    0.091     -0.045      0.227
+21  sin rollout (22)        rr     B1  P1 0.3.2    0.841    0.826    0.015     -0.121      0.152
+22  sin rollout (22)        rr     B1     P1 v4    0.841    0.860   -0.019     -0.159      0.121
+23  sin rollout (22)        rr  P1 v4  P1 0.3.2    0.860    0.826    0.034     -0.102      0.186
+24  sin rollout (22)  raw_top1     B1  P1 0.3.2    0.955    0.977   -0.023     -0.068      0.000
+25  sin rollout (22)  raw_top1     B1     P1 v4    0.955    0.864    0.091     -0.023      0.250
+26  sin rollout (22)  raw_top1  P1 v4  P1 0.3.2    0.864    0.977   -0.114     -0.250      0.000
+27  sin rollout (22)  accepted     B1  P1 0.3.2    0.886    0.841    0.045     -0.068      0.159
+28  sin rollout (22)  accepted     B1     P1 v4    0.886    0.932   -0.045     -0.159      0.068
+29  sin rollout (22)  accepted  P1 v4  P1 0.3.2    0.932    0.841    0.091     -0.045      0.227
+30       rollout (7)      top1     B1  P1 0.3.2    1.000    0.929    0.071      0.000      0.214
+31       rollout (7)      top1     B1     P1 v4    1.000    0.929    0.071      0.000      0.214
+32       rollout (7)      top1  P1 v4  P1 0.3.2    0.929    0.929    0.000     -0.214      0.214
+33       rollout (7)      top3     B1  P1 0.3.2    1.000    0.929    0.071      0.000      0.214
+34       rollout (7)      top3     B1     P1 v4    1.000    0.929    0.071      0.000      0.214
+35       rollout (7)      top3  P1 v4  P1 0.3.2    0.929    0.929    0.000     -0.214      0.214
+36       rollout (7)        rr     B1  P1 0.3.2    1.000    0.929    0.071      0.000      0.214
+37       rollout (7)        rr     B1     P1 v4    1.000    0.929    0.071      0.000      0.214
+38       rollout (7)        rr  P1 v4  P1 0.3.2    0.929    0.929    0.000     -0.214      0.214
+39       rollout (7)  raw_top1     B1  P1 0.3.2    1.000    1.000    0.000      0.000      0.000
+40       rollout (7)  raw_top1     B1     P1 v4    1.000    1.000    0.000      0.000      0.000
+41       rollout (7)  raw_top1  P1 v4  P1 0.3.2    1.000    1.000    0.000      0.000      0.000
+42       rollout (7)  accepted     B1  P1 0.3.2    1.000    0.929    0.071      0.000      0.214
+43       rollout (7)  accepted     B1     P1 v4    1.000    0.929    0.071      0.000      0.214
+44       rollout (7)  accepted  P1 v4  P1 0.3.2    0.929    0.929    0.000     -0.214      0.214
+
+## P1_global
+
+method      b1  p1_032  p1_v4
+top1     0.879   0.845  0.828
+top3     0.879   0.862  0.931
+rr       0.879   0.851  0.876
+raw_top1 0.966   0.983  0.897
+accepted 0.914   0.862  0.931
+
+## P1_top1_por_rep
+
+method    b1  p1_032  p1_v4
+rep                        
+1      0.862   0.828  0.759
+2      0.897   0.862  0.897
+
+## P1_global sin rollout (22)
+
+method      b1  p1_032  p1_v4
+top1     0.841   0.818  0.795
+top3     0.841   0.841  0.932
+rr       0.841   0.826  0.860
+raw_top1 0.955   0.977  0.864
+accepted 0.886   0.841  0.932
+
+## P1_global rollout (7)
+
+method      b1  p1_032  p1_v4
+top1     1.000   0.929  0.929
+top3     1.000   0.929  0.929
+rr       1.000   0.929  0.929
+raw_top1 1.000   1.000  1.000
+accepted 1.000   0.929  0.929
+
+## P1_aciertos_por_caso_de_2
+
+           b1  p1_032  p1_v4             gt_service    gt_type  rollout
+case                                                                   
+case-2001   2       1      2        checkoutservice        cpu    False
+case-2002   2       2      2        currencyservice        oom     True
+case-2003   2       1      0        currencyservice        cpu    False
+case-2004   2       2      2        currencyservice        oom     True
+case-2005   2       1      1  productcatalogservice        cpu    False
+case-2006   2       2      1  productcatalogservice        cpu    False
+case-2007   2       2      2        checkoutservice     memory    False
+case-2008   1       2      2        checkoutservice     memory    False
+case-2009   2       2      2        checkoutservice  crashloop     True
+case-2010   2       2      0  productcatalogservice     memory    False
+case-2011   2       2      1  productcatalogservice  crashloop     True
+case-2012   2       2      2        checkoutservice        cpu    False
+case-2013   2       2      2        checkoutservice  crashloop     True
+case-2014   2       1      2        checkoutservice  crashloop     True
+case-2015   1       1      1  productcatalogservice     memory    False
+case-2016   2       2      2        currencyservice        oom     True
+case-2017   1       2      1        currencyservice        cpu    False
+case-2018   2       2      2        checkoutservice       loss    False
+case-2019   2       2      2  productcatalogservice      delay    False
+case-2020   1       2      2        currencyservice      delay    False
+case-2021   2       1      2        currencyservice       loss    False
+case-2022   2       2      1        currencyservice       loss    False
+case-2023   1       1      2        checkoutservice       loss    False
+case-2024   2       2      2  productcatalogservice       loss    False
+case-2025   2       2      2        currencyservice      delay    False
+case-2026   2       2      2  productcatalogservice      delay    False
+case-2027   2       2      2        checkoutservice      delay    False
+case-2028   1       0      2        checkoutservice      delay    False
+case-2029   1       2      2  productcatalogservice       loss    False
+
+## P1_estabilidad
+
+     b1  p1_032  p1_v4
+0/2   0       1      2
+1/2   7       7      6
+2/2  22      21     21
+
+## P1_por_servicio
+
+                       top1               top3             
+method                   b1 p1_032 p1_v4    b1 p1_032 p1_v4
+gt_service                                                 
+checkoutservice       0.864  0.773 1.000 0.864  0.773 1.000
+currencyservice       0.889  0.889 0.778 0.889  0.889 0.944
+productcatalogservice 0.889  0.889 0.667 0.889  0.944 0.833
+
+## P1_por_tipo
+
+           top1               top3             
+method       b1 p1_032 p1_v4    b1 p1_032 p1_v4
+gt_type                                        
+cpu       0.917  0.750 0.583 0.917  0.750 0.750
+crashloop 1.000  0.875 0.875 1.000  0.875 0.875
+delay     0.833  0.833 1.000 0.833  0.833 1.000
+loss      0.833  0.833 0.917 0.833  0.833 1.000
+memory    0.750  0.875 0.625 0.750  1.000 1.000
+oom       1.000  1.000 1.000 1.000  1.000 1.000
+
+## confusion_b1
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice
+gt_service                                                                                 
+checkoutservice                  2               19                0                      0
+currencyservice                  2                0               16                      0
+productcatalogservice            1                0                0                     16
+
+## confusion_p1_032
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice  shippingservice
+gt_service                                                                                                  
+checkoutservice                  5               17                0                      0                0
+currencyservice                  2                0               16                      0                0
+productcatalogservice            1                0                0                     16                1
+
+## confusion_p1_v4
+
+pred                   (rechazado)  checkoutservice  currencyservice  frontend  productcatalogservice
+gt_service                                                                                           
+checkoutservice                  0               22                0         0                      0
+currencyservice                  1                0               14         3                      0
+productcatalogservice            3                2                0         1                     12
+
+## evidencia
+
+                              B1  P1 0.3.2  P1 v4
+aceptadas                 53.000    50.000 54.000
+cita la verdad (todas)     0.962     0.980  0.963
+cita la verdad (aciertos)  1.000     1.000  1.000
+pertinencia en aciertos    0.922     0.936  0.874
+precisión de evidencia     0.922     0.917  0.811
+interpretación directa     0.846     0.904  0.913
+citas promedio             4.453     5.280  5.204
+
+## tipo_de_falla
+
+method                             b1  p1_032  p1_v4
+corridas                           58      58     58
+tipo emitido (≠unknown)            37      23     19
+tipo correcto                      33      23     18
+tipo correcto | servicio correcto  33      23     18
+aciertos de servicio               51      49     48
+
+## sensibilidad_primer_intento_v4
+
+                top1  top3  accepted
+último intento 0.828 0.931     0.931
+primer intento 0.845 0.948     0.948
+
+## trabajos_con_reintento
+
+     rep       case    which              state   top1
+265    1  case-2017  primero  accepted_degraded   True
+264    1  case-2017   ultimo    quality_failure  False
+289    1  case-2029  primero  accepted_degraded   True
+288    1  case-2029   ultimo           accepted   True
+
+## P2_transicion
+
+                 ronda 0 → final  ronda 0 → control
+acierto→acierto               42                 47
+acierto→error                  6                  1
+error→acierto                  0                  0
+error→error                    0                  0
+efecto neto                   -6                 -1
+n                             48                 48
+
+## P2_uso
+
+                       valor
+corridas v4 aceptadas 54.000
+con consultas         48.000
+consultas por corrida  1.667
+controles             48.000
+
+## P2_top1_ronda0_final_control
+
+                         Top-1
+ronda 0 (aceptadas)      1.000
+final (aceptadas)        0.889
+ronda 0 (con consultas)  1.000
+final (con consultas)    0.875
+control (con consultas)  0.979
+
+## P2_destinos_veredictos
+
+veredicto  ambas  apoya_a  apoya_b  ninguna  no_observable  All
+para                                                           
+k8s            0       14        0        0              0   14
+logs           2        2        0        3              1    8
+metrics        2       17        1        3              0   23
+traces         2       11        8        1             23   45
+All            6       44        9        7             24   90
+
+## P2_fiabilidad
+
+                                            k8s  logs  metrics  traces  todos
+preguntas con la verdad en una hipótesis 14.000 8.000   22.000  43.000 87.000
+veredictos A/B                           14.000 2.000   17.000  18.000 51.000
+apoya la verdad                          14.000 2.000   17.000  10.000 43.000
+apoya la falsa                            0.000 0.000    0.000   8.000  8.000
+ambas/ninguna/no_observable               0.000 6.000    5.000  25.000 36.000
+fiabilidad (sobre A/B)                    1.000 1.000    1.000   0.556  0.843
+
+## P2_seguimiento
+
+                           valor
+veredictos A/B            53.000
+Top-1 siguiente = apoyado 48.000
+seguimiento                0.906
+
+## costo_mediana_aceptadas
+
+method                b1     p1_032       p1_v4
+input_tokens  225983.000 850035.000 1657534.500
+output_tokens   3803.000  17258.500   28102.000
+tool_calls        50.000    122.000     164.500
+seconds           82.203    452.093     744.731
+
+## costo_total
+
+method                  b1       p1_032        p1_v4
+input_tokens  13280499.000 42751700.000 91215136.000
+output_tokens   207387.000   878087.000  1516897.000
+seconds           4518.959    22611.239    39358.426
+
+## senal_resumen
+
+señal_metricas False       True      All
+señal_trazas   False True False True    
+tipo                                    
+cpu                0    0     1    5   6
+crashloop          0    0     0    4   4
+delay              0    6     0    0   6
+loss               1    5     0    0   6
+memory             0    0     4    0   4
+oom                0    0     0    3   3
+All                1   11     5   12  29
+
+## senal_casos_sin_ninguna
+
+                  servicio  tipo  cpu_post/pre  mem_post/pre  p50_max_post/pre trazas_llamadas_pre/post
+case                                                                                                   
+case-2021  currencyservice  loss         0.984         1.051             1.483                4902/4556
+
+## señal_vs_acierto
+
+method          b1  p1_032  p1_v4
+señal_alguna                     
+False        1.000   0.500  1.000
+True         0.875   0.857  0.821
+
+## R2_eventos_unhealthy_vs_verdad
+
+                 evento_servicio                 verdad  coincide
+case                                                             
+case-2002        currencyservice        currencyservice      True
+case-2004        currencyservice        currencyservice      True
+case-2009        checkoutservice        checkoutservice      True
+case-2011  productcatalogservice  productcatalogservice      True
+case-2013        checkoutservice        checkoutservice      True
+case-2014        checkoutservice        checkoutservice      True
+case-2016        currencyservice        currencyservice      True
+case-2018        checkoutservice        checkoutservice      True
+case-2019  productcatalogservice  productcatalogservice      True
+case-2020        currencyservice        currencyservice      True
+case-2021        currencyservice        currencyservice      True
+case-2022        currencyservice        currencyservice      True
+case-2023        checkoutservice        checkoutservice      True
+case-2024  productcatalogservice  productcatalogservice      True
+case-2025        currencyservice        currencyservice      True
+case-2026  productcatalogservice  productcatalogservice      True
+case-2027        checkoutservice        checkoutservice      True
+case-2028        checkoutservice        checkoutservice      True
+case-2029  productcatalogservice  productcatalogservice      True
+

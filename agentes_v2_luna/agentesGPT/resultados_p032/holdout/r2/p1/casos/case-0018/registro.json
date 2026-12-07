@@ -1,0 +1,162 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r2\\runs\\p1-case-0018-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0018",
+  "case_id": "case-0018",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 495488,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e49830a9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-2b9b0c60",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-9ad5da60",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-cfa806ca",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-399f6a55",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-8b785194",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-01d1f098",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-db56bb7d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6d54ccc1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-5ad3dad4",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las unidades de las métricas y trazas no están certificadas. La subida de CPU de checkoutservice no demuestra saturación; faltan métricas por pod y estado de Kubernetes para verificar CPU, memoria, OOMKilled o reinicios.",
+        "Las llamadas salientes de checkoutservice se alargaron hacia varios destinos. Las perspectivas cliente incluyen espera, destino y red, así que no identifican por sí solas una causa de red. Los spans servidor disponibles para currencyservice y productcatalogservice apenas cambiaron; cartservice y shippingservice no tienen spans servidor para estas llamadas.",
+        "Las métricas agregadas de emailservice y paymentservice también aumentaron, pero no separan demora local de propagación. Sus spans servidor para las llamadas de checkout cambiaron poco; por eso se mantienen como alternativas de menor sustento."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La duración servidor de PlaceOrder dentro de checkoutservice aumentó marcadamente entre PRE y POST. También aumentó su CPU, aunque ese cambio no demuestra saturación. Las llamadas cliente a varios destinos se alargaron a la vez, mientras las duraciones servidor de destinos instrumentados se mantuvieron casi estables; checkoutservice es el servicio con mayor sustento como origen del impacto, aunque la espera en dependencias o la red todavía pueden contribuir.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-e49830a9",
+            "EV-2b9b0c60",
+            "EV-9ad5da60",
+            "EV-cfa806ca",
+            "EV-399f6a55"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La latencia-90 propia de shippingservice subió mucho con workload casi estable y CPU ligeramente menor. Las llamadas de checkout a ShippingService también se alargaron, pero son operaciones sin span servidor, por lo que no distinguen demora dentro de shippingservice de espera o red.",
+          "confidence": 0.42,
+          "evidence_ids": [
+            "EV-8b785194",
+            "EV-01d1f098",
+            "EV-db56bb7d"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "La latencia agregada de emailservice aumentó y el span servidor de SendOrderConfirmation subió ligeramente. Ese cambio es pequeño frente al aumento de la duración cliente medido por checkoutservice, así que emailservice es una alternativa posible, con evidencia limitada para localizar allí el origen.",
+          "confidence": 0.3,
+          "evidence_ids": [
+            "EV-6d54ccc1",
+            "EV-5ad3dad4"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 722480,
+    "output_tokens": 19271,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "emailservice"
+    ],
+    "seconds": 472.898988,
+    "status": "diagnosed",
+    "tool_calls": 148,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

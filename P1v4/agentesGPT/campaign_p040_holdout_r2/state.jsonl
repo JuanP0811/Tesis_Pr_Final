@@ -1,0 +1,114 @@
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0029-a1", "job": "b1/case-0029", "time": "2026-12-05T02:11:36.016669+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0029", "time": "2026-12-05T02:13:35.272655+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0029-a1", "job": "p1/case-0029", "time": "2026-12-05T02:13:35.280656+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-0029", "time": "2026-12-05T02:22:29.859631+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0031-a1", "job": "p1/case-0031", "time": "2026-12-05T02:22:29.869360+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0031", "time": "2026-12-05T02:35:11.752255+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0031-a1", "event": "control", "job": "p1/case-0031", "time": "2026-12-05T02:37:33.275029+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0031-a1", "job": "b1/case-0031", "time": "2026-12-05T02:37:33.284819+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0031", "time": "2026-12-05T02:39:45.232574+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0035-a1", "job": "p1/case-0035", "time": "2026-12-05T02:39:45.243887+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0035", "time": "2026-12-05T02:53:24.019257+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0035-a1", "event": "control", "job": "p1/case-0035", "time": "2026-12-05T02:55:34.535540+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0035-a1", "job": "b1/case-0035", "time": "2026-12-05T02:55:34.542542+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0035", "time": "2026-12-05T02:57:30.823073+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0016-a1", "job": "p1/case-0016", "time": "2026-12-05T02:57:30.831704+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-0016", "time": "2026-12-05T03:15:36.655786+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0016-a1", "job": "b1/case-0016", "time": "2026-12-05T03:15:36.668832+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0016", "time": "2026-12-05T03:17:48.752649+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0014-a1", "job": "p1/case-0014", "time": "2026-12-05T03:17:48.765129+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0014", "time": "2026-12-05T03:32:14.508044+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0014-a1", "event": "control", "job": "p1/case-0014", "time": "2026-12-05T03:34:24.434349+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0014-a1", "job": "b1/case-0014", "time": "2026-12-05T03:34:24.445867+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0014", "time": "2026-12-05T03:36:30.186690+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0034-a1", "job": "b1/case-0034", "time": "2026-12-05T03:36:30.199310+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0034", "time": "2026-12-05T03:38:10.591331+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0034-a1", "job": "p1/case-0034", "time": "2026-12-05T03:38:10.608985+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0034", "time": "2026-12-05T03:52:08.048012+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0034-a1", "event": "control", "job": "p1/case-0034", "time": "2026-12-05T03:53:59.208682+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0019-a1", "job": "p1/case-0019", "time": "2026-12-05T03:53:59.218558+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0019", "time": "2026-12-05T04:06:05.701824+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0019-a1", "event": "control", "job": "p1/case-0019", "time": "2026-12-05T04:08:12.276738+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0019-a1", "job": "b1/case-0019", "time": "2026-12-05T04:08:12.292695+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "Codex entregó una salida y el finalizador la rechazó", "event": "finished", "exit_code": 2, "job": "b1/case-0019", "time": "2026-12-05T04:09:30.988556+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0018-a1", "job": "b1/case-0018", "time": "2026-12-05T04:09:30.996153+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0018", "time": "2026-12-05T04:11:49.151373+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0018-a1", "job": "p1/case-0018", "time": "2026-12-05T04:11:49.164231+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-0018", "time": "2026-12-05T04:26:27.374147+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0022-a1", "job": "b1/case-0022", "time": "2026-12-05T04:26:27.388666+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0022", "time": "2026-12-05T04:28:49.476699+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0022-a1", "job": "p1/case-0022", "time": "2026-12-05T04:28:49.489385+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0022", "time": "2026-12-05T04:42:28.000363+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0022-a1", "event": "control", "job": "p1/case-0022", "time": "2026-12-05T04:44:36.483926+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0026-a1", "job": "p1/case-0026", "time": "2026-12-05T04:44:36.494956+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0026", "time": "2026-12-05T04:58:11.784643+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0026-a1", "event": "control", "job": "p1/case-0026", "time": "2026-12-05T05:00:13.906866+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0026-a1", "job": "b1/case-0026", "time": "2026-12-05T05:00:13.922918+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0026", "time": "2026-12-05T05:03:00.111419+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0027-a1", "job": "b1/case-0027", "time": "2026-12-05T05:03:00.119580+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0027", "time": "2026-12-05T05:04:20.548168+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0027-a1", "job": "p1/case-0027", "time": "2026-12-05T05:04:20.562223+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0027", "time": "2026-12-05T05:20:01.720674+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0027-a1", "event": "control", "job": "p1/case-0027", "time": "2026-12-05T05:21:58.516312+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0017-a1", "job": "p1/case-0017", "time": "2026-12-05T05:21:58.526353+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0017", "time": "2026-12-05T05:29:58.485552+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0017-a1", "job": "b1/case-0017", "time": "2026-12-05T05:29:58.495814+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0017", "time": "2026-12-05T05:31:47.983757+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0036-a1", "job": "p1/case-0036", "time": "2026-12-05T05:31:48.005167+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0036", "time": "2026-12-05T05:45:26.974038+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0036-a1", "event": "control", "job": "p1/case-0036", "time": "2026-12-05T05:47:11.275905+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0036-a1", "job": "b1/case-0036", "time": "2026-12-05T05:47:11.295607+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0036", "time": "2026-12-05T05:49:13.950144+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0028-a1", "job": "p1/case-0028", "time": "2026-12-05T05:49:13.959527+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0028", "time": "2026-12-05T06:04:04.127597+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0028-a1", "event": "control", "job": "p1/case-0028", "time": "2026-12-05T06:06:25.337522+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0028-a1", "job": "b1/case-0028", "time": "2026-12-05T06:06:25.348554+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0028", "time": "2026-12-05T06:08:43.676874+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0013-a1", "job": "b1/case-0013", "time": "2026-12-05T06:08:43.686024+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0013", "time": "2026-12-05T06:10:29.390379+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0013-a1", "job": "p1/case-0013", "time": "2026-12-05T06:10:29.399379+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0013", "time": "2026-12-05T06:21:31.271397+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0013-a1", "event": "control", "job": "p1/case-0013", "time": "2026-12-05T06:23:33.359216+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0020-a1", "job": "p1/case-0020", "time": "2026-12-05T06:23:33.374543+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0020", "time": "2026-12-05T06:36:01.847896+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0020-a1", "event": "control", "job": "p1/case-0020", "time": "2026-12-05T06:37:57.607561+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0020-a1", "job": "b1/case-0020", "time": "2026-12-05T06:37:57.615723+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0020", "time": "2026-12-05T06:39:50.397312+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0025-a1", "job": "b1/case-0025", "time": "2026-12-05T06:39:50.407503+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0025", "time": "2026-12-05T06:41:45.918955+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0025-a1", "job": "p1/case-0025", "time": "2026-12-05T06:41:45.926173+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0025", "time": "2026-12-05T06:53:05.295279+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0025-a1", "event": "control", "job": "p1/case-0025", "time": "2026-12-05T06:54:38.778348+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0024-a1", "job": "p1/case-0024", "time": "2026-12-05T06:54:38.785483+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0024", "time": "2026-12-05T07:06:34.444425+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0024-a1", "event": "control", "job": "p1/case-0024", "time": "2026-12-05T07:09:05.056472+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0024-a1", "job": "b1/case-0024", "time": "2026-12-05T07:09:05.064643+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0024", "time": "2026-12-05T07:11:08.876877+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0030-a1", "job": "p1/case-0030", "time": "2026-12-05T07:11:08.885815+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0030", "time": "2026-12-05T07:22:27.054912+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0030-a1", "event": "control", "job": "p1/case-0030", "time": "2026-12-05T07:24:24.797296+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0030-a1", "job": "b1/case-0030", "time": "2026-12-05T07:24:24.808832+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0030", "time": "2026-12-05T07:26:17.529451+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0023-a1", "job": "b1/case-0023", "time": "2026-12-05T07:26:17.542008+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0023", "time": "2026-12-05T07:28:13.446318+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0023-a1", "job": "p1/case-0023", "time": "2026-12-05T07:28:13.455190+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0023", "time": "2026-12-05T07:37:56.995186+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0023-a1", "event": "control", "job": "p1/case-0023", "time": "2026-12-05T07:40:21.235703+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0033-a1", "job": "p1/case-0033", "time": "2026-12-05T07:40:21.243904+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0033", "time": "2026-12-05T07:52:30.095421+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0033-a1", "event": "control", "job": "p1/case-0033", "time": "2026-12-05T07:54:59.147041+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0033-a1", "job": "b1/case-0033", "time": "2026-12-05T07:54:59.155843+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0033", "time": "2026-12-05T07:57:09.182749+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0021-a1", "job": "p1/case-0021", "time": "2026-12-05T07:57:09.194382+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-0021", "time": "2026-12-05T08:09:15.301805+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0021-a1", "job": "b1/case-0021", "time": "2026-12-05T08:09:15.314157+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0021", "time": "2026-12-05T08:10:22.539779+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0015-a1", "job": "p1/case-0015", "time": "2026-12-05T08:10:22.550146+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-0015", "time": "2026-12-05T08:19:45.278078+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0015-a1", "job": "b1/case-0015", "time": "2026-12-05T08:19:45.286282+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0015", "time": "2026-12-05T08:20:51.305634+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\b1-case-0032-a1", "job": "b1/case-0032", "time": "2026-12-05T08:20:51.313823+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-0032", "time": "2026-12-05T08:22:35.794198+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p040_holdout_r2\\runs\\p1-case-0032-a1", "job": "p1/case-0032", "time": "2026-12-05T08:22:35.801219+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-0032", "time": "2026-12-05T08:35:12.584295+00:00"}
+{"attempt": 1, "control_exit_code": 0, "control_folder": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r2\\control\\p1-case-0032-a1", "event": "control", "job": "p1/case-0032", "time": "2026-12-05T08:37:05.516331+00:00"}

@@ -1,0 +1,24 @@
+reinicios: caso | servicio restart_count, delta restarts_total en ventana, fin del último estado respecto de inicio PRE (s) | pod creado en ventana
+case-2002 | currencyserv 5 series [(0, 0), (1, 5)] último fin 496 | nuevo
+case-2004 | currencyserv 5 series [(0, 0), (1, 5)] último fin 503 | nuevo
+case-2007 | emailservice 1 series [(1, 1)] último fin -3336 
+case-2008 | emailservice 1 series [(1, 1)] último fin -4139 
+case-2009 | checkoutserv 6 series [(0, 0), (0, 5)] último fin 640 | nuevo
+case-2011 | productcatal 6 series [(0, 5), (0, 0)] último fin 625 | nuevo
+case-2013 | checkoutserv 6 series [(0, 5), (0, 0)] último fin 631 | nuevo
+case-2014 | checkoutserv 6 series [(1, 5), (0, 0)] último fin 620 | nuevo
+case-2016 | currencyserv 5 series [(0, 0), (0, 5)] último fin 496 | nuevo
+case-2018 | emailservice 1 series [(1, 1)] último fin -6236 
+case-2019 | emailservice 1 series [(1, 1)] último fin -7036 
+case-2022 | emailservice 1 series [(1, 1)] último fin -46792 
+case-2024 | emailservice 1 series [(1, 1)] último fin -10391 
+case-2025 | emailservice 1 series [(1, 1)] último fin -11611 
+case-2026 | emailservice 1 series [(1, 1)] último fin -47600 
+eventos de rollout respecto de t_inject (s):
+case-2002 [('Scaling', 'curren', -6, 0), ('Killing', 'curren', -6, -6), ('Success', 'curren', 0, 0)]
+case-2004 [('Scaling', 'curren', -1762, 0), ('Killing', 'curren', -6, -6), ('Success', 'curren', 0, 0), ('Killing', 'curren', 201, 201)]
+case-2009 [('Scaling', 'checko', -28980, 0), ('Killing', 'checko', -1, -1), ('Success', 'checko', 0, 0)]
+case-2011 [('Scaling', 'produc', 0, 0), ('Success', 'produc', 0, 0), ('Killing', 'produc', 0, 0)]
+case-2013 [('Scaling', 'checko', -1, 0), ('Killing', 'checko', -1, -1), ('Success', 'checko', 0, 0)]
+case-2014 [('Scaling', 'checko', 0, 0), ('Success', 'checko', 0, 0), ('Killing', 'checko', 0, 0)]
+case-2016 [('Scaling', 'curren', -5, 0), ('Killing', 'curren', -5, -5), ('Success', 'curren', 0, 0)]

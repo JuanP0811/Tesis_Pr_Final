@@ -1,0 +1,215 @@
+{
+  "window": {
+    "start": "2000-01-01T00:20:00Z",
+    "t_inject": "2000-01-01T00:25:00Z",
+    "end": "2000-01-01T00:30:00Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "services": {
+    "checkoutservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-checkout-a"
+            },
+            "points": [
+              [
+                946685999,
+                999
+              ],
+              [
+                946686000,
+                1
+              ],
+              [
+                946686300,
+                999
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "pod": "synthetic-checkout-b"
+            },
+            "points": [
+              [
+                946686150,
+                1.05
+              ],
+              [
+                946686270,
+                1
+              ],
+              [
+                946686600,
+                999
+              ]
+            ]
+          }
+        ],
+        "memory_working_set_bytes": [
+          {
+            "labels": {
+              "pod": "synthetic-checkout-a"
+            },
+            "points": [
+              [
+                946686000,
+                100
+              ],
+              [
+                946686150,
+                105
+              ],
+              [
+                946686270,
+                100
+              ],
+              [
+                946686300,
+                9999
+              ],
+              [
+                946686600,
+                9999
+              ]
+            ]
+          }
+        ],
+        "restarts_total": [
+          {
+            "labels": {},
+            "points": [
+              [
+                946686000,
+                999
+              ]
+            ]
+          }
+        ],
+        "container_ready": [
+          {
+            "labels": {},
+            "points": [
+              [
+                946686000,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "productcatalogservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-product"
+            },
+            "points": [
+              [
+                946686000,
+                1
+              ],
+              [
+                946686150,
+                1.05
+              ],
+              [
+                946686270,
+                1
+              ],
+              [
+                946686300,
+                999
+              ]
+            ]
+          }
+        ],
+        "memory_working_set_bytes": [
+          {
+            "labels": {
+              "pod": "synthetic-product"
+            },
+            "points": [
+              [
+                946686000,
+                100
+              ],
+              [
+                946686150,
+                105
+              ],
+              [
+                946686270,
+                100
+              ],
+              [
+                946686300,
+                9999
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "currencyservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-currency"
+            },
+            "points": [
+              [
+                946686000,
+                1
+              ],
+              [
+                946686150,
+                1.05
+              ],
+              [
+                946686270,
+                1
+              ],
+              [
+                946686300,
+                999
+              ]
+            ]
+          }
+        ],
+        "memory_working_set_bytes": [
+          {
+            "labels": {
+              "pod": "synthetic-currency"
+            },
+            "points": [
+              [
+                946686000,
+                1000000000000.0
+              ],
+              [
+                946686150,
+                1000000000000.0
+              ],
+              [
+                946686270,
+                1000000000000.0
+              ],
+              [
+                946686300,
+                1000000000000.0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

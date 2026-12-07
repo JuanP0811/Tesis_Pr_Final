@@ -1,0 +1,116 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r1\\runs\\b1-case-0013-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0013",
+  "case_id": "case-0013",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 151424,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "fault_identification"
+          ],
+          "evidence_id": "EV-c72aac16",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-e208bca2",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization"
+          ],
+          "evidence_id": "EV-db343220",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-5faa6054",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-4fab559d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el candidato con mayor sustento: su CPU media sube de 0.49 a 14.77 mientras su latencia p90 aumenta, y el span servidor de PlaceOrder también se alarga. Esto apunta a un problema propio del servicio y sustenta cpu, aunque las unidades no están certificadas y las métricas no prueban por sí solas saturación.",
+        "emailservice es una alternativa débil: el p90 servidor de envío de correo aumenta, pero sus métricas propias apenas cambian.",
+        "currencyservice es una alternativa aún más débil: aumenta el p90 medido por el llamador, mientras el p90 dentro del servidor cambia poco; no se puede asignar esa demora al servicio ni distinguir red de espera en el llamador.",
+        "Los conteos de solicitudes y spans caen entre ventanas; los spans observados mantienen estado 0. No hay estado de Kubernetes ni límites de recursos para sustentar reinicios, OOMKilled o confirmar saturación."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El gran aumento propio de CPU coincide con mayor latencia en checkoutservice. El span servidor de PlaceOrder también se alarga, lo que localiza la demora dentro del servicio y hace menos probable que sea solo espera en el llamador.",
+          "confidence": 0.91,
+          "evidence_ids": [
+            "EV-c72aac16",
+            "EV-e208bca2",
+            "EV-db343220"
+          ],
+          "failure_type": "cpu",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "El p90 servidor de SendOrderConfirmation aumenta, por lo que emailservice podría contribuir a parte de la demora. Sus métricas propias muestran poco cambio y el aumento es menor que el observado en checkoutservice.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-5faa6054"
+          ],
+          "failure_type": "unknown",
+          "service": "emailservice"
+        },
+        {
+          "causal_explanation": "La duración p90 de la llamada a CurrencyService aumenta desde la perspectiva cliente, pero la duración dentro de currencyservice apenas cambia. Podría haber demora en la red o en el llamador; la evidencia no identifica currencyservice como origen.",
+          "confidence": 0.1,
+          "evidence_ids": [
+            "EV-4fab559d"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 218962,
+    "output_tokens": 4541,
+    "ranking": [
+      "checkoutservice",
+      "emailservice",
+      "currencyservice"
+    ],
+    "seconds": 96.45300000000861,
+    "status": "diagnosed",
+    "tool_calls": 31,
+    "top1": "checkoutservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

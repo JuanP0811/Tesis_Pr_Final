@@ -1,0 +1,125 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-b86e6ec7",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-0b074a47",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-bee5b5b2",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "localization"],
+      "evidence_id": "EV-f3ab504a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-184fb419",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-7d4db2a1",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-6490fdd6",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-ad0fd2cb",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-652d80cf",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-c61cc39e",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice es el candidato con mayor sustento: su memoria media subió marcadamente entre PRE y POST y la llamada PlaceOrder mostró un aumento de latencia, sobre todo en p90. La memoria POST quedó alrededor del 55% del límite y no se midieron reinicios en las ventanas; por tanto, esto no demuestra presión de memoria ni establece ese mecanismo como causa.",
+    "PlaceOrder es una medición de la llamada entre frontend y checkoutservice; los agregados no separan el tiempo de cada extremo ni de la red. Las latencias de dependencias visibles aumentaron menos, pero la instrumentación es parcial y no permite descartar otros factores.",
+    "Los logs del frontend contienen respuestas exitosas de ejemplo, pero no son una distribución comparable de latencia. Las métricas de recursos de frontend y cartservice muestran cambios pequeños en relación con sus límites."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "checkoutservice encabeza el ranking porque coincide un aumento propio considerable de memoria con el aumento de latencia de PlaceOrder. Su CPU media también subió, aunque quedó muy por debajo del límite; los agregados no bastan para atribuir la latencia a memoria, CPU o a otro mecanismo.",
+      "confidence": 0.68,
+      "evidence_ids": ["EV-b86e6ec7", "EV-0b074a47", "EV-bee5b5b2", "EV-f3ab504a", "EV-184fb419"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa por ser el otro extremo de PlaceOrder: la señal de latencia de esa arista no localiza por sí sola el origen. Su aumento de CPU fue pequeño respecto al límite y los ejemplos de respuesta en logs no demuestran un deterioro propio sistemático.",
+      "confidence": 0.2,
+      "evidence_ids": ["EV-f3ab504a", "EV-652d80cf", "EV-c61cc39e"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "cartservice es una alternativa débil porque varias llamadas hacia él tuvieron aumentos modestos de p90 sin errores medidos. Sus métricas muestran un aumento pequeño de CPU y memoria prácticamente estable, sin una señal propia clara de saturación.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-7d4db2a1", "EV-6490fdd6", "EV-ad0fd2cb"],
+      "failure_type": "unknown",
+      "service": "cartservice"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "El aumento propio de memoria es marcado y coincide con el aumento de latencia de PlaceOrder; el uso medio POST sigue bajo el límite y los reinicios medidos permanecen en cero, así que acepto checkoutservice como causa probable sin establecer mecanismo.",
+      "role": "metrics",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "PlaceOrder aumenta en p50 y más en p90, sin errores medidos. La arista es compartida con frontend, pero el aumento propio de memoria de checkoutservice y los incrementos menores de sus dependencias lo hacen el candidato más respaldado.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Varias llamadas a cartservice muestran aumentos modestos de p90 sin errores. La señal justifica mantenerlo como alternativa, aunque sus métricas propias no muestran consumo cercano a los límites.",
+      "role": "traces",
+      "service": "cartservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "Es el otro extremo de la llamada PlaceOrder, por lo que puede contribuir a la latencia observada. Sus métricas de CPU muestran un cambio pequeño respecto al límite y los logs consultados incluyen respuestas exitosas; queda como alternativa débil.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "La terminación con código 137 figura en una fotografía posterior a POST y con motivo genérico Error; no la sitúa en las ventanas ni confirma OOM. Las métricas y logs citados no muestran un cambio propio relevante que la vincule al incidente.",
+      "role": "k8s",
+      "service": "emailservice",
+      "verdict": "rejected"
+    }
+  ],
+  "status": "diagnosed"
+}

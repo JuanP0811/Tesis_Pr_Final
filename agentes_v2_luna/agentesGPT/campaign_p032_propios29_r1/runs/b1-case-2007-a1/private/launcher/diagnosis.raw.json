@@ -1,0 +1,82 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-cea6a966",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-4c31be0e",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-5c99f5e2",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-3d155b96",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-e6acf4c7",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-90261291",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "localization"],
+      "evidence_id": "EV-13017486",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-851251c9",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice muestra un aumento marcado de memoria propia, de unos 11 MB a 74 MB (aproximadamente 8% a 55% del límite), pero no alcanza el límite. Las trazas y los registros no muestran fallos que confirmen que este cambio causó un impacto.",
+    "La mayor latencia observada en llamadas a emailservice es un síntoma de la arista: los agregados no permiten distinguir entre demora del servicio y de la red.",
+    "Para paymentservice, el p90 de la operación observada como raíz aumenta, mientras que la perspectiva cliente checkoutservice→paymentservice mejora; la señal es débil y discordante.",
+    "Las métricas de red no están disponibles y las trazas son agregados por fase, por lo que no se puede establecer el mecanismo causal."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La memoria propia de checkoutservice aumenta sustancialmente entre PRE y POST, mientras que su CPU permanece baja. Es la señal de cambio más marcada en un servicio candidato; la atribución de un fallo de memoria es plausible, pero no hay saturación ni evidencia directa de impacto, por lo que la confianza es moderada.",
+      "confidence": 0.53,
+      "evidence_ids": ["EV-cea6a966", "EV-4c31be0e", "EV-5c99f5e2"],
+      "failure_type": "memory",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "La latencia de checkoutservice→emailservice sube en POST, lo que deja a emailservice como posible origen del síntoma. Sus métricas propias de memoria y CPU cambian poco y no hay errores de traza que confirmen una falla del servicio.",
+      "confidence": 0.22,
+      "evidence_ids": ["EV-3d155b96", "EV-e6acf4c7", "EV-90261291"],
+      "failure_type": "unknown",
+      "service": "emailservice"
+    },
+    {
+      "causal_explanation": "El p90 de Charge en spans raíz dirigidos a paymentservice aumenta, pero la arista cliente checkoutservice→paymentservice muestra una reducción del p90 y cero errores. La evidencia sobre paymentservice como origen es débil.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-13017486", "EV-851251c9"],
+      "failure_type": "unknown",
+      "service": "paymentservice"
+    }
+  ],
+  "status": "diagnosed"
+}

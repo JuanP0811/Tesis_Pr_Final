@@ -1,0 +1,1495 @@
+{
+  "case_id": "case-12345678",
+  "extractor_version": "0.1.0-p71b",
+  "facts": [
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-03f2bc484d68e79fd56e2ed2",
+      "filters": {
+        "join": "same_trace_parent_span_id",
+        "parent_phase": "PRE",
+        "unique_ids_only": true
+      },
+      "limitations": [
+        "not_automatically_rpc_or_causal_dependency"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "observed_parent_child",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "child_owner": "service-b",
+        "parent_owner": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "observed_parent_child",
+          "row_index_examples": [
+            1,
+            3
+          ],
+          "selection_sha256": "8e8f6841378f772c40db2f07e876776d50c481ed7329ebcab75312e3b1fa7807",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "observed_parent_child",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "relation_record_count",
+      "unit": {
+        "native_identity": "parent_child_records",
+        "status": "documented",
+        "unit": "count"
+      },
+      "value": {
+        "child_owner": "service-b",
+        "links": 2,
+        "parent_owner": "service-a",
+        "parent_phase": "PRE",
+        "rpc_client_server_roles_established": false
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-241e738c6c2546c59771ab44",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "8575b44f9caff0afd54a0b1ba504fae6cf0d0dda917e68486402669e2def3a89"
+      },
+      "limitations": [
+        "paired_subset_only",
+        "both_sides_use_same_valid_pair_set"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "paired_server",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "paired_server",
+          "row_index_examples": [
+            5,
+            7
+          ],
+          "selection_sha256": "f472bd81055e1b17c495e5931e02edf1059f9edf450d850abe31a699ffac7807",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "exclusion_scope": "n_null/n_invalid count pairs with a null/invalid duration on either side",
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "own_null_duration_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 9.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 1.0,
+          "p50": 5.0,
+          "p90": 8.2,
+          "p95": 8.6,
+          "p99": 8.92,
+          "std_ddof0": 4.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-2ce8003cfe720b132098a067",
+      "filters": {
+        "join": "same_trace_parent_span_id",
+        "parent_phase": "POST",
+        "unique_ids_only": true
+      },
+      "limitations": [
+        "not_automatically_rpc_or_causal_dependency"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "observed_parent_child",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "child_owner": "service-b",
+        "parent_owner": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "observed_parent_child",
+          "row_index_examples": [
+            5,
+            7
+          ],
+          "selection_sha256": "f472bd81055e1b17c495e5931e02edf1059f9edf450d850abe31a699ffac7807",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "observed_parent_child",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "relation_record_count",
+      "unit": {
+        "native_identity": "parent_child_records",
+        "status": "documented",
+        "unit": "count"
+      },
+      "value": {
+        "child_owner": "service-b",
+        "links": 2,
+        "parent_owner": "service-a",
+        "parent_phase": "POST",
+        "rpc_client_server_roles_established": false
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-4979d1935947ca1d265bd808",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "3284ef847460e435dd312bd7404449effaf6bf530323964d0071a2d044400971"
+      },
+      "limitations": [
+        "paired_subset_only",
+        "both_sides_use_same_valid_pair_set"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "paired_client",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "paired_client",
+          "row_index_examples": [
+            0,
+            2
+          ],
+          "selection_sha256": "c571327cb01ac1de6972713cbf6cc1fc3c2cab8b581ee0bc3fe6d8b56963fd5b",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "exclusion_scope": "n_null/n_invalid count pairs with a null/invalid duration on either side",
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "own_null_duration_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 100.0,
+          "mean": 55.0,
+          "median": 55.0,
+          "min": 10.0,
+          "p50": 55.0,
+          "p90": 91.0,
+          "p95": 95.5,
+          "p99": 99.1,
+          "std_ddof0": 45.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-5369afa55eca39425095fd6e",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "3284ef847460e435dd312bd7404449effaf6bf530323964d0071a2d044400971"
+      },
+      "limitations": [
+        "paired_subset_only",
+        "both_sides_use_same_valid_pair_set"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "paired_server",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "paired_server",
+          "row_index_examples": [
+            1,
+            3
+          ],
+          "selection_sha256": "8e8f6841378f772c40db2f07e876776d50c481ed7329ebcab75312e3b1fa7807",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "exclusion_scope": "n_null/n_invalid count pairs with a null/invalid duration on either side",
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "own_null_duration_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 9.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 1.0,
+          "p50": 5.0,
+          "p90": 8.2,
+          "p95": 8.6,
+          "p99": 8.92,
+          "std_ddof0": 4.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-5a725971996b08ad6437877b",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "8575b44f9caff0afd54a0b1ba504fae6cf0d0dda917e68486402669e2def3a89"
+      },
+      "limitations": [
+        "paired_subset_only",
+        "both_sides_use_same_valid_pair_set"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "paired_client",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "paired_client",
+          "row_index_examples": [
+            4,
+            6
+          ],
+          "selection_sha256": "8525507d3b3dbad0602204154227b284048679c49673e0c0fd3e9833bdb4a9e0",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "exclusion_scope": "n_null/n_invalid count pairs with a null/invalid duration on either side",
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "own_null_duration_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 300.0,
+          "mean": 165.0,
+          "median": 165.0,
+          "min": 30.0,
+          "p50": 165.0,
+          "p90": 273.0,
+          "p95": 286.5,
+          "p99": 297.3,
+          "std_ddof0": 135.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-6042b266396414e1023e1c32",
+      "filters": {
+        "duplicates": "retained_in_captured_totals_excluded_from_pairing",
+        "duration_column": "duration",
+        "duration_unit_group": "ms",
+        "operation": "Call",
+        "owner": "service-a",
+        "purpose": "other_operation",
+        "role": "CLIENT"
+      },
+      "limitations": [
+        "duration_native_if_not_documented",
+        "captured_span_populations_not_all_requests",
+        "no_loss_or_mechanism_inference"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "client_total",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "client_total",
+          "row_index_examples": [
+            4,
+            6
+          ],
+          "selection_sha256": "8525507d3b3dbad0602204154227b284048679c49673e0c0fd3e9833bdb4a9e0",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "duplicate_id_records_retained_in_captured_total": 0,
+        "id_examples": [
+          {
+            "parent_span_id": null,
+            "row_index": 4,
+            "span_id": "post-trace-0-CLIENT",
+            "trace_id": "post-trace-0"
+          },
+          {
+            "parent_span_id": null,
+            "row_index": 6,
+            "span_id": "post-trace-1-CLIENT",
+            "trace_id": "post-trace-1"
+          }
+        ],
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "purpose": "other_operation",
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 300.0,
+          "mean": 165.0,
+          "median": 165.0,
+          "min": 30.0,
+          "p50": 165.0,
+          "p90": 273.0,
+          "p95": 286.5,
+          "p99": 297.3,
+          "std_ddof0": 135.0
+        },
+        "status": {
+          "known_raw_status_values": 2,
+          "missing_raw_status_values": 0,
+          "protocol": "not_declared",
+          "raw_nonzero_records": 2,
+          "raw_status_counts": {
+            "14": 2
+          },
+          "records": 2,
+          "semantic_failure_records": null,
+          "semantic_success_records": null,
+          "semantic_unknown_records": 2
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-6dd1cd6c85a30647cbd55a7a",
+      "filters": {
+        "duplicates": "retained_in_captured_totals_excluded_from_pairing",
+        "duration_column": "duration",
+        "duration_unit_group": "ms",
+        "operation": "Call",
+        "owner": "service-b",
+        "purpose": "other_operation",
+        "role": "SERVER"
+      },
+      "limitations": [
+        "duration_native_if_not_documented",
+        "captured_span_populations_not_all_requests",
+        "no_loss_or_mechanism_inference"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "server_total",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "server_total",
+          "row_index_examples": [
+            5,
+            7
+          ],
+          "selection_sha256": "f472bd81055e1b17c495e5931e02edf1059f9edf450d850abe31a699ffac7807",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "duplicate_id_records_retained_in_captured_total": 0,
+        "id_examples": [
+          {
+            "parent_span_id": "post-trace-0-CLIENT",
+            "row_index": 5,
+            "span_id": "post-trace-0-SERVER",
+            "trace_id": "post-trace-0"
+          },
+          {
+            "parent_span_id": "post-trace-1-CLIENT",
+            "row_index": 7,
+            "span_id": "post-trace-1-SERVER",
+            "trace_id": "post-trace-1"
+          }
+        ],
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "purpose": "other_operation",
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 9.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 1.0,
+          "p50": 5.0,
+          "p90": 8.2,
+          "p95": 8.6,
+          "p99": 8.92,
+          "std_ddof0": 4.0
+        },
+        "status": {
+          "known_raw_status_values": 2,
+          "missing_raw_status_values": 0,
+          "protocol": "not_declared",
+          "raw_nonzero_records": 0,
+          "raw_status_counts": {
+            "0": 2
+          },
+          "records": 2,
+          "semantic_failure_records": null,
+          "semantic_success_records": null,
+          "semantic_unknown_records": 2
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-a6e6a1d766e77d42ce0fa23b",
+      "filters": {
+        "duplicates": "retained_in_captured_totals_excluded_from_pairing",
+        "duration_column": "duration",
+        "duration_unit_group": "ms",
+        "operation": "Call",
+        "owner": "service-a",
+        "purpose": "other_operation",
+        "role": "CLIENT"
+      },
+      "limitations": [
+        "duration_native_if_not_documented",
+        "captured_span_populations_not_all_requests",
+        "no_loss_or_mechanism_inference"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "client_total",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "client_total",
+          "row_index_examples": [
+            0,
+            2
+          ],
+          "selection_sha256": "c571327cb01ac1de6972713cbf6cc1fc3c2cab8b581ee0bc3fe6d8b56963fd5b",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "duplicate_id_records_retained_in_captured_total": 0,
+        "id_examples": [
+          {
+            "parent_span_id": null,
+            "row_index": 0,
+            "span_id": "pre-trace-0-CLIENT",
+            "trace_id": "pre-trace-0"
+          },
+          {
+            "parent_span_id": null,
+            "row_index": 2,
+            "span_id": "pre-trace-1-CLIENT",
+            "trace_id": "pre-trace-1"
+          }
+        ],
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "purpose": "other_operation",
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 100.0,
+          "mean": 55.0,
+          "median": 55.0,
+          "min": 10.0,
+          "p50": 55.0,
+          "p90": 91.0,
+          "p95": 95.5,
+          "p99": 99.1,
+          "std_ddof0": 45.0
+        },
+        "status": {
+          "known_raw_status_values": 2,
+          "missing_raw_status_values": 0,
+          "protocol": "not_declared",
+          "raw_nonzero_records": 0,
+          "raw_status_counts": {
+            "0": 2
+          },
+          "records": 2,
+          "semantic_failure_records": null,
+          "semantic_success_records": null,
+          "semantic_unknown_records": 2
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-a9e7da74640862d9a4886f3d",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "8575b44f9caff0afd54a0b1ba504fae6cf0d0dda917e68486402669e2def3a89"
+      },
+      "limitations": [
+        "not_RTT_or_network_time",
+        "quantile_of_pairwise_differences_not_difference_of_quantiles"
+      ],
+      "operation": "Call",
+      "phase": "POST",
+      "population": "paired_gap",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "POST",
+          "population": "paired_gap",
+          "row_index_examples": [
+            4,
+            6
+          ],
+          "selection_sha256": "8525507d3b3dbad0602204154227b284048679c49673e0c0fd3e9833bdb4a9e0",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "client_minus_server_by_pair",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "negative_gap_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 299.0,
+          "mean": 160.0,
+          "median": 160.0,
+          "min": 21.0,
+          "p50": 160.0,
+          "p90": 271.2,
+          "p95": 285.09999999999997,
+          "p99": 296.21999999999997,
+          "std_ddof0": 139.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": null,
+      "fact_id": "fact-c1560ee14620652236c7f6d4",
+      "filters": {
+        "role_column": "role",
+        "unique_ids_only": true
+      },
+      "limitations": [
+        "unpaired_not_packet_loss",
+        "eligible_known_roles_not_all_spans"
+      ],
+      "operation": null,
+      "phase": "PRE",
+      "population": "known_role_capture",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 4,
+          "n_valid": 4,
+          "phase": "PRE",
+          "population": "known_role_capture",
+          "row_index_examples": [
+            0,
+            1,
+            2
+          ],
+          "selection_sha256": "a1e03200f1f82ad2c1cec8795c271aaecf98f5aa2d151d2229ec5fa0c177cf77",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "pairing_observation_coverage",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "coverage_summary",
+      "unit": {
+        "native_identity": "eligible_known_role_records",
+        "status": "documented",
+        "unit": "fraction_and_count"
+      },
+      "value": {
+        "client_states": {
+          "paired_same_phase": 2
+        },
+        "eligible_clients": 2,
+        "eligible_servers": 2,
+        "paired_fraction": 1.0,
+        "phase": "PRE",
+        "server_states": {
+          "paired_same_phase": 2
+        },
+        "unknown_role_records": 0
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": null,
+      "fact_id": "fact-cba9f9adacb0ede933ed7d23",
+      "filters": {
+        "role_column": "role",
+        "unique_ids_only": true
+      },
+      "limitations": [
+        "unpaired_not_packet_loss",
+        "eligible_known_roles_not_all_spans"
+      ],
+      "operation": null,
+      "phase": "POST",
+      "population": "known_role_capture",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 4,
+          "n_valid": 4,
+          "phase": "POST",
+          "population": "known_role_capture",
+          "row_index_examples": [
+            4,
+            5,
+            6
+          ],
+          "selection_sha256": "97da16b117bfaed900e6a458faa28a3e21d09f979dc32090dcb2278b44788ea7",
+          "window": {
+            "end_exclusive": 1440,
+            "start": 720
+          }
+        }
+      ],
+      "signal": "pairing_observation_coverage",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "coverage_summary",
+      "unit": {
+        "native_identity": "eligible_known_role_records",
+        "status": "documented",
+        "unit": "fraction_and_count"
+      },
+      "value": {
+        "client_states": {
+          "paired_same_phase": 2
+        },
+        "eligible_clients": 2,
+        "eligible_servers": 2,
+        "paired_fraction": 1.0,
+        "phase": "POST",
+        "server_states": {
+          "paired_same_phase": 2
+        },
+        "unknown_role_records": 0
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-a",
+      "fact_id": "fact-d858717783d3f5136e61fb23",
+      "filters": {
+        "callee": "service-b",
+        "caller": "service-a",
+        "duration_excluded_pairs": 0,
+        "identity_pairs": 2,
+        "join": "trace_id_and_server_parent_equals_client_span",
+        "operation": "Call",
+        "paired_valid_duration_population_sha256": "3284ef847460e435dd312bd7404449effaf6bf530323964d0071a2d044400971"
+      },
+      "limitations": [
+        "not_RTT_or_network_time",
+        "quantile_of_pairwise_differences_not_difference_of_quantiles"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "paired_gap",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": {
+        "callee": "service-b",
+        "caller": "service-a"
+      },
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "paired_gap",
+          "row_index_examples": [
+            0,
+            2
+          ],
+          "selection_sha256": "c571327cb01ac1de6972713cbf6cc1fc3c2cab8b581ee0bc3fe6d8b56963fd5b",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "client_minus_server_by_pair",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "negative_gap_records": 0,
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 99.0,
+          "mean": 50.0,
+          "median": 50.0,
+          "min": 1.0,
+          "p50": 50.0,
+          "p90": 89.2,
+          "p95": 94.1,
+          "p99": 98.02,
+          "std_ddof0": 49.0
+        }
+      }
+    },
+    {
+      "assessability": "assessable",
+      "entity": "service-b",
+      "fact_id": "fact-e147cb22581efe5c1ac3a5c9",
+      "filters": {
+        "duplicates": "retained_in_captured_totals_excluded_from_pairing",
+        "duration_column": "duration",
+        "duration_unit_group": "ms",
+        "operation": "Call",
+        "owner": "service-b",
+        "purpose": "other_operation",
+        "role": "SERVER"
+      },
+      "limitations": [
+        "duration_native_if_not_documented",
+        "captured_span_populations_not_all_requests",
+        "no_loss_or_mechanism_inference"
+      ],
+      "operation": "Call",
+      "phase": "PRE",
+      "population": "server_total",
+      "provenance": {
+        "case_id": "case-12345678",
+        "column_map": {
+          "duration": "duration",
+          "entity": "serviceName",
+          "operation": "operationName",
+          "parent_span_id": "parentSpanID",
+          "span_id": "spanID",
+          "status": "statusCode",
+          "timestamp": "startTime",
+          "trace_id": "traceID"
+        },
+        "dataset_alias": "dataset-000000000001",
+        "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+        "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87",
+        "windows": {
+          "analysis": {
+            "end_exclusive": 1440,
+            "start": 720
+          },
+          "reference": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      },
+      "relation": null,
+      "scopes": [
+        {
+          "n_invalid": 0,
+          "n_null": 0,
+          "n_rows": 2,
+          "n_valid": 2,
+          "phase": "PRE",
+          "population": "server_total",
+          "row_index_examples": [
+            1,
+            3
+          ],
+          "selection_sha256": "8e8f6841378f772c40db2f07e876776d50c481ed7329ebcab75312e3b1fa7807",
+          "window": {
+            "end_exclusive": 720,
+            "start": 0
+          }
+        }
+      ],
+      "signal": "span_duration",
+      "source": "traces",
+      "source_alias": "src-b5ac69fc467c",
+      "source_sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "statistic": "distribution_summary",
+      "unit": {
+        "field": "duration",
+        "native_identity": "field-duration",
+        "status": "documented",
+        "unit": "ms"
+      },
+      "value": {
+        "duplicate_id_records_retained_in_captured_total": 0,
+        "id_examples": [
+          {
+            "parent_span_id": "pre-trace-0-CLIENT",
+            "row_index": 1,
+            "span_id": "pre-trace-0-SERVER",
+            "trace_id": "pre-trace-0"
+          },
+          {
+            "parent_span_id": "pre-trace-1-CLIENT",
+            "row_index": 3,
+            "span_id": "pre-trace-1-SERVER",
+            "trace_id": "pre-trace-1"
+          }
+        ],
+        "n_invalid": 0,
+        "n_null": 0,
+        "n_rows": 2,
+        "n_valid": 2,
+        "purpose": "other_operation",
+        "statistic_not_computable": [],
+        "statistics": {
+          "max": 9.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 1.0,
+          "p50": 5.0,
+          "p90": 8.2,
+          "p95": 8.6,
+          "p99": 8.92,
+          "std_ddof0": 4.0
+        },
+        "status": {
+          "known_raw_status_values": 2,
+          "missing_raw_status_values": 0,
+          "protocol": "not_declared",
+          "raw_nonzero_records": 0,
+          "raw_status_counts": {
+            "0": 2
+          },
+          "records": 2,
+          "semantic_failure_records": null,
+          "semantic_success_records": null,
+          "semantic_unknown_records": 2
+        }
+      }
+    }
+  ],
+  "facts_format_version": "0.1.0",
+  "manifest_sha256": "a8ae77e8e99b66d6c13e8d7685a0e126e19ea69aaaac4b3c62ed4ea668e48e3a",
+  "quality_issues": [
+    {
+      "code": "SOURCE_NOT_AVAILABLE",
+      "detail": "No rows read or zero measurements imputed; declared unknown",
+      "issue_id": "quality-923181b14c4a5d3309971170",
+      "n_rows": null,
+      "source_alias": "src-1b19a27b749d"
+    },
+    {
+      "code": "SOURCE_NOT_AVAILABLE",
+      "detail": "No rows read or zero measurements imputed; declared unknown",
+      "issue_id": "quality-9e052bc626d99a0ca68851dd",
+      "n_rows": null,
+      "source_alias": "src-f3d1395c8ed2"
+    },
+    {
+      "code": "SOURCE_NOT_AVAILABLE",
+      "detail": "No rows read or zero measurements imputed; declared unknown",
+      "issue_id": "quality-dab2e6aea7a2d437396c2f54",
+      "n_rows": null,
+      "source_alias": "src-402e0570fae2"
+    }
+  ],
+  "run_id": "run-00000000-0000-4000-8000-000000000001",
+  "semantic_config": {
+    "context_characters": 256,
+    "context_records": 5,
+    "extractor_version": "0.1.0-p71b",
+    "logs": {
+      "event_id_column": null,
+      "severity_column": null
+    },
+    "quantile_method": "linear",
+    "std_ddof": 0,
+    "text_pattern_version": "literal-search-v1",
+    "traces": {
+      "duration_unit_column": null,
+      "operation_normalization": "literal",
+      "role_column": "role",
+      "status_protocol": null
+    }
+  },
+  "semantic_config_sha256": "30a079edac05d35bef3ec658f9a626b81f80a1710f27a3db33788ed1c1331f87"
+}

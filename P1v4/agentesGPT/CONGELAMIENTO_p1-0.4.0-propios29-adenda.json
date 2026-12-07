@@ -1,0 +1,9 @@
+{
+ "frozen_at": "2026-12-06T07:49:30-05:00",
+ "architecture": "p1-0.4.0",
+ "files": {
+  "docs/ADENDA_PROPIOS29_DEGRADADOS.md": "395feed9fd55db1c8e10841c6795a2fe303b5fbec3f59391b30a3db51d8af6c2",
+  "../../campana_propios29/reintentar_degradados.py": "1e6451d3f7366fed2d6e708a36de0714069b5df65c0afb2bd9524cc00e4543c3"
+ },
+ "aggregate_sha256": "5189815e2eb767e938004d0cceb65dd2a4bf92ed7eb6aade79f635b697f91f04"
+}

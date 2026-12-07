@@ -1,0 +1,30 @@
+{
+  "policy_version": "1.0.0",
+  "policy_id": "synthetic-owned-state-v1",
+  "purpose": "synthetic_only",
+  "approval_status": "fixture_defined",
+  "enabled": true,
+  "required": true,
+  "strategy": "sufficiency_gated_groups_v2",
+  "witness_templates": [
+    {
+      "template_id": "intrinsic-owned-state",
+      "template_version": "1.0.0",
+      "kind": "owned_state_with_positive_predicate",
+      "approval_status": "fixture_defined",
+      "alternative_closure": "instrumented_intrinsic_property_only",
+      "predicate": {
+        "op": "all",
+        "items": [
+          {"op": "le", "left": {"slot": "pre", "statistic": "max"}, "right": {"constant": 3.0}},
+          {"op": "ge", "left": {"slot": "post", "statistic": "min"}, "right": {"constant": 5.0}}
+        ]
+      }
+    }
+  ],
+  "minimum_independent_support": 1,
+  "alternative_generation_policy": "anchored_one_hop_v2",
+  "comparison_policy": "unique_sufficient_else_abstain",
+  "top_k": 10,
+  "max_selection_references": 100
+}

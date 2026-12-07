@@ -1,0 +1,14 @@
+{
+  "extends": "experiment_http.json",
+  "model_id": "mistralai/mistral-large-4-1t-a52b",
+  "http": {
+    "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "key_env": "NVIDIA_API_KEY",
+    "output_limit_parameter": "max_tokens",
+    "allowed_parameters": ["temperature", "top_p", "seed", "chat_template_kwargs", "parallel_tool_calls", "tool_choice"]
+  },
+  "request_timeout_floor_seconds": 240,
+  "request_timeout_cap_seconds": 900,
+  "budget": {"llm_calls": 60, "tool_calls": 100, "tokens": 300000, "seconds": 18000},
+  "batch_limits": {"max_total_tokens": 400000, "max_total_llm_calls": 100, "max_total_seconds": 30000}
+}

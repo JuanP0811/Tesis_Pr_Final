@@ -1,0 +1,107 @@
+{
+  "case_id": "case-dev0001",
+  "window": {
+    "start": "2026-11-06T00:00:17Z",
+    "t_inject": "2026-11-06T00:02:17Z",
+    "end": "2026-11-06T00:06:17Z",
+    "pre_seconds": 120,
+    "post_seconds": 240,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "missing": [
+    {
+      "source": "kubectl",
+      "signal": "events",
+      "reason": "events_possibly_expired",
+      "detail": "El inicio de la ventana es 3602s anterior a la exportacion (> TTL de eventos 3600s): los eventos mas antiguos pueden haber sido purgados por el API server."
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "adservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "emailservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "paymentservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "productcatalogservice",
+      "phase": "PRE"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "productcatalogservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "recommendationservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "shippingservice",
+      "phase": "POST"
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "adservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "cartservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "shippingservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    }
+  ],
+  "caveats": [
+    {
+      "source": "kubectl",
+      "signal": "pods",
+      "note": "k8s_state.pods es un snapshot al exportar, no el estado durante la ventana."
+    }
+  ],
+  "summary": {
+    "kubectl": {
+      "events_possibly_expired": 1
+    },
+    "loki": {
+      "no_lines_in_phase": 7
+    },
+    "jaeger": {
+      "unavailable": 3
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rca-b0"
+version = "0.1.0+campana1"
+description = "Neutral offline observability inspection bootstrap; no RCA engine yet"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy==2.3.3",
+  "pandas==2.3.2",
+  "pyarrow==21.0.0",
+  "jsonschema==4.25.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "setuptools==80.9.0", "wheel==0.45.1"]
+
+[project.scripts]
+rca-b0 = "rca_b0.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rca_b0*"]
+
+[tool.setuptools.package-data]
+rca_b0 = ["resources/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

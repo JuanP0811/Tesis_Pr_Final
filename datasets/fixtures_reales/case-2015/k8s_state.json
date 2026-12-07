@@ -1,0 +1,518 @@
+{
+  "snapshot_time": "2026-11-08T23:57:02.708781Z",
+  "namespace": "online-boutique",
+  "window": {
+    "start": "2026-11-08T23:46:17Z",
+    "t_inject": "2026-11-08T23:51:17Z",
+    "end": "2026-11-08T23:56:17Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "pods": [
+    {
+      "pod": "adservice-7dd46d9b8d-h6nnk",
+      "service": "adservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.23",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:02Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/adservice-7dd46d9b8d"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:25:07Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "cartservice-7ffdf988dc-ssv9v",
+      "service": "cartservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.22",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:02Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/cartservice-7ffdf988dc"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:25:04Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "checkoutservice-5dc67d5496-nxprb",
+      "service": "checkoutservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.76",
+      "node": "docker-desktop",
+      "created": "2026-11-08T23:49:16Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/checkoutservice-5dc67d5496"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T23:49:16Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "currencyservice-56786d79cd-4vts4",
+      "service": "currencyservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.68",
+      "node": "docker-desktop",
+      "created": "2026-11-08T22:40:35Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/currencyservice-56786d79cd"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T22:40:36Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "emailservice-66c94495b-ng5m6",
+      "service": "emailservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.46",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/emailservice-66c94495b"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 3,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T14:51:48Z",
+          "last_terminated": {
+            "reason": "Error",
+            "exit_code": 137,
+            "started_at": "2026-11-08T14:51:22Z",
+            "finished_at": "2026-11-08T14:51:48Z"
+          }
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "frontend-77ffb95f54-q6vbn",
+      "service": "frontend",
+      "phase": "Running",
+      "pod_ip": "10.1.0.43",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/frontend-77ffb95f54"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 1,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T14:51:18Z",
+          "last_terminated": {
+            "reason": "Error",
+            "exit_code": 2,
+            "started_at": "2026-11-05T22:39:11Z",
+            "finished_at": "2026-11-08T14:51:14Z"
+          }
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "paymentservice-54748fdc4-6tbhs",
+      "service": "paymentservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.47",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:08Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/paymentservice-54748fdc4"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 10,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T23:11:15Z",
+          "last_terminated": {
+            "reason": "OOMKilled",
+            "exit_code": 137,
+            "started_at": "2026-11-08T18:58:09Z",
+            "finished_at": "2026-11-08T23:11:15Z"
+          }
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "productcatalogservice-85bbf5b48c-hsk8q",
+      "service": "productcatalogservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.72",
+      "node": "docker-desktop",
+      "created": "2026-11-08T23:27:07Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/productcatalogservice-85bbf5b48c"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-08T23:27:08Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "recommendationservice-5d48f77999-vqgf6",
+      "service": "recommendationservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.49",
+      "node": "docker-desktop",
+      "created": "2026-11-05T22:39:09Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/recommendationservice-5d48f77999"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 2,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-06T17:43:23Z",
+          "last_terminated": {
+            "reason": "Error",
+            "exit_code": 137,
+            "started_at": "2026-11-06T17:42:58Z",
+            "finished_at": "2026-11-06T17:43:22Z"
+          }
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    },
+    {
+      "pod": "shippingservice-5454f646c8-vw9gc",
+      "service": "shippingservice",
+      "phase": "Running",
+      "pod_ip": "10.1.0.33",
+      "node": "docker-desktop",
+      "created": "2026-11-05T19:25:04Z",
+      "created_after_window_end": false,
+      "deleting": false,
+      "owner": [
+        "ReplicaSet/shippingservice-5454f646c8"
+      ],
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restart_count": 0,
+          "state": "running",
+          "state_reason": null,
+          "state_exit_code": null,
+          "state_since": "2026-11-05T19:26:05Z",
+          "last_terminated": null
+        }
+      ],
+      "init_containers": [],
+      "most_recent": true
+    }
+  ],
+  "pods_note": "Estado de pods = snapshot en snapshot_time (kubectl no guarda historial). Para el estado DENTRO de la ventana use metrics.json (kube-state-metrics con *_over_time).",
+  "events_grouped": [
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5c8f449586-ldc68",
+      "service": "checkoutservice",
+      "reason": "Created",
+      "types": [
+        "Normal"
+      ],
+      "count": 7,
+      "first": "2026-11-08T23:43:12Z",
+      "last": "2026-11-08T23:48:55Z",
+      "messages_sample": [
+        "Container created"
+      ],
+      "first_phase": null,
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5c8f449586-ldc68",
+      "service": "checkoutservice",
+      "reason": "Pulled",
+      "types": [
+        "Normal"
+      ],
+      "count": 7,
+      "first": "2026-11-08T23:43:12Z",
+      "last": "2026-11-08T23:48:55Z",
+      "messages_sample": [
+        "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.4\" already present on machine and can be accessed by the pod"
+      ],
+      "first_phase": null,
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5c8f449586-ldc68",
+      "service": "checkoutservice",
+      "reason": "Started",
+      "types": [
+        "Normal"
+      ],
+      "count": 7,
+      "first": "2026-11-08T23:43:12Z",
+      "last": "2026-11-08T23:48:55Z",
+      "messages_sample": [
+        "Container started"
+      ],
+      "first_phase": null,
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5c8f449586-ldc68",
+      "service": "checkoutservice",
+      "reason": "BackOff",
+      "types": [
+        "Warning"
+      ],
+      "count": 22,
+      "first": "2026-11-08T23:43:14Z",
+      "last": "2026-11-08T23:49:02Z",
+      "messages_sample": [
+        "Back-off restarting failed container server in pod checkoutservice-5c8f449586-ldc68_online-boutique(aa693bf0-cf41-4d2c-8646-0aabce963d4a)"
+      ],
+      "first_phase": null,
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5c8f449586-ldc68",
+      "service": "checkoutservice",
+      "reason": "Unhealthy",
+      "types": [
+        "Warning"
+      ],
+      "count": 4,
+      "first": "2026-11-08T23:43:26Z",
+      "last": "2026-11-08T23:48:56Z",
+      "messages_sample": [
+        "Readiness probe failed: timeout: failed to connect service \"10.1.0.75:5050\" within 1s: context deadline exceeded"
+      ],
+      "first_phase": null,
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Deployment",
+      "object_name": "checkoutservice",
+      "service": "checkoutservice",
+      "reason": "ScalingReplicaSet",
+      "types": [
+        "Normal"
+      ],
+      "count": 2,
+      "first": "2026-11-08T23:49:15Z",
+      "last": "2026-11-08T23:49:16Z",
+      "messages_sample": [
+        "Scaled down replica set checkoutservice-5c8f449586 from 1 to 0",
+        "Scaled up replica set checkoutservice-5dc67d5496 from 0 to 1"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "checkoutservice-5c8f449586",
+      "service": "checkoutservice",
+      "reason": "SuccessfulDelete",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:15Z",
+      "last": "2026-11-08T23:49:15Z",
+      "messages_sample": [
+        "Deleted pod: checkoutservice-5c8f449586-ldc68"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5dc67d5496-nxprb",
+      "service": "checkoutservice",
+      "reason": "Scheduled",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:16.121198Z",
+      "last": "2026-11-08T23:49:16.121198Z",
+      "messages_sample": [
+        "Successfully assigned online-boutique/checkoutservice-5dc67d5496-nxprb to docker-desktop"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "ReplicaSet",
+      "object_name": "checkoutservice-5dc67d5496",
+      "service": "checkoutservice",
+      "reason": "SuccessfulCreate",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:16Z",
+      "last": "2026-11-08T23:49:16Z",
+      "messages_sample": [
+        "Created pod: checkoutservice-5dc67d5496-nxprb"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5dc67d5496-nxprb",
+      "service": "checkoutservice",
+      "reason": "Created",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:16Z",
+      "last": "2026-11-08T23:49:16Z",
+      "messages_sample": [
+        "Container created"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5dc67d5496-nxprb",
+      "service": "checkoutservice",
+      "reason": "Pulled",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:16Z",
+      "last": "2026-11-08T23:49:16Z",
+      "messages_sample": [
+        "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.4\" already present on machine and can be accessed by the pod"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    },
+    {
+      "object_kind": "Pod",
+      "object_name": "checkoutservice-5dc67d5496-nxprb",
+      "service": "checkoutservice",
+      "reason": "Started",
+      "types": [
+        "Normal"
+      ],
+      "count": 1,
+      "first": "2026-11-08T23:49:16Z",
+      "last": "2026-11-08T23:49:16Z",
+      "messages_sample": [
+        "Container started"
+      ],
+      "first_phase": "PRE",
+      "last_phase": "PRE"
+    }
+  ],
+  "events_stats": {
+    "groups": 12,
+    "outside_window": 68,
+    "non_candidate": 49,
+    "events_ttl_seconds_assumed": 3600
+  }
+}

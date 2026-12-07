@@ -1,0 +1,170 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0034-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0034",
+  "case_id": "case-0034",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 398336,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-e045a8d8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-22cf38a9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-8fa77b39",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-c073e842",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-5ba4db85",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-bfe75a3e",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-16c84258",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-65a872cb",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-9a5acfbc",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-086ef2cc",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las llamadas de varios clientes a productcatalogservice tienen grandes aumentos de duración cliente, mientras los spans servidor del catálogo apenas cambian y los estados permanecen en 0. Esto favorece demora en el trayecto o espera previa; las trazas no separan de forma concluyente red de cola.",
+        "Las métricas propias del catálogo también muestran más latencia, pero sus unidades no están certificadas y no concuerdan en escala con las duraciones de servidor de las trazas. CPU y workload disminuyen en POST; no hay datos por pod, límites ni estado de Kubernetes para excluir saturación o establecer otro mecanismo.",
+        "Las duraciones largas de recommendationservice y checkoutservice son compatibles con propagación de la demora observada al llamar al catálogo; no demuestran una falla independiente en esos servicios. Kubernetes no fue recolectado."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el destino común de llamadas desde frontendservice, checkoutservice y recommendationservice con duración cliente POST cercana a 203 mil, mientras los spans servidor del catálogo permanecen aproximadamente entre 14 y 15 en p50 y los estados son 0. Las métricas propias también muestran un aumento de latencia con CPU y workload menores. El patrón apunta a demora asociada a las llamadas al catálogo, probablemente de red; no distingue por completo red de espera previa.",
+          "confidence": 0.82,
+          "evidence_ids": [
+            "EV-e045a8d8",
+            "EV-22cf38a9",
+            "EV-8fa77b39",
+            "EV-c073e842",
+            "EV-5ba4db85",
+            "EV-bfe75a3e",
+            "EV-16c84258",
+            "EV-65a872cb"
+          ],
+          "failure_type": "network_delay",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: la duración servidor de ListRecommendations aumenta mucho. Sin embargo, el aumento es similar a la latencia cliente de su llamada a productcatalogservice, así que puede ser propagación de la demora del catálogo.",
+          "confidence": 0.3,
+          "evidence_ids": [
+            "EV-9a5acfbc"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: PlaceOrder dentro de checkoutservice se vuelve mucho más lento. Su llamada a productcatalogservice también presenta la gran diferencia entre duración cliente y servidor, por lo que la señal puede ser impacto propagado.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-086ef2cc"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 556502,
+    "output_tokens": 17638,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 410.543222,
+    "status": "diagnosed",
+    "tool_calls": 94,
+    "top1": "productcatalogservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

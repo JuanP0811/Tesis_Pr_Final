@@ -1,0 +1,159 @@
+{
+  "aggregate_status": "completed",
+  "cases": [
+    {
+      "case_id": "case-2001",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2002",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2003",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2004",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2005",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2006",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2007",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2008",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2009",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2010",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2011",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2012",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2013",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2014",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2015",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2016",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2017",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2018",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2019",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2020",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2021",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2022",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2023",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2024",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2025",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2026",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2027",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2028",
+      "failed_step": null,
+      "status": "completed"
+    },
+    {
+      "case_id": "case-2029",
+      "failed_step": null,
+      "status": "completed"
+    }
+  ],
+  "counts": {
+    "completed": 29,
+    "failed": 0,
+    "needs_manual_cleanup": 0,
+    "skipped_resume": 0
+  },
+  "freeze_sha256": "84b5475f3f875dbe8bb3b11368cd28dd4bdcdad6912fab0011fa703c5cf25a37",
+  "mode": "campaign",
+  "purpose": "campaign_evaluation"
+}

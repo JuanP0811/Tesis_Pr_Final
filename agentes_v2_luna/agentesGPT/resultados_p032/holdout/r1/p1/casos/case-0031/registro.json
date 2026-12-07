@@ -1,0 +1,188 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0031-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0031",
+  "case_id": "case-0031",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 410880,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-dcbcb75c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-c6809201",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-f19fea71",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-03096217",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-58fc53e3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-af16c76b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-64a88d11",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-0e282509",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-56fd8df9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-54fa9682",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-673f3b80",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-ab56b5d9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La evidencia de productcatalogservice es mixta: CPU, memoria y métricas de latencia propias aumentan con menor workload, pero las perspectivas servidor de catálogo en llamadas observadas no muestran mayor duración. Esto hace que sea el candidato más respaldado, aunque no establece el mecanismo.",
+        "Las duraciones tienen unidades no certificadas; las trazas cliente incluyen red, colas y tiempo en destino. No hay telemetría de red ni datos de Kubernetes o recursos por pod para distinguir demora de red, espera, saturación, OOMKilled o reinicios."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas propias muestran alzas marcadas de CPU, memoria y latencia pese a menor workload. Además, varios llamadores ven demoras extremas al invocar el catálogo. Las duraciones servidor de catálogo estables o menores moderan la atribución; las señales permiten priorizarlo, pero no fijan el mecanismo.",
+          "confidence": 0.63,
+          "evidence_ids": [
+            "EV-dcbcb75c",
+            "EV-c6809201",
+            "EV-f19fea71",
+            "EV-03096217",
+            "EV-58fc53e3",
+            "EV-af16c76b"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La duración servidor de ListRecommendations aumenta con fuerza y sus métricas propias de latencia también suben. Parte de esa duración podría propagarse desde llamadas lentas al catálogo, así que es una alternativa plausible, con menor sustento causal que el catálogo.",
+          "confidence": 0.43,
+          "evidence_ids": [
+            "EV-64a88d11",
+            "EV-0e282509",
+            "EV-56fd8df9"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La operación servidor PlaceOrder y las métricas propias de latencia empeoran. Sin embargo, PlaceOrder incluye el tiempo de dependencias y la llamada a productcatalogservice también se alarga, por lo que checkoutservice puede estar propagando una demora externa.",
+          "confidence": 0.34,
+          "evidence_ids": [
+            "EV-54fa9682",
+            "EV-673f3b80",
+            "EV-ab56b5d9"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 597955,
+    "output_tokens": 17005,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 419.300118,
+    "status": "diagnosed",
+    "tool_calls": 99,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

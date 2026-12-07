@@ -1,0 +1,123 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-a118f739",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-d83e58af",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-f93cc77f",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-e2f25a85",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-b7048830",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-ca2c9311",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-6736c879",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-443ee41f",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-704e2747",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-ff2cbad1",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-c6414a18",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-53d0dfe5",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-5e022c19",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "Checkoutservice es el origen más probable del problema observado: sus llamadas POST a seis dependencias muestran latencias p50 cercanas a 292–303 ms, frente a aproximadamente 0.6–2.3 ms en PRE. La solicitud PlaceOrder desde frontend también se alarga, compatible con propagación.",
+    "El evento de timeout de readiness de checkoutservice ocurrió durante POST, y sus métricas no muestran cambios propios que sugieran saturación de CPU o memoria. La llamada frontend→shippingservice conserva latencias bajas, lo que debilita la hipótesis de que shippingservice esté lento de forma general.",
+    "Las trazas de cliente miden la duración total de cada RPC y no separan tiempo de red de procesamiento remoto. No hay métricas de red, por lo que no se puede establecer la familia causal con certeza.",
+    "La fotografía Kubernetes es posterior a las ventanas. Para paymentservice, el error registrado corresponde a una tarjeta no aceptada y hay un error en cada ventana; su span raíz Charge no muestra un aumento de latencia."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Candidato principal: las llamadas salientes de checkoutservice se ralentizan de forma amplia y coinciden con un timeout de readiness; la latencia de PlaceOrder parece reflejar ese impacto. Las señales localizan checkoutservice, pero no determinan si el mecanismo es interno o de red.",
+      "confidence": 0.82,
+      "evidence_ids": [
+        "EV-a118f739",
+        "EV-d83e58af",
+        "EV-f93cc77f",
+        "EV-e2f25a85",
+        "EV-b7048830",
+        "EV-ca2c9311",
+        "EV-6736c879",
+        "EV-443ee41f",
+        "EV-ff2cbad1",
+        "EV-c6414a18"
+      ],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "Frontend presenta una latencia muy alta en PlaceOrder, así que podría contribuir al síntoma de cara al usuario; sin embargo, las llamadas directas frontend→shippingservice siguen rápidas y la demora de PlaceOrder puede propagarse desde checkoutservice.",
+      "confidence": 0.2,
+      "evidence_ids": ["EV-443ee41f", "EV-704e2747"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "Paymentservice es una alternativa débil porque checkoutservice también observa demora al llamar a Charge. La llamada Charge registrada como raíz no aumenta su latencia y el error de log es una tarjeta no aceptada, observado en ambas ventanas.",
+      "confidence": 0.08,
+      "evidence_ids": ["EV-b7048830", "EV-53d0dfe5", "EV-5e022c19"],
+      "failure_type": "unknown",
+      "service": "paymentservice"
+    }
+  ],
+  "status": "diagnosed"
+}

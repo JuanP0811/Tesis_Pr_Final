@@ -1,0 +1,57 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-144166fd",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context"],
+      "evidence_id": "EV-e9aeddd6",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-6a5c13e1",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-a65991ab",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice es el candidato más sustentado: PlaceOrder desde frontend muestra un aumento marcado de latencia y las llamadas salientes de checkoutservice hacia varios servicios presentan colas POST mucho mayores que en PRE. Esto localiza el problema alrededor de checkoutservice, pero no distingue entre demora del servicio y problemas en las rutas de red.",
+    "El evento de probes fallidas de checkoutservice abarca el incidente, aunque Kubernetes es una fotografía posterior y el evento por sí solo no establece la causa.",
+    "El error de conexión registrado por frontend es un síntoma en el llamador; no determina si el origen es checkoutservice o la conexión entre ambos. Las métricas disponibles no muestran un cambio propio que sustente CPU, memoria, OOMKilled o CrashLoopBackOff para checkoutservice."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Probable origen o punto de concentración de la demora: PlaceOrder pasó de p90 38 ms en PRE a 3441 ms en POST, mientras las llamadas salientes de checkoutservice también muestran colas largas. Las probes fallidas aportan contexto adicional. No hay evidencia suficiente para atribuir una familia concreta.",
+      "confidence": 0.82,
+      "evidence_ids": ["EV-144166fd", "EV-e9aeddd6", "EV-6a5c13e1"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "Alternativa débil: productcatalogservice podría contribuir a la cola observada en la llamada desde checkoutservice, cuyo p90 subió de 1 ms a 415 ms. Sin embargo, otras llamadas salientes de checkoutservice también muestran colas POST elevadas, así que la señal no localiza por sí sola el origen en productcatalogservice.",
+      "confidence": 0.24,
+      "evidence_ids": ["EV-e9aeddd6"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "El error de frontend ante una conexión reiniciada durante checkout hace plausible que el síntoma se origine en frontend o en la conexión hacia checkoutservice. La traza de PlaceOrder con demora marcada favorece checkoutservice como candidato principal.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-a65991ab", "EV-144166fd"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "status": "diagnosed"
+}

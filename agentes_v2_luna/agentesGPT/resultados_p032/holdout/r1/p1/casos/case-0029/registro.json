@@ -1,0 +1,161 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0029-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0029",
+  "case_id": "case-0029",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 389120,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-b11b1bd9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d4f18e40",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-5639bceb",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-8db6ab54",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-897ef086",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-8cb73b9d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-fefc1ca1",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-6a92642e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-3176f908",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La señal más consistente apunta a productcatalogservice: sus métricas propias muestran un aumento pronunciado de CPU y latencia, pero las duraciones servidoras de GetProduct y ListProducts en trazas se mantienen casi estables. En cambio, la latencia cliente hacia ese servicio crece mucho desde varios llamadores; puede incluir red y espera, por lo que no demuestra por sí sola una causa interna ni permite afirmar saturación de CPU.",
+        "recommendationservice tiene un gran aumento de duración propia en trazas, aunque sus llamadas a productcatalogservice también presentan más latencia cliente y los spans servidor de este último siguen estables. Es plausible que esa señal sea propagación de espera.",
+        "Las métricas de frontend muestran mayor latencia con workload ligeramente menor; los logs muestran menos solicitudes y no identifican un fallo. frontendservice es el nombre usado en trazas para esta entidad y sus llamadas también son lentas, sin datos propios de recursos disponibles para precisar el origen.",
+        "No hay evidencia suficiente para asignar una familia concreta: las unidades de métricas y trazas no están certificadas, no se dispone de estado de Kubernetes y las observaciones no acreditan OOMKilled, CrashLoopBackOff, pérdida de red ni saturación."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato principal porque sus métricas propias muestran un fuerte aumento de CPU junto con mayor latencia p50 y, especialmente, p90, mientras el workload baja. Además, varios llamadores registran aumentos marcados de latencia cliente hacia productcatalogservice. Los spans servidor del destino permanecen estables, así que las trazas limitan la atribución a un fallo interno y dejan abierta la posibilidad de red o espera.",
+          "confidence": 0.74,
+          "evidence_ids": [
+            "EV-b11b1bd9",
+            "EV-d4f18e40",
+            "EV-5639bceb",
+            "EV-8db6ab54",
+            "EV-897ef086"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "Su duración propia en trazas aumenta mucho y sus métricas también muestran un alza pronunciada de latencia con workload y CPU casi estables. Sin embargo, la llamada que hace a productcatalogservice tiene una fuerte subida de latencia cliente mientras el tiempo servidor de ese destino permanece estable; parte de la demora podría propagarse desde esa dependencia o la ruta.",
+          "confidence": 0.43,
+          "evidence_ids": [
+            "EV-8cb73b9d",
+            "EV-fefc1ca1"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Las métricas propias registran una subida grande de latencia con workload ligeramente menor. Las trazas de frontendservice muestran demoras de cliente en llamadas a productcatalogservice y recommendationservice, pero no separan una causa en frontend de la espera o la red hacia sus dependencias.",
+          "confidence": 0.28,
+          "evidence_ids": [
+            "EV-6a92642e",
+            "EV-3176f908"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 585770,
+    "output_tokens": 14560,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontend"
+    ],
+    "seconds": 390.724982,
+    "status": "diagnosed",
+    "tool_calls": 96,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

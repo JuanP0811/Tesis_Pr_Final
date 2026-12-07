@@ -1,0 +1,163 @@
+{
+  "analytical_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+  "case_id": "case-12345678",
+  "cpu_seconds": 0.0625,
+  "diagnosis_performed": false,
+  "environment": {
+    "jsonschema": "4.25.1",
+    "numpy": "2.3.3",
+    "pandas": "2.3.2",
+    "pyarrow": "21.0.0",
+    "python": "3.12.5"
+  },
+  "execution_config": {
+    "batch_rows": 16384,
+    "context_characters": 256,
+    "context_records": 5,
+    "logs": {
+      "event_id_column": null,
+      "severity_column": null
+    },
+    "max_decoded_bytes": 536870912,
+    "traces": {
+      "duration_unit_column": null,
+      "operation_normalization": "literal",
+      "role_column": null,
+      "status_protocol": null
+    }
+  },
+  "extraction_format_version": "0.1.0",
+  "extractor_version": "0.1.0-p71b",
+  "fact_count": 6,
+  "files_read": [
+    "run_manifest.json",
+    "data/src-b5ac69fc467c.parquet"
+  ],
+  "isolation": "OS_ISOLATION_NOT_VERIFIED",
+  "limitations": [
+    "verified_snapshot_of_whole_compressed_file",
+    "batched_decode_but_full_source_dataframe_and_exact_sample_quantiles",
+    "cooperative_not_hard_RAM_CPU_time_limits",
+    "no_implicit_roles_or_status_protocol",
+    "no_inference_of_packet_loss_or_root_cause"
+  ],
+  "llm_calls": 0,
+  "llm_tokens": 0,
+  "manifest_sha256": "0654e83b56d114aa278bd26fd54b9454024732e6a2725528a651f0ef9ab09440",
+  "memory": {
+    "measurement": "Windows_GetProcessMemoryInfo_process_lifetime_peak_not_hard_quota",
+    "peak_working_set_bytes": 230064128,
+    "working_set_bytes": 95850496
+  },
+  "quality_issue_count": 4,
+  "run_id": "run-00000000-0000-4000-8000-000000000001",
+  "sources": [
+    {
+      "alias": "src-fcfb11b41f94",
+      "availability": {
+        "reason_code": "NOT_VERIFIED",
+        "status": "unknown"
+      },
+      "facts": 0,
+      "read_status": "not_available",
+      "rows_examined": null,
+      "rows_outside": null,
+      "rows_post": null,
+      "rows_pre": null,
+      "sha256": null,
+      "source": "metrics"
+    },
+    {
+      "alias": "src-2a5a602e7ea9",
+      "availability": {
+        "reason_code": "NOT_VERIFIED",
+        "status": "unknown"
+      },
+      "facts": 0,
+      "read_status": "not_available",
+      "rows_examined": null,
+      "rows_outside": null,
+      "rows_post": null,
+      "rows_pre": null,
+      "sha256": null,
+      "source": "logs"
+    },
+    {
+      "adapter_seconds": 0.030999999999039574,
+      "alias": "src-b5ac69fc467c",
+      "availability": {
+        "reason_code": "CAPTURED",
+        "status": "available"
+      },
+      "dataframe_logical_bytes": 1534,
+      "details": {
+        "duplicate_id_rows": 0,
+        "eligible_clients": null,
+        "eligible_servers": null,
+        "gap_status": "not_assessable",
+        "invalid_id_rows": 0,
+        "observed_parent_child_links": 4,
+        "operation_groups": 2,
+        "pair_key_examples": [],
+        "paired_fraction": null,
+        "pairing_status": "not_assessable",
+        "pairs_verified": null,
+        "rows_examined": 8,
+        "rows_selected": 8,
+        "unknown_role_records": 8
+      },
+      "facts": 6,
+      "memory": {
+        "measurement": "Windows_GetProcessMemoryInfo_process_lifetime_peak_not_hard_quota",
+        "peak_working_set_bytes": 230064128,
+        "working_set_bytes": 95850496
+      },
+      "nulls_by_column": {
+        "duration": 0,
+        "operationName": 0,
+        "parentSpanID": 4,
+        "serviceName": 0,
+        "spanID": 0,
+        "startTime": 0,
+        "statusCode": 0,
+        "time": 0,
+        "traceID": 0
+      },
+      "read_status": "read",
+      "reading": {
+        "batches": 1,
+        "compressed_snapshot_bytes": 2944,
+        "decoded_arrow_logical_bytes": 846,
+        "full_materialization": true,
+        "largest_batch_rows": 8,
+        "row_groups": 1,
+        "strategy": "verified_full_byte_snapshot_then_batched_decode_then_full_source_dataframe"
+      },
+      "rows_examined": 8,
+      "rows_outside": 0,
+      "rows_outside_includes_missing_timestamps": true,
+      "rows_post": 4,
+      "rows_pre": 4,
+      "sha256": "cf36cfb12cb87174e44f4cd8f84da552c124baa4dc400bd2fae9ae001d34beb8",
+      "source": "traces",
+      "source_wall_seconds": 0.046999999998661224,
+      "timestamp_nulls": 0
+    },
+    {
+      "alias": "src-5a6a4d287e72",
+      "availability": {
+        "reason_code": "NOT_VERIFIED",
+        "status": "unknown"
+      },
+      "facts": 0,
+      "read_status": "not_available",
+      "rows_examined": null,
+      "rows_outside": null,
+      "rows_post": null,
+      "rows_pre": null,
+      "sha256": null,
+      "source": "kubernetes"
+    }
+  ],
+  "wall_seconds": 0.06299999999828287
+}

@@ -1,0 +1,28 @@
+{
+  "source": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_holdout_r1\\runs\\p1-case-0027-a1",
+  "status": "completed",
+  "reason": null,
+  "usage": {
+    "input_tokens": 271520,
+    "cached_input_tokens": 216192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3334,
+    "reasoning_output_tokens": 1102
+  },
+  "elapsed_seconds": 81.48399999999674,
+  "ranking": [
+    {
+      "service": "checkoutservice",
+      "confidence": 0.76
+    },
+    {
+      "service": "currencyservice",
+      "confidence": 0.48
+    },
+    {
+      "service": "frontendservice",
+      "confidence": 0.27
+    }
+  ],
+  "consultas_emitidas": 1
+}

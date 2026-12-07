@@ -1,0 +1,129 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_egt12_r2\\runs\\b1-case-0011-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0011",
+  "case_id": "case-0011",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 81664,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-5838fdb7",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-6d7b8b91",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-3bc31a2e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-a2a4f543",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-952b0715",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-63d44c0e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice muestra un cambio propio marcado de CPU y latencia, que lo distingue como el origen más probable; las unidades de métricas no están certificadas y el agregado servidor de algunas llamadas a ese servicio apenas cambia, así que no se demuestra saturación ni el mecanismo exacto.",
+        "La latencia observada por recommendationservice y frontend al llamar a productcatalogservice puede incluir espera y red; las trazas no separan por completo esas contribuciones.",
+        "No hay estado de Kubernetes ni logs recolectados para productcatalogservice, por lo que no se pueden establecer reinicios, terminaciones o mensajes propios."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El aumento propio de CPU de productcatalogservice coincide con un fuerte aumento de su latencia agregada. Las llamadas de otros servicios a su catálogo también se vuelven mucho más lentas desde la perspectiva cliente, lo que lo hace el origen más probable; las señales no confirman si la CPU alcanzó saturación.",
+          "confidence": 0.68,
+          "evidence_ids": [
+            "EV-5838fdb7",
+            "EV-6d7b8b91",
+            "EV-3bc31a2e"
+          ],
+          "failure_type": "cpu",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "recommendationservice presenta mayor latencia en su operación de recomendaciones, a la vez que aumenta mucho la duración cliente de su llamada a productcatalogservice. Esto encaja con propagación desde el catálogo; hay menos sustento para atribuirle el origen.",
+          "confidence": 0.29,
+          "evidence_ids": [
+            "EV-a2a4f543",
+            "EV-3bc31a2e"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La latencia mediana de frontend aumenta y sus llamadas cliente a GetProduct muestran una cola POST mucho más lenta. La señal concuerda con impacto del catálogo y no distingue un fallo propio del frontend.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-952b0715",
+            "EV-63d44c0e"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 133204,
+    "output_tokens": 3065,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontend"
+    ],
+    "seconds": 73.67199999999139,
+    "status": "diagnosed",
+    "tool_calls": 46,
+    "top1": "productcatalogservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

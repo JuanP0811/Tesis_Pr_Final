@@ -1,0 +1,164 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r3\\runs\\b1-case-0026-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0026",
+  "case_id": "case-0026",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 170112,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-ab2490c3",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-b0a84bad",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-d0efd1dd",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-b83d3cfb",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-f9911dc1",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-983bf381",
+          "inference_level": "inferred",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-39321ffe",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-1d4270d6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3d29f5e6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6b6a6ce2",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las llamadas desde checkoutservice y frontendservice a currencyservice se alargan mucho en la perspectiva del cliente, mientras que la duración dentro de currencyservice permanece prácticamente estable. Esto apunta a demora fuera del procesamiento medido del destino; las trazas no permiten separar red de colas o espera previa.",
+        "La métrica de latencia propia de currencyservice también aumenta, pero contradice la estabilidad de sus spans servidor; las unidades no están certificadas. No hay logs de currencyservice ni estado de Kubernetes para aclarar la diferencia.",
+        "El aumento de latencia de checkoutservice y frontendservice es compatible con propagación y no demuestra que esos servicios sean el origen. Las trazas muestran códigos de estado 0 en las llamadas citadas; la evidencia permite localizar la anomalía alrededor de las llamadas a currencyservice, pero no determinar el mecanismo exacto."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia vista por los clientes al llamar Convert hacia currencyservice sube abruptamente desde ambos llamadores, mientras que los spans dentro de currencyservice, incluido el agregado servidor, permanecen casi iguales. La métrica de latencia propia también aumenta. Es el servicio más asociado con el segmento anómalo, aunque no se puede distinguir red de espera externa.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-ab2490c3",
+            "EV-b0a84bad",
+            "EV-d0efd1dd",
+            "EV-b83d3cfb",
+            "EV-f9911dc1",
+            "EV-983bf381"
+          ],
+          "failure_type": "network_delay",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "checkoutservice presenta un fuerte aumento de latencia en PlaceOrder y en su span servidor. Puede haber un problema propio, pero el retraso en la llamada a currencyservice también puede propagarse a esta operación.",
+          "confidence": 0.27,
+          "evidence_ids": [
+            "EV-39321ffe",
+            "EV-1d4270d6"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "frontendservice presenta mayor latencia en sus operaciones de entrada, coherente con el impacto de llamadas lentas a currencyservice y checkoutservice. La evidencia disponible no lo distingue como origen.",
+          "confidence": 0.16,
+          "evidence_ids": [
+            "EV-3d29f5e6",
+            "EV-6b6a6ce2"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 236274,
+    "output_tokens": 4366,
+    "ranking": [
+      "currencyservice",
+      "checkoutservice",
+      "frontendservice"
+    ],
+    "seconds": 95.18700000000536,
+    "status": "diagnosed",
+    "tool_calls": 55,
+    "top1": "currencyservice",
+    "top1_type": "network_delay",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

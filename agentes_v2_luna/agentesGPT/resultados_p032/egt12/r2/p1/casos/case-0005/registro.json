@@ -1,0 +1,223 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r2\\runs\\p1-case-0005-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0005",
+  "case_id": "case-0005",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 319232,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-47238b46",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-599080ec",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "localization"
+          ],
+          "evidence_id": "EV-89e6d45a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fd3edf1a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-13008b6d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-73287d34",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-024566a3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-6bd5ce7d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-66fc268b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion"
+          ],
+          "evidence_id": "EV-0d0f7956",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-3a41cf65",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-23e8ae57",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-f9db0c2a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-66719119",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a268aece",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-5680b29d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el candidato más sustentado: sus latencias agregadas y el span servidor de PlaceOrder aumentan marcadamente. A la vez, las latencias cliente a varios destinos aumentan en una magnitud parecida mientras los tiempos servidor medidos en emailservice, paymentservice y productcatalogservice se mantienen casi estables. Esto sitúa el problema en el procesamiento de checkoutservice o en el tiempo de espera/red observado desde ese servicio, pero no identifica el mecanismo.",
+        "Las métricas tienen unidades no certificadas y no se dispone de datos de Kubernetes. No hay evidencia para atribuir CPU, memoria, OOMKilled o CrashLoopBackOff. Los spans citados son exitosos; ello no descarta latencia.",
+        "shippingservice tiene un aumento propio de latencia agregada, pero no emite spans propios; las llamadas lentas observadas desde checkoutservice no separan el tiempo del destino de la espera o la red. paymentservice también muestra cambios agregados de latencia, aunque su tiempo servidor en las llamadas citadas a checkoutservice permanece casi igual.",
+        "Los hallazgos de logs muestran cambios de distribución de monedas y conteos de solicitudes procesadas; no aportan por sí mismos evidencia de fallo."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La latencia agregada de checkoutservice y su span servidor de PlaceOrder aumentan de forma marcada. Además, el tiempo cliente en varias llamadas salientes crece mientras los spans servidor de destinos instrumentados apenas cambian. checkoutservice es el origen más probable del impacto observado, aunque los datos no separan demora propia de espera o red.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-47238b46",
+            "EV-599080ec",
+            "EV-89e6d45a",
+            "EV-fd3edf1a",
+            "EV-13008b6d",
+            "EV-73287d34",
+            "EV-024566a3",
+            "EV-6bd5ce7d",
+            "EV-66fc268b",
+            "EV-0d0f7956"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "shippingservice tiene un aumento propio en sus latencias agregadas y checkoutservice observa llamadas lentas hacia él. Sin spans propios de shippingservice, no se puede confirmar que la demora esté dentro del destino; esta alternativa tiene sustento débil frente al aumento simultáneo en llamadas a otros destinos.",
+          "confidence": 0.19,
+          "evidence_ids": [
+            "EV-3a41cf65",
+            "EV-23e8ae57",
+            "EV-f9db0c2a",
+            "EV-66719119"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "paymentservice muestra un aumento propio en sus métricas agregadas de latencia, lo que lo mantiene como alternativa débil. Sin embargo, el tiempo dentro de paymentservice para las llamadas citadas no aumenta, mientras sí lo hace marcadamente el tiempo observado por checkoutservice.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-a268aece",
+            "EV-5680b29d",
+            "EV-024566a3",
+            "EV-6bd5ce7d"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 607011,
+    "output_tokens": 18209,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "paymentservice"
+    ],
+    "seconds": 428.433834,
+    "status": "diagnosed",
+    "tool_calls": 96,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

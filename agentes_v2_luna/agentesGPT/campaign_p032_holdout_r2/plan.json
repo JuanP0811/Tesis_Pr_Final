@@ -1,0 +1,297 @@
+{
+  "cases_lock_sha256": "d9ce404526d0fe30229190d681f73a99b32ef6097c1928d61696ce05bf416d2b",
+  "created_at": "2026-12-02T22:46:45.233047+00:00",
+  "jobs": [
+    {
+      "case": "case-0013",
+      "job": "p1/case-0013",
+      "method": "p1",
+      "position": 1
+    },
+    {
+      "case": "case-0013",
+      "job": "b1/case-0013",
+      "method": "b1",
+      "position": 2
+    },
+    {
+      "case": "case-0034",
+      "job": "b1/case-0034",
+      "method": "b1",
+      "position": 3
+    },
+    {
+      "case": "case-0034",
+      "job": "p1/case-0034",
+      "method": "p1",
+      "position": 4
+    },
+    {
+      "case": "case-0016",
+      "job": "p1/case-0016",
+      "method": "p1",
+      "position": 5
+    },
+    {
+      "case": "case-0016",
+      "job": "b1/case-0016",
+      "method": "b1",
+      "position": 6
+    },
+    {
+      "case": "case-0031",
+      "job": "b1/case-0031",
+      "method": "b1",
+      "position": 7
+    },
+    {
+      "case": "case-0031",
+      "job": "p1/case-0031",
+      "method": "p1",
+      "position": 8
+    },
+    {
+      "case": "case-0028",
+      "job": "b1/case-0028",
+      "method": "b1",
+      "position": 9
+    },
+    {
+      "case": "case-0028",
+      "job": "p1/case-0028",
+      "method": "p1",
+      "position": 10
+    },
+    {
+      "case": "case-0027",
+      "job": "p1/case-0027",
+      "method": "p1",
+      "position": 11
+    },
+    {
+      "case": "case-0027",
+      "job": "b1/case-0027",
+      "method": "b1",
+      "position": 12
+    },
+    {
+      "case": "case-0029",
+      "job": "b1/case-0029",
+      "method": "b1",
+      "position": 13
+    },
+    {
+      "case": "case-0029",
+      "job": "p1/case-0029",
+      "method": "p1",
+      "position": 14
+    },
+    {
+      "case": "case-0025",
+      "job": "p1/case-0025",
+      "method": "p1",
+      "position": 15
+    },
+    {
+      "case": "case-0025",
+      "job": "b1/case-0025",
+      "method": "b1",
+      "position": 16
+    },
+    {
+      "case": "case-0030",
+      "job": "b1/case-0030",
+      "method": "b1",
+      "position": 17
+    },
+    {
+      "case": "case-0030",
+      "job": "p1/case-0030",
+      "method": "p1",
+      "position": 18
+    },
+    {
+      "case": "case-0020",
+      "job": "p1/case-0020",
+      "method": "p1",
+      "position": 19
+    },
+    {
+      "case": "case-0020",
+      "job": "b1/case-0020",
+      "method": "b1",
+      "position": 20
+    },
+    {
+      "case": "case-0019",
+      "job": "b1/case-0019",
+      "method": "b1",
+      "position": 21
+    },
+    {
+      "case": "case-0019",
+      "job": "p1/case-0019",
+      "method": "p1",
+      "position": 22
+    },
+    {
+      "case": "case-0032",
+      "job": "b1/case-0032",
+      "method": "b1",
+      "position": 23
+    },
+    {
+      "case": "case-0032",
+      "job": "p1/case-0032",
+      "method": "p1",
+      "position": 24
+    },
+    {
+      "case": "case-0023",
+      "job": "b1/case-0023",
+      "method": "b1",
+      "position": 25
+    },
+    {
+      "case": "case-0023",
+      "job": "p1/case-0023",
+      "method": "p1",
+      "position": 26
+    },
+    {
+      "case": "case-0035",
+      "job": "b1/case-0035",
+      "method": "b1",
+      "position": 27
+    },
+    {
+      "case": "case-0035",
+      "job": "p1/case-0035",
+      "method": "p1",
+      "position": 28
+    },
+    {
+      "case": "case-0026",
+      "job": "b1/case-0026",
+      "method": "b1",
+      "position": 29
+    },
+    {
+      "case": "case-0026",
+      "job": "p1/case-0026",
+      "method": "p1",
+      "position": 30
+    },
+    {
+      "case": "case-0036",
+      "job": "b1/case-0036",
+      "method": "b1",
+      "position": 31
+    },
+    {
+      "case": "case-0036",
+      "job": "p1/case-0036",
+      "method": "p1",
+      "position": 32
+    },
+    {
+      "case": "case-0024",
+      "job": "b1/case-0024",
+      "method": "b1",
+      "position": 33
+    },
+    {
+      "case": "case-0024",
+      "job": "p1/case-0024",
+      "method": "p1",
+      "position": 34
+    },
+    {
+      "case": "case-0015",
+      "job": "p1/case-0015",
+      "method": "p1",
+      "position": 35
+    },
+    {
+      "case": "case-0015",
+      "job": "b1/case-0015",
+      "method": "b1",
+      "position": 36
+    },
+    {
+      "case": "case-0033",
+      "job": "p1/case-0033",
+      "method": "p1",
+      "position": 37
+    },
+    {
+      "case": "case-0033",
+      "job": "b1/case-0033",
+      "method": "b1",
+      "position": 38
+    },
+    {
+      "case": "case-0021",
+      "job": "b1/case-0021",
+      "method": "b1",
+      "position": 39
+    },
+    {
+      "case": "case-0021",
+      "job": "p1/case-0021",
+      "method": "p1",
+      "position": 40
+    },
+    {
+      "case": "case-0022",
+      "job": "p1/case-0022",
+      "method": "p1",
+      "position": 41
+    },
+    {
+      "case": "case-0022",
+      "job": "b1/case-0022",
+      "method": "b1",
+      "position": 42
+    },
+    {
+      "case": "case-0018",
+      "job": "p1/case-0018",
+      "method": "p1",
+      "position": 43
+    },
+    {
+      "case": "case-0018",
+      "job": "b1/case-0018",
+      "method": "b1",
+      "position": 44
+    },
+    {
+      "case": "case-0014",
+      "job": "b1/case-0014",
+      "method": "b1",
+      "position": 45
+    },
+    {
+      "case": "case-0014",
+      "job": "p1/case-0014",
+      "method": "p1",
+      "position": 46
+    },
+    {
+      "case": "case-0017",
+      "job": "p1/case-0017",
+      "method": "p1",
+      "position": 47
+    },
+    {
+      "case": "case-0017",
+      "job": "b1/case-0017",
+      "method": "b1",
+      "position": 48
+    }
+  ],
+  "model": "gpt-6-luna",
+  "plan_sha256": "d138053c83cffe527fa8f5e92af1c4a5702cfea3618322e4e722c53cbf31756f",
+  "seed": 20261203
+}

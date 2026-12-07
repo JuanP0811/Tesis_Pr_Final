@@ -1,0 +1,11 @@
+{
+  "extends": "experiment.json",
+  "model_id": "REEMPLAZAR_POR_MODELO_DEL_SERVICIO",
+  "http": {
+    "endpoint": "https://example.invalid/v1/chat/completions",
+    "key_env": "LLM_API_KEY",
+    "output_limit_parameter": "max_tokens",
+    "allowed_parameters": ["temperature", "top_p", "seed", "chat_template_kwargs", "parallel_tool_calls", "tool_choice"]
+  },
+  "batch_limits": {"max_total_tokens": 20000, "max_total_llm_calls": 10, "max_total_seconds": 60}
+}

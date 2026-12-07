@@ -1,0 +1,590 @@
+{
+  "case_id": "case-2010",
+  "exporter": {
+    "name": "rca-exporter",
+    "version": "0.3.0"
+  },
+  "dry_run": false,
+  "ventana_limpia": true,
+  "criterio_version": "v2-intervalos",
+  "ventana_limpia_detalle": {
+    "criterio_version": "v2-intervalos",
+    "ventana_limpia": true,
+    "estado": "limpia",
+    "regla": "PRE y POST sin interseccion de duracion positiva con [t_otro, restaurado + cola]",
+    "window_margin_seconds": 120,
+    "assumed_fault_duration_seconds": 360,
+    "otras_inyecciones": [
+      {
+        "t_inject": "2026-12-03T22:53:28Z",
+        "t_restaurado": "2026-12-03T22:59:39.883190Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T22:59:39.883190Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:01:39.883190Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:07:27Z",
+        "t_restaurado": "2026-12-03T23:13:45Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:13:45Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:15:45Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:21:24Z",
+        "t_restaurado": "2026-12-03T23:27:37.649613Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:27:37.649613Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:29:37.649613Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:36:43Z",
+        "t_restaurado": "2026-12-03T23:42:58Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:42:58Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:44:58Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:56:04Z",
+        "t_restaurado": "2026-12-04T00:02:16.985319Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:02:16.985319Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:04:16.985319Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:10:04Z",
+        "t_restaurado": "2026-12-04T00:16:08.282603Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:16:08.282603Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:18:08.282603Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:25:02Z",
+        "t_restaurado": "2026-12-04T00:31:05.224455Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:31:05.224455Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:33:05.224455Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:43:17Z",
+        "t_restaurado": "2026-12-04T00:49:26.653640Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:49:26.653640Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:51:26.653640Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:57:53Z",
+        "t_restaurado": "2026-12-04T01:04:04Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T01:04:04Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T01:06:04Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      }
+    ]
+  },
+  "times": {
+    "export_started_at": "2026-12-04T02:51:48.608370Z",
+    "export_finished_at": "2026-12-04T02:52:10.723517Z",
+    "k8s_snapshot_time": "2026-12-04T02:51:48.690629Z",
+    "start": "2026-12-04T02:41:03Z",
+    "t_inject": "2026-12-04T02:46:03Z",
+    "end": "2026-12-04T02:51:03Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "durations_s": {
+    "preflight": 0.081,
+    "kubectl": 0.504,
+    "prometheus": 5.788,
+    "loki": 0.245,
+    "jaeger": 15.482,
+    "write": 0.014,
+    "total": 22.115
+  },
+  "parameters": {
+    "case_id": "case-2010",
+    "t_inject": "2026-12-04T02:46:03Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "candidates": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "topology_file": "topologia-extraida.txt",
+    "output_dir": "C:\\rca_runs\\export_propios_v2",
+    "overwrite": false,
+    "prometheus_url": "http://localhost:9090",
+    "loki_url": "http://localhost:3100",
+    "jaeger_url": "http://localhost:16686",
+    "namespace": "online-boutique",
+    "kube_context": "docker-desktop",
+    "kubectl_binary": "kubectl",
+    "other_injections": [
+      "2026-12-03T22:53:28Z",
+      "2026-12-03T23:07:27Z",
+      "2026-12-03T23:21:24Z",
+      "2026-12-03T23:36:43Z",
+      "2026-12-03T23:56:04Z",
+      "2026-12-04T00:10:04Z",
+      "2026-12-04T00:25:02Z",
+      "2026-12-04T00:43:17Z",
+      "2026-12-04T00:57:53Z"
+    ],
+    "allow_unknown_window_cleanliness": false,
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300,
+    "jaeger_memory_guard": 0.7,
+    "prom_step_seconds": 15,
+    "prom_rate_window": "1m",
+    "http_timeout": 5.0,
+    "events_ttl_seconds": 3600,
+    "dry_run": false,
+    "other_intervals": [
+      [
+        "2026-12-03T22:53:28Z",
+        "2026-12-03T22:59:39.883190Z"
+      ],
+      [
+        "2026-12-03T23:07:27Z",
+        "2026-12-03T23:13:45Z"
+      ],
+      [
+        "2026-12-03T23:21:24Z",
+        "2026-12-03T23:27:37.649613Z"
+      ],
+      [
+        "2026-12-03T23:36:43Z",
+        "2026-12-03T23:42:58Z"
+      ],
+      [
+        "2026-12-03T23:56:04Z",
+        "2026-12-04T00:02:16.985319Z"
+      ],
+      [
+        "2026-12-04T00:10:04Z",
+        "2026-12-04T00:16:08.282603Z"
+      ],
+      [
+        "2026-12-04T00:25:02Z",
+        "2026-12-04T00:31:05.224455Z"
+      ],
+      [
+        "2026-12-04T00:43:17Z",
+        "2026-12-04T00:49:26.653640Z"
+      ],
+      [
+        "2026-12-04T00:57:53Z",
+        "2026-12-04T01:04:04Z"
+      ]
+    ],
+    "window_margin_seconds": 120,
+    "assumed_fault_duration_seconds": 360,
+    "candidates_effective": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "always_excluded": [
+      "loadgenerator",
+      "redis-cart",
+      "jaeger"
+    ],
+    "trace_emitters": [
+      "frontend",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "trace_non_emitters": [
+      "shippingservice",
+      "cartservice",
+      "adservice"
+    ]
+  },
+  "tool_versions": {
+    "python": "3.14.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "prometheus": {
+      "version": "3.16.0",
+      "revision": "e2e28adeee2c5883d000fc82aca6008cfbf7e96d",
+      "branch": "HEAD",
+      "buildUser": "root@880187fc0808",
+      "buildDate": "20261105-15:13:16",
+      "goVersion": "go1.27.3"
+    },
+    "loki": {
+      "version": "3.7.9",
+      "revision": "d3b4a2f7",
+      "branch": "release-3.7.x",
+      "buildUser": "root@buildkitsandbox",
+      "buildDate": "2026-10-20T21:43:00Z",
+      "goVersion": ""
+    },
+    "jaeger": {
+      "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+      "services_reported": [
+        "checkoutservice",
+        "recommendationservice",
+        "paymentservice",
+        "jaeger",
+        "emailservice",
+        "currencyservice",
+        "frontend",
+        "productcatalogservice"
+      ],
+      "version": "no expuesto por el API de consulta"
+    },
+    "kubernetes_server": {
+      "major": "1",
+      "minor": "36",
+      "emulationMajor": "1",
+      "emulationMinor": "36",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "35",
+      "gitVersion": "v1.36.1",
+      "gitCommit": "756939600b9a7180fc2df6550a4585b638875e67",
+      "gitTreeState": "clean",
+      "buildDate": "2026-05-12T09:51:34Z",
+      "goVersion": "go1.26.2",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kubectl_client": "no recolectado: el wrapper solo permite get/describe/logs (no 'version')"
+  },
+  "preflight": {
+    "prometheus": {
+      "url": "http://localhost:9090/-/ready",
+      "ok": true,
+      "latency_ms": 68.4
+    },
+    "loki": {
+      "url": "http://localhost:3100/ready",
+      "ok": true,
+      "latency_ms": 12.5
+    }
+  },
+  "jaeger_probe": {
+    "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+    "probe_service": "frontend",
+    "time_filter_verified": true,
+    "probe_traces": 5
+  },
+  "jaeger_memory": {
+    "evaluated_at": "2026-12-04T02:51:55.227738Z",
+    "lookback_seconds": 300,
+    "threshold": 0.7,
+    "pods": [
+      {
+        "pod": "jaeger-69f75dd6bd-7gfqp",
+        "memory_max_bytes": 374710272.0,
+        "limit_bytes": 1610612736.0,
+        "ratio": 0.2326507568359375
+      }
+    ],
+    "queries": {
+      "memory_max_bytes": "max by (pod) (max_over_time(container_memory_working_set_bytes{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\"}[5m]))",
+      "limit_bytes": "sum by (pod) (kube_pod_container_resource_limits{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\",resource=\"memory\",unit=\"byte\"})"
+    },
+    "errors": {},
+    "unknown": false,
+    "blocked": false
+  },
+  "jaeger_state": {
+    "before": {
+      "observed_at": "2026-12-04T02:51:55.257395Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-7gfqp",
+          "uid": "cf257118-b44a-4492-afd7-4d063b67f4e9",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "observed_at": "2026-12-04T02:52:10.554200Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-7gfqp",
+          "uid": "cf257118-b44a-4492-afd7-4d063b67f4e9",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "restarted_during_export": false,
+    "collection_attempted": true
+  },
+  "truncation": {
+    "loki": {
+      "adservice": {
+        "lines": 897,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "cartservice": {
+        "lines": 1618,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "checkoutservice": {
+        "lines": 135,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "currencyservice": {
+        "lines": 4928,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "emailservice": {
+        "lines": 45,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "frontend": {
+        "lines": 5296,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "paymentservice": {
+        "lines": 90,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "productcatalogservice": {
+        "lines": 0,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "recommendationservice": {
+        "lines": 1108,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "shippingservice": {
+        "lines": 850,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      }
+    },
+    "jaeger": {
+      "checkoutservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      }
+    }
+  },
+  "any_truncated": false,
+  "limits": {
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300
+  },
+  "http": {
+    "requests": 539,
+    "bytes_received": 131074061
+  },
+  "kubectl_commands": [
+    "get --context docker-desktop --namespace online-boutique svc -o json",
+    "get --context docker-desktop --namespace online-boutique pods -o json",
+    "get --context docker-desktop --namespace online-boutique events -o json",
+    "get --context docker-desktop --raw /version",
+    "get --context docker-desktop pods --namespace monitoring -o json",
+    "get --context docker-desktop pods --namespace monitoring -o json"
+  ],
+  "topology_file_sha256": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+  "files": {
+    "metrics.json": {
+      "sha256": "18cdb57b90a5871a61a7141266e3805ef296baeafbfec5549c17ac4da298ab29",
+      "bytes": 242526
+    },
+    "logs.jsonl": {
+      "sha256": "35b2ea853d4982f0e5f710e64e99a3f2eacb2443654673d2b396707b5f1dd745",
+      "bytes": 6497507
+    },
+    "traces_agg.json": {
+      "sha256": "aa590b3a051840efb8ac051e130f14b89ae020afac077eef21657be22be47eb0",
+      "bytes": 17270
+    },
+    "k8s_state.json": {
+      "sha256": "145d2d2d9ec00735dc7333d5965ae1c41e01ea4f614e783bf41dbb29d5727fe7",
+      "bytes": 8019
+    },
+    "ip_to_service.json": {
+      "sha256": "656ff4f64b2becebbd51be495d18dee5971aa6a6b00da7c0919d89d8eb0591d0",
+      "bytes": 4573
+    },
+    "missing_signals.json": {
+      "sha256": "6536afd8a023973a614b8f8dab2767ee94a76968f37f655ccf80276ab1e71030",
+      "bytes": 1458
+    }
+  },
+  "hash_algorithm": "sha256",
+  "logs_recuperados": {
+    "fecha": "2026-12-05T22:27:48.850391Z",
+    "selectores": {
+      "adservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(adservice-7dd46d9b8d-c9pmz)\"}",
+      "cartservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(cartservice-7ffdf988dc-74t75)\"}",
+      "checkoutservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(checkoutservice-79f86d98c6-vzx78)\"}",
+      "currencyservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(currencyservice-5dd5dd488c-q2wmn)\"}",
+      "emailservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(emailservice-66c94495b-t9j5l)\"}",
+      "frontend": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(frontend-77ffb95f54-fwfkl)\"}",
+      "paymentservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(paymentservice-78c457945c-rsnhx)\"}",
+      "productcatalogservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"^$\"}",
+      "recommendationservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(recommendationservice-5d48f77999-rvj7x)\"}",
+      "shippingservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(shippingservice-5454f646c8-8hrh8)\"}"
+    },
+    "exporter_version": "0.3.1",
+    "hashes": {
+      "logs.jsonl": {
+        "anterior": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "nuevo": {
+          "sha256": "35b2ea853d4982f0e5f710e64e99a3f2eacb2443654673d2b396707b5f1dd745",
+          "bytes": 6497507
+        },
+        "alcance": "archivo_completo"
+      },
+      "metrics.json": {
+        "anterior": {
+          "sha256": "46ccb4531c624ae4d4dbb98df09326ce85bab0fcbd24001bc5c668beccba4f29",
+          "bytes": 242490
+        },
+        "nuevo": {
+          "sha256": "18cdb57b90a5871a61a7141266e3805ef296baeafbfec5549c17ac4da298ab29",
+          "bytes": 242526
+        },
+        "alcance": "archivo_completo"
+      },
+      "missing_signals.json": {
+        "anterior": {
+          "sha256": "db6d7a1cbd2a7cb16b3b58b6a5bdeb2826d2a46854cdf040473c8bfac5e95777",
+          "bytes": 1210
+        },
+        "nuevo": {
+          "sha256": "6536afd8a023973a614b8f8dab2767ee94a76968f37f655ccf80276ab1e71030",
+          "bytes": 1458
+        },
+        "alcance": "archivo_completo"
+      },
+      "manifest.json": {
+        "anterior": {
+          "sha256": "dc06da59bd6db54014918ea709bcd03f170cc1e6b99dd27809bee4f46db35918",
+          "bytes": 14989
+        },
+        "nuevo": {
+          "sha256": "75f99af4de08e637250de9073483b7811967d01bfe7a2c9ed793faa1c4ef5678",
+          "bytes": 15015
+        },
+        "alcance_anterior": "archivo_completo",
+        "alcance_nuevo": "dumps(manifest sin logs_recuperados)"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+position,job,state,attempts,status,top1,top1_type,ranking,input_tokens,cached_input_tokens,output_tokens,tool_calls,seconds,forced_roles,usage_complete
+2,b1/case-0003,quality_failure,1,,,,,,,,,,,
+3,b1/case-0002,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontendservice""]",209911,157824,5067,42,105.90599999998813,[],True
+6,b1/case-0011,accepted,1,diagnosed,productcatalogservice,cpu,"[""productcatalogservice"", ""recommendationservice"", ""frontend""]",133204,81664,3065,46,73.67199999999139,[],True
+8,b1/case-0001,accepted,1,diagnosed,checkoutservice,cpu,"[""checkoutservice"", ""emailservice"", ""cartservice""]",196769,149248,3303,63,101.29699999999139,[],True
+10,b1/case-0007,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""cartservice"", ""emailservice""]",191941,138880,5368,58,113.40600000001723,[],True
+12,b1/case-0004,accepted,1,diagnosed,recommendationservice,unknown,"[""recommendationservice"", ""productcatalogservice"", ""checkoutservice""]",337711,277888,3999,63,130.70300000000861,[],True
+14,b1/case-0010,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""frontend"", ""checkoutservice""]",154733,96128,3381,48,77.68799999999464,[],True
+16,b1/case-0008,accepted,1,diagnosed,currencyservice,unknown,"[""currencyservice"", ""checkoutservice"", ""frontend""]",200831,137344,4619,59,97.60999999998603,[],True
+17,b1/case-0009,accepted,1,diagnosed,currencyservice,network_delay,"[""currencyservice"", ""checkoutservice"", ""frontend""]",261578,179456,3679,29,80.40599999998813,[],True
+20,b1/case-0012,accepted,1,diagnosed,productcatalogservice,unknown,"[""productcatalogservice"", ""recommendationservice"", ""checkoutservice""]",268450,170880,4582,64,101.35999999998603,[],True
+21,b1/case-0006,accepted,1,diagnosed,checkoutservice,unknown,"[""checkoutservice"", ""shippingservice"", ""paymentservice""]",230943,165632,5590,65,118.96900000001187,[],True
+24,b1/case-0005,accepted,1,diagnosed,checkoutservice,network_delay,"[""checkoutservice"", ""shippingservice"", ""emailservice""]",245130,181504,3898,51,83.51500000001397,[],True

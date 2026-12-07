@@ -1,0 +1,12 @@
+{
+  "extends": "experiment_http.json",
+  "model_id": "nvidia/nemotron-3.5-bolt-e4b",
+  "http": {
+    "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+    "key_env": "NVIDIA_API_KEY",
+    "output_limit_parameter": "max_tokens",
+    "allowed_parameters": ["temperature", "top_p", "seed", "chat_template_kwargs", "parallel_tool_calls", "tool_choice"]
+  },
+  "budget": {"llm_calls": 60, "tool_calls": 100, "tokens": 300000, "seconds": 600},
+  "batch_limits": {"max_total_tokens": 400000, "max_total_llm_calls": 100, "max_total_seconds": 900}
+}

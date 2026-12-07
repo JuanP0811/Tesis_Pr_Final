@@ -1,0 +1,120 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-c2df3c29",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-6310e449",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization"],
+      "evidence_id": "EV-b92aea3d",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization"],
+      "evidence_id": "EV-6dce34e8",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization"],
+      "evidence_id": "EV-353c5ebc",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["localization"],
+      "evidence_id": "EV-b7ca554e",
+      "inference_level": "direct",
+      "suspected_fault": "network_delay"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-df899878",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-6c9d8885",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-1c160c0a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-f785b018",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-b093e800",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context"],
+      "evidence_id": "EV-28eb8572",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "checkoutservice es el candidato con mayor sustento: sus probes registraron timeouts y las llamadas desde checkout hacia varios servicios muestran aumentos marcados de latencia p90, mientras que las llamadas del frontend a algunos de esos mismos destinos permanecen rápidas.",
+    "La latencia observada en trazas no distingue por sí sola entre demora dentro de checkoutservice, la red de sus llamadas salientes o demora del destino en esa ruta. CPU y memoria de checkoutservice bajaron entre ventanas; no hay evidencia suficiente para atribuir CPU, memoria, OOMKilled o crash loop.",
+    "Productcatalogservice y shippingservice son alternativas débiles porque las llamadas desde checkout hacia ellos se demoraron, pero el tráfico desde frontend hacia esos destinos fue rápido. Las trazas de servidor de shippingservice no están disponibles."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "Los timeouts de probes junto con la latencia p90 elevada en PlaceOrder y en varias llamadas salientes desde checkoutservice localizan el problema en checkoutservice o en sus rutas de salida. La duración elevada y la ausencia de errores en esas aristas son compatibles con network_delay, aunque no identifican dónde ocurre la demora.",
+      "confidence": 0.82,
+      "evidence_ids": [
+        "EV-c2df3c29",
+        "EV-6310e449",
+        "EV-b92aea3d",
+        "EV-6dce34e8",
+        "EV-353c5ebc",
+        "EV-b7ca554e",
+        "EV-f785b018",
+        "EV-b093e800"
+      ],
+      "failure_type": "network_delay",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "La llamada de checkoutservice a GetProduct presenta una cola de latencia elevada, por lo que una demora específica de esa ruta hacia productcatalogservice sigue siendo posible. Sin embargo, las llamadas de frontend a ese servicio y sus probes se mantienen rápidas.",
+      "confidence": 0.11,
+      "evidence_ids": [
+        "EV-b92aea3d",
+        "EV-df899878"
+      ],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "Las llamadas de checkoutservice a shippingservice también tienen una latencia p90 elevada. Las llamadas de frontend a shippingservice son mucho más rápidas; como no hay trazas propias de shippingservice, la evidencia no permite descartarlo por completo como alternativa.",
+      "confidence": 0.06,
+      "evidence_ids": [
+        "EV-b7ca554e",
+        "EV-28eb8572"
+      ],
+      "failure_type": "unknown",
+      "service": "shippingservice"
+    }
+  ],
+  "status": "diagnosed"
+}

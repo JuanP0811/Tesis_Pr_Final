@@ -1,0 +1,56 @@
+# Secretos, credenciales, sesiones y variables de entorno locales (nunca subir a GitHub)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*credentials*.json
+auth.json
+.codex/
+.npmrc
+kubeconfig
+*.kubeconfig
+id_rsa*
+id_ed25519*
+
+# Entornos virtuales y cachés de Python
+.venv/
+.venv-native/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp*/
+.test-work/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Binarios externos instalados por setup.ps1 (Codex CLI 0.167.2 > 100 MB)
+codex-0.167.2/
+P1v4/tools/
+agentes_v2_luna/tools/
+
+# Enlaces de datasets generados por setup.ps1 (apuntan a datasets/)
+agentes_v2_luna/fixtures_rcaeval
+agentes_v2_luna/fixtures_propios_v4
+agentes_v2_luna/fixtures_reales
+P1v4/fixtures_rcaeval
+P1v4/fixtures_propios_v4
+P1v4/fixtures_reales
+
+# Salidas temporales de ejecuciones nuevas o pruebas en local
+**/prepared/
+exportador/runs/
+exportador/runs_dev/
+exportador/runs_synthetic/
+ejecutor_campana/ejecutor_test_*/
+ejecutor_campana/exp_test_*/
+ejecutor_campana/state_test_*/
+ejecutor_campana/campaign-v1-*/
+ejecutor_campana/tests/ejecutor_test_*/
+ejecutor_campana/tests/exp_test_*/
+ejecutor_campana/tests/state_test_*/
+ejecutor_campana/tests/campaign-v1-*/
+*.lock

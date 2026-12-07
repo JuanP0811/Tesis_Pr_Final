@@ -1,0 +1,208 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r2\\runs\\p1-case-0004-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0004",
+  "case_id": "case-0004",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 380416,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-0de9b3ba",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-af3d62e0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-cfb78284",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-b6d800ee",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-3ed3ff09",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-50cb9883",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-3b54f583",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-99cec4cd",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-8458911e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-d469e8ad",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-59cea1a6",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-c95ad018",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-d2e673ea",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-a949b34b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las métricas muestran cambios agregados y sus unidades no están certificadas; no identifican por sí solas el mecanismo. No hay datos de Kubernetes, terminaciones, reinicios ni límites de recursos para confirmar OOMKilled, CrashLoopBackOff o saturación.",
+        "Las duraciones cliente incluyen red y espera; los spans servidor excluyen esos componentes. Las trazas no permiten separar demora o pérdida de red de espera o carga en el servicio.",
+        "La latencia de productcatalogservice aumenta mucho en métricas, pero los spans servidor de sus operaciones observadas permanecen aproximadamente estables. Esta discrepancia reduce la certeza de atribuirle el origen.",
+        "La evidencia permite priorizar recommendationservice; no establece la familia de fallo."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La duración propia de ListRecommendations en el servidor aumenta marcadamente en POST, y sus métricas propias muestran aumentos de latencia, memoria y sockets pese a menor workload. Esto sitúa la señal más consistente en recommendationservice. Sus llamadas a productcatalogservice también son lentas, pero la duración servidor de productcatalogservice permanece similar, por lo que la evidencia no identifica el mecanismo ni demuestra causalidad definitiva.",
+          "confidence": 0.88,
+          "evidence_ids": [
+            "EV-0de9b3ba",
+            "EV-af3d62e0",
+            "EV-cfb78284",
+            "EV-b6d800ee",
+            "EV-3ed3ff09"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Las métricas propias muestran aumentos muy grandes en las latencias de productcatalogservice, junto con más memoria y sockets y menor workload. Esto lo hace una alternativa plausible. Sin embargo, las duraciones servidor observadas para GetProduct y ListProducts se mantienen aproximadamente estables, así que las métricas no bastan para localizar allí el origen.",
+          "confidence": 0.56,
+          "evidence_ids": [
+            "EV-50cb9883",
+            "EV-3b54f583",
+            "EV-99cec4cd",
+            "EV-8458911e",
+            "EV-d469e8ad",
+            "EV-59cea1a6"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "checkoutservice muestra mayor latencia propia en métricas y en sus spans servidor de PlaceOrder, con menor workload. Es una alternativa menos sustentada: las observaciones no separan una causa propia de espera en sus dependencias o en la red.",
+          "confidence": 0.34,
+          "evidence_ids": [
+            "EV-c95ad018",
+            "EV-d2e673ea",
+            "EV-a949b34b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 588918,
+    "output_tokens": 16574,
+    "ranking": [
+      "recommendationservice",
+      "productcatalogservice",
+      "checkoutservice"
+    ],
+    "seconds": 417.728173,
+    "status": "diagnosed",
+    "tool_calls": 94,
+    "top1": "recommendationservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

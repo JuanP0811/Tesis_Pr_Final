@@ -1,0 +1,65 @@
+{
+  "abstained": true,
+  "abstention_reason": "NO_ELIGIBLE_CANDIDATE",
+  "agent_runs": {},
+  "b0_variant": "b0_mm",
+  "case_id": "case-2023",
+  "config_hash": "a8239833ceb2e58afff041eb18f91227ad68f6a84f78be01636870aa9a82ed48",
+  "diagnosis": {
+    "confidence": null,
+    "missing_signals": [
+      {
+        "reason": "truncated",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "truncated",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "no_data",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "no_data",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "no_data",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "no_data",
+        "signal": "traces",
+        "source": "jaeger"
+      },
+      {
+        "reason": "unavailable",
+        "signal": "traces",
+        "source": "jaeger"
+      }
+    ],
+    "ranking": []
+  },
+  "evidence_records": [],
+  "inference_level": "deterministic_rules",
+  "method": "b0",
+  "repetition": 1,
+  "statement": "Sin candidatos: ninguna evidencia local elegible.",
+  "tie_note": "Orden lexicográfico dentro de cada banda solo para serializar; no expresa prioridad. La evaluación de empates usa bandas, no posiciones. Confidence es prioridad normalizada, no probabilidad."
+}

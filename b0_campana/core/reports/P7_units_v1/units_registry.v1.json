@@ -1,0 +1,5011 @@
+{
+  "registry_version": "1.0.0",
+  "scope": "RE2-OB: fields declared by the four public neutral bundles only",
+  "purpose": "Advisory evidence register; not runtime configuration",
+  "activated": false,
+  "status_definitions": {
+    "confirmed": "Unidad documentada directamente para el campo del dataset.",
+    "proposed": "Hipótesis respaldada, sin cadena completa de correspondencia; verified_unit permanece unknown.",
+    "unknown": "Evidencia insuficiente o múltiples magnitudes posibles."
+  },
+  "unit_notation": {
+    "By": "byte",
+    "MB": "1000000 bytes",
+    "MiB": "1048576 bytes",
+    "cpu_core": "CPU seconds per wall-clock second",
+    "1": "dimensionless",
+    "%": "percent",
+    "{socket}": "count of sockets",
+    "{operation}": "count of IO operations"
+  },
+  "evidence_file": "evidence.json",
+  "source_index": "source_index.json",
+  "manifest_references": [
+    {
+      "path": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+      "sha256": "1efde910263591d86b19116689e76254677353ee27b4ab869bd476b40f680283"
+    },
+    {
+      "path": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+      "sha256": "f718dfc88ed8a8c112112a828f0fa0866f8346823ab31d8c9f2550ad3dd06179"
+    },
+    {
+      "path": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+      "sha256": "e444c0e66728996c145f15510f3e00d2f951fcf4f3fe9806be9b68bab1564a80"
+    },
+    {
+      "path": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+      "sha256": "319520ebd85e7018866ea3d6599ecb54ea80d5908acf8a53facb743e766ad90e"
+    }
+  ],
+  "fields": [
+    {
+      "id": "logs.timestamp",
+      "source": "logs",
+      "field": "timestamp",
+      "family": "logs_timestamp",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03",
+        "E21"
+      ],
+      "missing_link": "Los manifests locales declaran s; no se localizó normalización Vector/Loki/ES→logs.timestamp. No trasladar unidad del timestamp de logs internos de Jaeger.",
+      "conditional_transformations": [
+        {
+          "formula": "x * 1000000000",
+          "only_if": "confirmación del exportador de logs de que el entero es Unix seconds",
+          "target_unit": "ns",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-ac0e6f30fdf1",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-da54c89428af",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-ee28f7e07220",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-4d06d37b271e",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_cpu",
+      "source": "metrics",
+      "field": "adservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_diskio",
+      "source": "metrics",
+      "field": "adservice_diskio",
+      "family": "diskio",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "By",
+        "By/s",
+        "{operation}",
+        "{operation}/s",
+        "s",
+        "1"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E07",
+        "E21"
+      ],
+      "missing_link": "DiskIO cAdvisor tiene múltiples magnitudes. Faltan métrica original, rate, lecturas/escrituras y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_fs_reads_bytes_total[window])",
+          "only_if": "contador de bytes de lectura y ventana exactos confirmados",
+          "target_unit": "By/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_error",
+      "source": "metrics",
+      "field": "adservice_error",
+      "family": "error",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s",
+        "1",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Faltan consulta, filtro HTTP/gRPC, rate, denominador y factor porcentual. No inferir por rango de valores.",
+      "conditional_transformations": [
+        {
+          "formula": "100 * error_fraction",
+          "only_if": "se confirma ratio adimensional 0–1 con denominador explícito",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_latency-50",
+      "source": "metrics",
+      "field": "adservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_latency-90",
+      "source": "metrics",
+      "field": "adservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_mem",
+      "source": "metrics",
+      "field": "adservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_socket",
+      "source": "metrics",
+      "field": "adservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.adservice_workload",
+      "source": "metrics",
+      "field": "adservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_cpu",
+      "source": "metrics",
+      "field": "cartservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_diskio",
+      "source": "metrics",
+      "field": "cartservice_diskio",
+      "family": "diskio",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "By",
+        "By/s",
+        "{operation}",
+        "{operation}/s",
+        "s",
+        "1"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E07",
+        "E21"
+      ],
+      "missing_link": "DiskIO cAdvisor tiene múltiples magnitudes. Faltan métrica original, rate, lecturas/escrituras y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_fs_reads_bytes_total[window])",
+          "only_if": "contador de bytes de lectura y ventana exactos confirmados",
+          "target_unit": "By/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_latency-50",
+      "source": "metrics",
+      "field": "cartservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_latency-90",
+      "source": "metrics",
+      "field": "cartservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_mem",
+      "source": "metrics",
+      "field": "cartservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_socket",
+      "source": "metrics",
+      "field": "cartservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.cartservice_workload",
+      "source": "metrics",
+      "field": "cartservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_cpu",
+      "source": "metrics",
+      "field": "checkoutservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_latency-50",
+      "source": "metrics",
+      "field": "checkoutservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_latency-90",
+      "source": "metrics",
+      "field": "checkoutservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_mem",
+      "source": "metrics",
+      "field": "checkoutservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_socket",
+      "source": "metrics",
+      "field": "checkoutservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.checkoutservice_workload",
+      "source": "metrics",
+      "field": "checkoutservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_cpu",
+      "source": "metrics",
+      "field": "currencyservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_error",
+      "source": "metrics",
+      "field": "currencyservice_error",
+      "family": "error",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s",
+        "1",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Faltan consulta, filtro HTTP/gRPC, rate, denominador y factor porcentual. No inferir por rango de valores.",
+      "conditional_transformations": [
+        {
+          "formula": "100 * error_fraction",
+          "only_if": "se confirma ratio adimensional 0–1 con denominador explícito",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_latency-50",
+      "source": "metrics",
+      "field": "currencyservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_latency-90",
+      "source": "metrics",
+      "field": "currencyservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_mem",
+      "source": "metrics",
+      "field": "currencyservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_socket",
+      "source": "metrics",
+      "field": "currencyservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.currencyservice_workload",
+      "source": "metrics",
+      "field": "currencyservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_cpu",
+      "source": "metrics",
+      "field": "emailservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_diskio",
+      "source": "metrics",
+      "field": "emailservice_diskio",
+      "family": "diskio",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "By",
+        "By/s",
+        "{operation}",
+        "{operation}/s",
+        "s",
+        "1"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E07",
+        "E21"
+      ],
+      "missing_link": "DiskIO cAdvisor tiene múltiples magnitudes. Faltan métrica original, rate, lecturas/escrituras y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_fs_reads_bytes_total[window])",
+          "only_if": "contador de bytes de lectura y ventana exactos confirmados",
+          "target_unit": "By/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_latency-50",
+      "source": "metrics",
+      "field": "emailservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_latency-90",
+      "source": "metrics",
+      "field": "emailservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_mem",
+      "source": "metrics",
+      "field": "emailservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_socket",
+      "source": "metrics",
+      "field": "emailservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.emailservice_workload",
+      "source": "metrics",
+      "field": "emailservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend-external_error",
+      "source": "metrics",
+      "field": "frontend-external_error",
+      "family": "error",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s",
+        "1",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Faltan consulta, filtro HTTP/gRPC, rate, denominador y factor porcentual. No inferir por rango de valores.",
+      "conditional_transformations": [
+        {
+          "formula": "100 * error_fraction",
+          "only_if": "se confirma ratio adimensional 0–1 con denominador explícito",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend-external_workload",
+      "source": "metrics",
+      "field": "frontend-external_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_cpu",
+      "source": "metrics",
+      "field": "frontend_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_error",
+      "source": "metrics",
+      "field": "frontend_error",
+      "family": "error",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s",
+        "1",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Faltan consulta, filtro HTTP/gRPC, rate, denominador y factor porcentual. No inferir por rango de valores.",
+      "conditional_transformations": [
+        {
+          "formula": "100 * error_fraction",
+          "only_if": "se confirma ratio adimensional 0–1 con denominador explícito",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_latency-50",
+      "source": "metrics",
+      "field": "frontend_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_latency-90",
+      "source": "metrics",
+      "field": "frontend_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_mem",
+      "source": "metrics",
+      "field": "frontend_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_socket",
+      "source": "metrics",
+      "field": "frontend_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.frontend_workload",
+      "source": "metrics",
+      "field": "frontend_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_cpu",
+      "source": "metrics",
+      "field": "paymentservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_latency-50",
+      "source": "metrics",
+      "field": "paymentservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_latency-90",
+      "source": "metrics",
+      "field": "paymentservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_mem",
+      "source": "metrics",
+      "field": "paymentservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_socket",
+      "source": "metrics",
+      "field": "paymentservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.paymentservice_workload",
+      "source": "metrics",
+      "field": "paymentservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_cpu",
+      "source": "metrics",
+      "field": "productcatalogservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_error",
+      "source": "metrics",
+      "field": "productcatalogservice_error",
+      "family": "error",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s",
+        "1",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Faltan consulta, filtro HTTP/gRPC, rate, denominador y factor porcentual. No inferir por rango de valores.",
+      "conditional_transformations": [
+        {
+          "formula": "100 * error_fraction",
+          "only_if": "se confirma ratio adimensional 0–1 con denominador explícito",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_latency-50",
+      "source": "metrics",
+      "field": "productcatalogservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_latency-90",
+      "source": "metrics",
+      "field": "productcatalogservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_mem",
+      "source": "metrics",
+      "field": "productcatalogservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_socket",
+      "source": "metrics",
+      "field": "productcatalogservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.productcatalogservice_workload",
+      "source": "metrics",
+      "field": "productcatalogservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_cpu",
+      "source": "metrics",
+      "field": "recommendationservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_diskio",
+      "source": "metrics",
+      "field": "recommendationservice_diskio",
+      "family": "diskio",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "By",
+        "By/s",
+        "{operation}",
+        "{operation}/s",
+        "s",
+        "1"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E07",
+        "E21"
+      ],
+      "missing_link": "DiskIO cAdvisor tiene múltiples magnitudes. Faltan métrica original, rate, lecturas/escrituras y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_fs_reads_bytes_total[window])",
+          "only_if": "contador de bytes de lectura y ventana exactos confirmados",
+          "target_unit": "By/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_latency-50",
+      "source": "metrics",
+      "field": "recommendationservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_latency-90",
+      "source": "metrics",
+      "field": "recommendationservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_mem",
+      "source": "metrics",
+      "field": "recommendationservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_socket",
+      "source": "metrics",
+      "field": "recommendationservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.recommendationservice_workload",
+      "source": "metrics",
+      "field": "recommendationservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.redis_cpu",
+      "source": "metrics",
+      "field": "redis_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.redis_diskio",
+      "source": "metrics",
+      "field": "redis_diskio",
+      "family": "diskio",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "By",
+        "By/s",
+        "{operation}",
+        "{operation}/s",
+        "s",
+        "1"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E07",
+        "E21"
+      ],
+      "missing_link": "DiskIO cAdvisor tiene múltiples magnitudes. Faltan métrica original, rate, lecturas/escrituras y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_fs_reads_bytes_total[window])",
+          "only_if": "contador de bytes de lectura y ventana exactos confirmados",
+          "target_unit": "By/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.redis_mem",
+      "source": "metrics",
+      "field": "redis_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.redis_socket",
+      "source": "metrics",
+      "field": "redis_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_cpu",
+      "source": "metrics",
+      "field": "shippingservice_cpu",
+      "family": "cpu",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "s_cpu",
+        "cpu_core",
+        "%"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E05",
+        "E21"
+      ],
+      "missing_link": "Falta PromQL, rate/irate, factor 100, agregación y denominador de CPU/límite/nodo.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(container_cpu_usage_seconds_total[window])",
+          "only_if": "contador CPU-segundos y ventana/rate exactos confirmados",
+          "target_unit": "cpu_core",
+          "executed": false
+        },
+        {
+          "formula": "100 * cpu_core / allocated_cpu_core",
+          "only_if": "denominador y población explícitos; no equivale a multiplicar siempre por 100",
+          "target_unit": "%",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_latency-50",
+      "source": "metrics",
+      "field": "shippingservice_latency-50",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_latency-90",
+      "source": "metrics",
+      "field": "shippingservice_latency-90",
+      "family": "latency",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s",
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21",
+        "E22"
+      ],
+      "missing_link": "Istio nativo es ms; /1000 confirmado solo para p90 RE2-TT. Falta consulta OB p50/p90, filtros y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000",
+          "only_if": "se demuestra que OB almacena milliseconds sin división previa",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x",
+          "only_if": "se demuestra que la consulta OB ya divide milliseconds entre 1000",
+          "target_unit": "s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_mem",
+      "source": "metrics",
+      "field": "shippingservice_mem",
+      "family": "memory",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "By",
+      "candidate_units": [
+        "By"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E06",
+        "E13",
+        "E14",
+        "E21"
+      ],
+      "missing_link": "Preprocesador espera bytes; falta variante cAdvisor (usage/working_set/rss), agregación y consulta de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "valor nativo confirmado en bytes y destino MB decimal",
+          "target_unit": "MB",
+          "executed": false
+        },
+        {
+          "formula": "x / 1048576",
+          "only_if": "valor nativo confirmado en bytes y destino MiB binario",
+          "target_unit": "MiB",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_socket",
+      "source": "metrics",
+      "field": "shippingservice_socket",
+      "family": "socket",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "{socket}",
+      "candidate_units": [
+        "{socket}"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E08",
+        "E21"
+      ],
+      "missing_link": "container_sockets cuenta sockets; falta probar mapeo _socket, agregación y normalización del dataset.",
+      "conditional_transformations": [
+        {
+          "formula": "x",
+          "only_if": "mapeo directo o suma de container_sockets sin normalización confirmado",
+          "target_unit": "{socket}",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.shippingservice_workload",
+      "source": "metrics",
+      "field": "shippingservice_workload",
+      "family": "workload",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [
+        "request",
+        "request/s"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E09",
+        "E21"
+      ],
+      "missing_link": "Falta distinguir contador, increase o rate; faltan ventana, reporter y agregación.",
+      "conditional_transformations": [
+        {
+          "formula": "rate(istio_requests_total[window])",
+          "only_if": "confirmados contador, población y ventana; no aplicar rate de nuevo a una tasa",
+          "target_unit": "request/s",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "float64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "metrics.time",
+      "source": "metrics",
+      "field": "time",
+      "family": "metrics_timestamp",
+      "status": "confirmed",
+      "verified_unit": "s",
+      "proposed_unit": "s",
+      "candidate_units": [
+        "s"
+      ],
+      "confirmation_scope": "dataset_documentation",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E04"
+      ],
+      "missing_link": "La documentación actual confirma la unidad del campo; no se cotejaron originales privados ni revisiones históricas.",
+      "conditional_transformations": [
+        {
+          "formula": "x * 1000000000",
+          "only_if": "timestamp Unix en segundos documentado y sin overflow",
+          "target_unit": "ns",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-73057587f48b",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-a680da7bd287",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-7615dfddae11",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-55f4a85fcb71",
+          "logical_type": "int64",
+          "contract_unit": "s",
+          "contract_status": "documented"
+        }
+      ]
+    },
+    {
+      "id": "traces.duration",
+      "source": "traces",
+      "field": "duration",
+      "family": "span_duration",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "us",
+      "candidate_units": [
+        "us"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03",
+        "E10",
+        "E11",
+        "E12",
+        "E15",
+        "E16",
+        "E21"
+      ],
+      "missing_link": "Convención Jaeger y consumidores consistente con us; exportador no localizado. Mantener duration unknown en bundles actuales.",
+      "conditional_transformations": [
+        {
+          "formula": "x / 1000000",
+          "only_if": "duration exportado sin escalado desde Jaeger microseconds",
+          "target_unit": "s",
+          "executed": false
+        },
+        {
+          "formula": "x / 1000",
+          "only_if": "duration exportado sin escalado desde Jaeger microseconds",
+          "target_unit": "ms",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-9bb3e62aacda",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-e4a6f4de42fd",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-e873a54afe40",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-008432db8c7f",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "traces.startTime",
+      "source": "traces",
+      "field": "startTime",
+      "family": "span_start",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "us",
+      "candidate_units": [
+        "us"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03",
+        "E10",
+        "E11",
+        "E12",
+        "E16",
+        "E21"
+      ],
+      "missing_link": "Manifest declara us y Jaeger lo documenta; falta enlace explícito ES→traces.csv de RE2-OB.",
+      "conditional_transformations": [
+        {
+          "formula": "x * 1000",
+          "only_if": "exportación preserva epoch microseconds de Jaeger",
+          "target_unit": "ns",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-9bb3e62aacda",
+          "logical_type": "int64",
+          "contract_unit": "us",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-e4a6f4de42fd",
+          "logical_type": "int64",
+          "contract_unit": "us",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-e873a54afe40",
+          "logical_type": "int64",
+          "contract_unit": "us",
+          "contract_status": "documented"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-008432db8c7f",
+          "logical_type": "int64",
+          "contract_unit": "us",
+          "contract_status": "documented"
+        }
+      ]
+    },
+    {
+      "id": "traces.startTimeMillis",
+      "source": "traces",
+      "field": "startTimeMillis",
+      "family": "span_start_millis",
+      "status": "proposed",
+      "verified_unit": "unknown",
+      "proposed_unit": "ms",
+      "candidate_units": [
+        "ms"
+      ],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03",
+        "E11",
+        "E12",
+        "E21"
+      ],
+      "missing_link": "Falta comprobar que el exportador conserva startTimeMillis de Jaeger ES.",
+      "conditional_transformations": [
+        {
+          "formula": "x * 1000000",
+          "only_if": "exportación preserva epoch milliseconds de Jaeger ES",
+          "target_unit": "ns",
+          "executed": false
+        }
+      ],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-9bb3e62aacda",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-e4a6f4de42fd",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-e873a54afe40",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-008432db8c7f",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "traces.statusCode",
+      "source": "traces",
+      "field": "statusCode",
+      "family": "status_code",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03"
+      ],
+      "missing_link": "Código discreto; no es magnitud física. No se establece si HTTP, gRPC u otra codificación.",
+      "conditional_transformations": [],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-9bb3e62aacda",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-e4a6f4de42fd",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-e873a54afe40",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-008432db8c7f",
+          "logical_type": "int64",
+          "contract_unit": "unknown",
+          "contract_status": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "traces.time",
+      "source": "traces",
+      "field": "time",
+      "family": "trace_display_time",
+      "status": "unknown",
+      "verified_unit": "unknown",
+      "proposed_unit": null,
+      "candidate_units": [],
+      "confirmation_scope": "not_confirmed_for_RE2_OB",
+      "evidence_ids": [
+        "E03"
+      ],
+      "missing_link": "Campo time auxiliar de texto: formato, zona horaria y relación con startTime no documentados en las fuentes revisadas.",
+      "conditional_transformations": [],
+      "transformations_enabled": false,
+      "observed_in": [
+        {
+          "manifest": "b0_baseline/bundles/bundle-6d7ed1e4-a1d3-40f7-a352-7c2399d0e304/run_manifest.json",
+          "source_alias": "src-9bb3e62aacda",
+          "logical_type": "large_string",
+          "contract_unit": "unknown",
+          "contract_status": "missing_declaration"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-8051bbf2-bc01-4fcb-83f1-c7a3fe37e825/run_manifest.json",
+          "source_alias": "src-e4a6f4de42fd",
+          "logical_type": "large_string",
+          "contract_unit": "unknown",
+          "contract_status": "missing_declaration"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-dc8e134e-59f5-475e-8004-6bcc614977b7/run_manifest.json",
+          "source_alias": "src-e873a54afe40",
+          "logical_type": "large_string",
+          "contract_unit": "unknown",
+          "contract_status": "missing_declaration"
+        },
+        {
+          "manifest": "b0_baseline/bundles/bundle-86f357c2-7d5b-4edb-931f-898411f63240/run_manifest.json",
+          "source_alias": "src-008432db8c7f",
+          "logical_type": "large_string",
+          "contract_unit": "unknown",
+          "contract_status": "missing_declaration"
+        }
+      ]
+    }
+  ],
+  "excluded_nonphysical_string_fields": [
+    {
+      "source": "logs",
+      "field": "container_name"
+    },
+    {
+      "source": "logs",
+      "field": "message"
+    },
+    {
+      "source": "traces",
+      "field": "methodName"
+    },
+    {
+      "source": "traces",
+      "field": "operationName"
+    },
+    {
+      "source": "traces",
+      "field": "parentSpanID"
+    },
+    {
+      "source": "traces",
+      "field": "serviceName"
+    },
+    {
+      "source": "traces",
+      "field": "spanID"
+    },
+    {
+      "source": "traces",
+      "field": "traceID"
+    }
+  ],
+  "boundaries": {
+    "no_parquet_values_read": true,
+    "no_statistical_unit_inference": true,
+    "no_private_catalog_or_EGT_read": true,
+    "no_diagnosis_or_ranking": true,
+    "upstream_versions_are_deployment_proof": false,
+    "original_to_parquet_revalidation": false,
+    "os_isolation": "OS_ISOLATION_NOT_VERIFIED"
+  }
+}

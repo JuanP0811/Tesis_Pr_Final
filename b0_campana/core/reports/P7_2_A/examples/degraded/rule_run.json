@@ -1,0 +1,1039 @@
+{
+  "analytical": {
+    "catalog_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+    "configuration_sha256": "f68b96f1e153248fd65defa7ffc9a07aa1a3ba4d854656b21832d928997e02dc",
+    "correlation_limitations": [],
+    "correlations": [
+      {
+        "child": null,
+        "detail": {
+          "direction": "not_established",
+          "record_examples": [
+            {
+              "fact_id": "fact-e7a03e7187d14cceff3c39f2",
+              "owner": "service-a",
+              "row_index": 4,
+              "span_id": "post-trace-0-CLIENT"
+            },
+            {
+              "fact_id": "fact-c667e3ee8e861efce344fda4",
+              "owner": "service-b",
+              "row_index": 5,
+              "span_id": "post-trace-0-SERVER"
+            }
+          ],
+          "trace_id": "post-trace-0"
+        },
+        "fact_refs": [
+          "fact-c667e3ee8e861efce344fda4",
+          "fact-e7a03e7187d14cceff3c39f2"
+        ],
+        "granularity": "examples_only",
+        "level": 1,
+        "limitations": [
+          "examples_only_not_full_trace_coverage",
+          "same_trace_not_RPC"
+        ],
+        "link_id": "link-1cfac5d9626ec2864b4079630b4cd3afa019a427fba30ffe0d7cbfabf66d8b1a",
+        "operation": null,
+        "parent": null,
+        "phase": null,
+        "proof_refs": [],
+        "scope_key": "trace-examples-611b2fe96034e07ae3db84ee760bb083ea7555f0245d9fa1aa9ef78bdadfbb63"
+      },
+      {
+        "child": {
+          "canonical_key": null,
+          "canonical_name": null,
+          "local_key": "entity-a55094934200744f69adcbb5577a1bd62a273ac19ab1d0b95ac3a83ff0c4ab78",
+          "proof_refs": [],
+          "raw_kind": "span_owner",
+          "raw_name": "service-b",
+          "source_alias": "src-b5ac69fc467c",
+          "status": "unresolved"
+        },
+        "detail": {
+          "child_phase": "PRE",
+          "links": 2,
+          "parent_phase": "PRE"
+        },
+        "fact_refs": [
+          "fact-454b230a48f7fa2503eb0a40"
+        ],
+        "granularity": "aggregate_population",
+        "level": 2,
+        "limitations": [
+          "parent_child_not_automatically_RPC_or_causal"
+        ],
+        "link_id": "link-321ea547ff25f0b0837d90ae558f684810be5d53c2c9ab5996ed5c34d77657d8",
+        "operation": "Call",
+        "parent": {
+          "canonical_key": null,
+          "canonical_name": null,
+          "local_key": "entity-6e089e02b0f1af4359c1e70c0cc786f219b535a2a1a1e0cb55c4fb607f50e81f",
+          "proof_refs": [],
+          "raw_kind": "span_owner",
+          "raw_name": "service-a",
+          "source_alias": "src-b5ac69fc467c",
+          "status": "unresolved"
+        },
+        "phase": "PRE",
+        "proof_refs": [],
+        "scope_key": "relation-1f98d194f92fe227a3aafc7982db2aeafd64ad3685a08fabf5f25635795aa40d"
+      },
+      {
+        "child": null,
+        "detail": {
+          "direction": "not_established",
+          "record_examples": [
+            {
+              "fact_id": "fact-52a79d32fb09b07fe3f17e64",
+              "owner": "service-a",
+              "row_index": 2,
+              "span_id": "pre-trace-1-CLIENT"
+            },
+            {
+              "fact_id": "fact-6be7d4acd7c2e8db91288053",
+              "owner": "service-b",
+              "row_index": 3,
+              "span_id": "pre-trace-1-SERVER"
+            }
+          ],
+          "trace_id": "pre-trace-1"
+        },
+        "fact_refs": [
+          "fact-52a79d32fb09b07fe3f17e64",
+          "fact-6be7d4acd7c2e8db91288053"
+        ],
+        "granularity": "examples_only",
+        "level": 1,
+        "limitations": [
+          "examples_only_not_full_trace_coverage",
+          "same_trace_not_RPC"
+        ],
+        "link_id": "link-4c307a2407de5ec1f063239a8f3194f3f264b62322b661980b9c765c7df67c6d",
+        "operation": null,
+        "parent": null,
+        "phase": null,
+        "proof_refs": [],
+        "scope_key": "trace-examples-29e138e9facac8dff4cfed18ceab8a09097343515e5eab4d1589eab7d0694269"
+      },
+      {
+        "child": null,
+        "detail": {
+          "direction": "not_established",
+          "record_examples": [
+            {
+              "fact_id": "fact-52a79d32fb09b07fe3f17e64",
+              "owner": "service-a",
+              "row_index": 0,
+              "span_id": "pre-trace-0-CLIENT"
+            },
+            {
+              "fact_id": "fact-6be7d4acd7c2e8db91288053",
+              "owner": "service-b",
+              "row_index": 1,
+              "span_id": "pre-trace-0-SERVER"
+            }
+          ],
+          "trace_id": "pre-trace-0"
+        },
+        "fact_refs": [
+          "fact-52a79d32fb09b07fe3f17e64",
+          "fact-6be7d4acd7c2e8db91288053"
+        ],
+        "granularity": "examples_only",
+        "level": 1,
+        "limitations": [
+          "examples_only_not_full_trace_coverage",
+          "same_trace_not_RPC"
+        ],
+        "link_id": "link-75f1dd9abe885a608f17f31a3080fd0087d673cddf2e77acc6bd755ca0afffaa",
+        "operation": null,
+        "parent": null,
+        "phase": null,
+        "proof_refs": [],
+        "scope_key": "trace-examples-d421209ae3daf98606874a69b16dc04695f16364f463867cf51cad7f22bdcbab"
+      },
+      {
+        "child": {
+          "canonical_key": null,
+          "canonical_name": null,
+          "local_key": "entity-a55094934200744f69adcbb5577a1bd62a273ac19ab1d0b95ac3a83ff0c4ab78",
+          "proof_refs": [],
+          "raw_kind": "span_owner",
+          "raw_name": "service-b",
+          "source_alias": "src-b5ac69fc467c",
+          "status": "unresolved"
+        },
+        "detail": {
+          "child_phase": "POST",
+          "links": 2,
+          "parent_phase": "POST"
+        },
+        "fact_refs": [
+          "fact-dfa2b52f78b76138c8aa74c1"
+        ],
+        "granularity": "aggregate_population",
+        "level": 2,
+        "limitations": [
+          "parent_child_not_automatically_RPC_or_causal"
+        ],
+        "link_id": "link-d42666bb1acd15d0d9181a77f4dd135e69ce10fef10f382af99d524edb58ca7f",
+        "operation": "Call",
+        "parent": {
+          "canonical_key": null,
+          "canonical_name": null,
+          "local_key": "entity-6e089e02b0f1af4359c1e70c0cc786f219b535a2a1a1e0cb55c4fb607f50e81f",
+          "proof_refs": [],
+          "raw_kind": "span_owner",
+          "raw_name": "service-a",
+          "source_alias": "src-b5ac69fc467c",
+          "status": "unresolved"
+        },
+        "phase": "POST",
+        "proof_refs": [],
+        "scope_key": "relation-679528ebf5c55ae867f4edb74cfd03e612e31de19adf387e0f5d05695ff4159a"
+      },
+      {
+        "child": null,
+        "detail": {
+          "direction": "not_established",
+          "record_examples": [
+            {
+              "fact_id": "fact-e7a03e7187d14cceff3c39f2",
+              "owner": "service-a",
+              "row_index": 6,
+              "span_id": "post-trace-1-CLIENT"
+            },
+            {
+              "fact_id": "fact-c667e3ee8e861efce344fda4",
+              "owner": "service-b",
+              "row_index": 7,
+              "span_id": "post-trace-1-SERVER"
+            }
+          ],
+          "trace_id": "post-trace-1"
+        },
+        "fact_refs": [
+          "fact-c667e3ee8e861efce344fda4",
+          "fact-e7a03e7187d14cceff3c39f2"
+        ],
+        "granularity": "examples_only",
+        "level": 1,
+        "limitations": [
+          "examples_only_not_full_trace_coverage",
+          "same_trace_not_RPC"
+        ],
+        "link_id": "link-e09846b91ef66b7cd117a1e01050460ff779c300cf2a2c62a77ac81dc3c39c3b",
+        "operation": null,
+        "parent": null,
+        "phase": null,
+        "proof_refs": [],
+        "scope_key": "trace-examples-55e5c1c56d9fc3e12656ba0630db1742d4e0d61aee5e01203adf40eade7a09a5"
+      }
+    ],
+    "entities": [
+      {
+        "canonical_key": null,
+        "canonical_name": null,
+        "local_key": "entity-6e089e02b0f1af4359c1e70c0cc786f219b535a2a1a1e0cb55c4fb607f50e81f",
+        "proof_refs": [],
+        "raw_kind": "span_owner",
+        "raw_name": "service-a",
+        "source_alias": "src-b5ac69fc467c",
+        "status": "unresolved"
+      },
+      {
+        "canonical_key": null,
+        "canonical_name": null,
+        "local_key": "entity-a55094934200744f69adcbb5577a1bd62a273ac19ab1d0b95ac3a83ff0c4ab78",
+        "proof_refs": [],
+        "raw_kind": "span_owner",
+        "raw_name": "service-b",
+        "source_alias": "src-b5ac69fc467c",
+        "status": "unresolved"
+      }
+    ],
+    "evaluations": [
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-2ca7ef339bf0c781a9490bb72230c2da2feb0ac47db659dc30f15312fc6b7f56",
+        "factual_refs": [
+          "fact-6be7d4acd7c2e8db91288053",
+          "fact-c667e3ee8e861efce344fda4"
+        ],
+        "family": "R-LA",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "NATIVE_COMPARABILITY_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {},
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "NATIVE_COMPARABILITY_UNVERIFIED"
+        ],
+        "rule_id": "native-change",
+        "scope_key": "comparison-b1ada598ebc4a0f62fda4ec19c635b07fb37b020a49a1efd51b5bea4f238f84c",
+        "variant": "N"
+      },
+      {
+        "eligibility": "assessable",
+        "evaluation_id": "evaluation-437acac799ff4e9b30d0ef7687112347b8f0128d971b977eff2531435742ab33",
+        "factual_refs": [
+          "fact-dfa2b52f78b76138c8aa74c1"
+        ],
+        "family": "R-IM",
+        "finding_refs": [
+          "finding-1427597bdd277c4091e71dea6bcc566c47d84c35c3e63c3780b059b2f1d87bbd"
+        ],
+        "outcome": "triggered",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": true,
+            "requirement": "observed_parent_child"
+          }
+        ],
+        "predicate_results": {
+          "link_ref": "link-d42666bb1acd15d0d9181a77f4dd135e69ce10fef10f382af99d524edb58ca7f",
+          "relation_level": 2
+        },
+        "reason_codes": [],
+        "rule_id": "parent-child-context",
+        "scope_key": "relation-679528ebf5c55ae867f4edb74cfd03e612e31de19adf387e0f5d05695ff4159a",
+        "variant": "C"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-56e9a4332c741badfc5d50d367cbfad6437a14d968eaed41f4ccfe3f95612a80",
+        "factual_refs": [],
+        "family": "R-PS",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "ROLES_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {
+          "pairs_verified": null
+        },
+        "reason_codes": [
+          "ROLES_UNVERIFIED"
+        ],
+        "rule_id": "paired-perspectives",
+        "scope_key": "no_verified_pairing",
+        "variant": "client_change_server_equivalent"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-6bbba07078c8325bf4b7d696cbbdeccca4aa0957dd04e0bbe633f8deaf65977d",
+        "factual_refs": [
+          "fact-6be7d4acd7c2e8db91288053",
+          "fact-c667e3ee8e861efce344fda4"
+        ],
+        "family": "R-HC",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "NATIVE_COMPARABILITY_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {
+          "hypothesis_definition": {
+            "item": {
+              "left": {
+                "slot": "post",
+                "statistic": "p90"
+              },
+              "op": "le",
+              "right": {
+                "slot": "pre",
+                "statistic": "p90"
+              }
+            },
+            "op": "not"
+          },
+          "hypothesis_id": "captured-tail-increase",
+          "material_contradiction": true,
+          "predicate_truth": true,
+          "premise_id": "tail-change",
+          "refutation_predicate": {
+            "left": {
+              "slot": "post",
+              "statistic": "p90"
+            },
+            "op": "le",
+            "right": {
+              "slot": "pre",
+              "statistic": "p90"
+            }
+          },
+          "target_premise_id": null,
+          "target_rule_id": null
+        },
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "NATIVE_COMPARABILITY_UNVERIFIED"
+        ],
+        "rule_id": "scoped-tail-refutation",
+        "scope_key": "comparison-b1ada598ebc4a0f62fda4ec19c635b07fb37b020a49a1efd51b5bea4f238f84c",
+        "variant": "refutation"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-6cd452dddf086bf0defd8320c5bbe55249f5f95f22d9fd3b8fe275d2f9cc5cf6",
+        "factual_refs": [
+          "fact-52a79d32fb09b07fe3f17e64",
+          "fact-e7a03e7187d14cceff3c39f2"
+        ],
+        "family": "R-CF",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "STATUS_PROTOCOL_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {},
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "STATUS_PROTOCOL_UNVERIFIED"
+        ],
+        "rule_id": "functional-record",
+        "scope_key": "comparison-85431690d2a6a9991b14c131a3ea5a2cf7173f91d265430e13a2bfc8757f279c",
+        "variant": "E"
+      },
+      {
+        "eligibility": "assessable",
+        "evaluation_id": "evaluation-84f340c08737249071f09f009be5af8059ee89c790745c1a8c464dad07713168",
+        "factual_refs": [],
+        "family": "R-QA",
+        "finding_refs": [
+          "finding-5983d7a104b3d0b2d0b80d541561fa13399f70d0a2c5f1cfc4c8b6f4a7bd7bd4"
+        ],
+        "outcome": "triggered",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          }
+        ],
+        "predicate_results": {
+          "issues": [
+            {
+              "evaluation_ref": "evaluation-d794d3cb1bc422dbfb42b4cbd1ee0b10ec6a4a674a7c4be21f61cceabee6d04b",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-2ca7ef339bf0c781a9490bb72230c2da2feb0ac47db659dc30f15312fc6b7f56",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b3ad158b860c1428f3b64b5adeb89eb7923cd07f2843ed33dc050ead3cab697e",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-56e9a4332c741badfc5d50d367cbfad6437a14d968eaed41f4ccfe3f95612a80",
+              "reason": "ROLES_UNVERIFIED"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-fcfb11b41f94"
+            },
+            {
+              "evaluation_ref": "evaluation-6cd452dddf086bf0defd8320c5bbe55249f5f95f22d9fd3b8fe275d2f9cc5cf6",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-6cd452dddf086bf0defd8320c5bbe55249f5f95f22d9fd3b8fe275d2f9cc5cf6",
+              "reason": "STATUS_PROTOCOL_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b731a49aa698d9416a0545a112b8f96440909ec02b713d5bf5bcbe21cd030f1a",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-6bbba07078c8325bf4b7d696cbbdeccca4aa0957dd04e0bbe633f8deaf65977d",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-37ff60484b65b8a57e442197",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "evaluation_ref": "evaluation-b731a49aa698d9416a0545a112b8f96440909ec02b713d5bf5bcbe21cd030f1a",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-d794d3cb1bc422dbfb42b4cbd1ee0b10ec6a4a674a7c4be21f61cceabee6d04b",
+              "reason": "STATUS_PROTOCOL_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-32df3e350b0788f6050d30fd",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "evaluation_ref": "evaluation-6bbba07078c8325bf4b7d696cbbdeccca4aa0957dd04e0bbe633f8deaf65977d",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-c796f0c28edee9e75c0db2a3",
+              "reason": "CLIENT_SERVER_ROLE_NOT_ASSESSABLE"
+            },
+            {
+              "issue_ref": "quality-4c1f37df556ff054b78278d3",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-2a5a602e7ea9"
+            },
+            {
+              "evaluation_ref": "evaluation-2ca7ef339bf0c781a9490bb72230c2da2feb0ac47db659dc30f15312fc6b7f56",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b3ad158b860c1428f3b64b5adeb89eb7923cd07f2843ed33dc050ead3cab697e",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-5a6a4d287e72"
+            }
+          ]
+        },
+        "reason_codes": [],
+        "rule_id": "scope-quality",
+        "scope_key": "quality",
+        "variant": "scope"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-b3ad158b860c1428f3b64b5adeb89eb7923cd07f2843ed33dc050ead3cab697e",
+        "factual_refs": [
+          "fact-52a79d32fb09b07fe3f17e64",
+          "fact-e7a03e7187d14cceff3c39f2"
+        ],
+        "family": "R-HC",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "NATIVE_COMPARABILITY_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {
+          "hypothesis_definition": {
+            "item": {
+              "left": {
+                "slot": "post",
+                "statistic": "p90"
+              },
+              "op": "le",
+              "right": {
+                "slot": "pre",
+                "statistic": "p90"
+              }
+            },
+            "op": "not"
+          },
+          "hypothesis_id": "captured-tail-increase",
+          "material_contradiction": true,
+          "predicate_truth": false,
+          "premise_id": "tail-change",
+          "refutation_predicate": {
+            "left": {
+              "slot": "post",
+              "statistic": "p90"
+            },
+            "op": "le",
+            "right": {
+              "slot": "pre",
+              "statistic": "p90"
+            }
+          },
+          "target_premise_id": null,
+          "target_rule_id": null
+        },
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "NATIVE_COMPARABILITY_UNVERIFIED"
+        ],
+        "rule_id": "scoped-tail-refutation",
+        "scope_key": "comparison-85431690d2a6a9991b14c131a3ea5a2cf7173f91d265430e13a2bfc8757f279c",
+        "variant": "refutation"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-b731a49aa698d9416a0545a112b8f96440909ec02b713d5bf5bcbe21cd030f1a",
+        "factual_refs": [
+          "fact-52a79d32fb09b07fe3f17e64",
+          "fact-e7a03e7187d14cceff3c39f2"
+        ],
+        "family": "R-LA",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "NATIVE_COMPARABILITY_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {},
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "NATIVE_COMPARABILITY_UNVERIFIED"
+        ],
+        "rule_id": "native-change",
+        "scope_key": "comparison-85431690d2a6a9991b14c131a3ea5a2cf7173f91d265430e13a2bfc8757f279c",
+        "variant": "N"
+      },
+      {
+        "eligibility": "assessable",
+        "evaluation_id": "evaluation-d567e2c121d8597a54470aed3f294fe66c8505cb1750198a0cfb40ac45e63e1b",
+        "factual_refs": [
+          "fact-454b230a48f7fa2503eb0a40"
+        ],
+        "family": "R-IM",
+        "finding_refs": [
+          "finding-1a4fba9670e5aa0b12db7cec633638e3d14478d0ba86c7eb89201250efa32588"
+        ],
+        "outcome": "triggered",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": true,
+            "requirement": "observed_parent_child"
+          }
+        ],
+        "predicate_results": {
+          "link_ref": "link-321ea547ff25f0b0837d90ae558f684810be5d53c2c9ab5996ed5c34d77657d8",
+          "relation_level": 2
+        },
+        "reason_codes": [],
+        "rule_id": "parent-child-context",
+        "scope_key": "relation-1f98d194f92fe227a3aafc7982db2aeafd64ad3685a08fabf5f25635795aa40d",
+        "variant": "C"
+      },
+      {
+        "eligibility": "not_assessable",
+        "evaluation_id": "evaluation-d794d3cb1bc422dbfb42b4cbd1ee0b10ec6a4a674a7c4be21f61cceabee6d04b",
+        "factual_refs": [
+          "fact-6be7d4acd7c2e8db91288053",
+          "fact-c667e3ee8e861efce344fda4"
+        ],
+        "family": "R-CF",
+        "finding_refs": [],
+        "outcome": "blocked_data",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": false,
+            "requirement": "COVERAGE_UNVERIFIED"
+          },
+          {
+            "passed": false,
+            "requirement": "STATUS_PROTOCOL_UNVERIFIED"
+          }
+        ],
+        "predicate_results": {},
+        "reason_codes": [
+          "COVERAGE_UNVERIFIED",
+          "STATUS_PROTOCOL_UNVERIFIED"
+        ],
+        "rule_id": "functional-record",
+        "scope_key": "comparison-b1ada598ebc4a0f62fda4ec19c635b07fb37b020a49a1efd51b5bea4f238f84c",
+        "variant": "E"
+      }
+    ],
+    "findings": [
+      {
+        "audit_refs": [],
+        "caveats": [
+          "no_root_cause_or_physical_mechanism_selected"
+        ],
+        "claim_type": "parent_child_cooccurrence_context",
+        "config_hash": "f68b96f1e153248fd65defa7ffc9a07aa1a3ba4d854656b21832d928997e02dc",
+        "entity_scope": {
+          "entity": null,
+          "link_ref": "link-d42666bb1acd15d0d9181a77f4dd135e69ce10fef10f382af99d524edb58ca7f",
+          "operation": "Call",
+          "population": "source_or_relation"
+        },
+        "factual_refs": [
+          "fact-dfa2b52f78b76138c8aa74c1"
+        ],
+        "family": "R-IM",
+        "finding_id": "finding-1427597bdd277c4091e71dea6bcc566c47d84c35c3e63c3780b059b2f1d87bbd",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": true,
+            "requirement": "observed_parent_child"
+          }
+        ],
+        "premise_refs": [
+          "rule_assumption:parent-child-context"
+        ],
+        "provenance": {
+          "catalog_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+          "manifest_sha256": "0654e83b56d114aa278bd26fd54b9454024732e6a2725528a651f0ef9ab09440",
+          "profile_sha256": "1e9242e45cceae9ab299bc6842992b09c5cdb4c5e64a58b342eef368643e73b9",
+          "registry_sha256": "c3148933234be199b617a1d8e379d08295a842f87afc900c6a6ef179a1542831",
+          "rule_engine_version": "0.1.0-p72a",
+          "schema_sha256": "088b8d99a1e77079f9e6768f5b62ea72c123faed84ce47cf899f78a6f7f875d5",
+          "scoped_semantic_proof_refs": []
+        },
+        "reason_code": null,
+        "rule_id": "parent-child-context",
+        "scope_key": "relation-679528ebf5c55ae867f4edb74cfd03e612e31de19adf387e0f5d05695ff4159a",
+        "status": "recorded",
+        "support_function": "none",
+        "value": {
+          "link_ref": "link-d42666bb1acd15d0d9181a77f4dd135e69ce10fef10f382af99d524edb58ca7f",
+          "relation_level": 2
+        },
+        "variant": "C"
+      },
+      {
+        "audit_refs": [],
+        "caveats": [
+          "no_root_cause_or_physical_mechanism_selected"
+        ],
+        "claim_type": "parent_child_cooccurrence_context",
+        "config_hash": "f68b96f1e153248fd65defa7ffc9a07aa1a3ba4d854656b21832d928997e02dc",
+        "entity_scope": {
+          "entity": null,
+          "link_ref": "link-321ea547ff25f0b0837d90ae558f684810be5d53c2c9ab5996ed5c34d77657d8",
+          "operation": "Call",
+          "population": "source_or_relation"
+        },
+        "factual_refs": [
+          "fact-454b230a48f7fa2503eb0a40"
+        ],
+        "family": "R-IM",
+        "finding_id": "finding-1a4fba9670e5aa0b12db7cec633638e3d14478d0ba86c7eb89201250efa32588",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          },
+          {
+            "passed": true,
+            "requirement": "observed_parent_child"
+          }
+        ],
+        "premise_refs": [
+          "rule_assumption:parent-child-context"
+        ],
+        "provenance": {
+          "catalog_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+          "manifest_sha256": "0654e83b56d114aa278bd26fd54b9454024732e6a2725528a651f0ef9ab09440",
+          "profile_sha256": "1e9242e45cceae9ab299bc6842992b09c5cdb4c5e64a58b342eef368643e73b9",
+          "registry_sha256": "c3148933234be199b617a1d8e379d08295a842f87afc900c6a6ef179a1542831",
+          "rule_engine_version": "0.1.0-p72a",
+          "schema_sha256": "088b8d99a1e77079f9e6768f5b62ea72c123faed84ce47cf899f78a6f7f875d5",
+          "scoped_semantic_proof_refs": []
+        },
+        "reason_code": null,
+        "rule_id": "parent-child-context",
+        "scope_key": "relation-1f98d194f92fe227a3aafc7982db2aeafd64ad3685a08fabf5f25635795aa40d",
+        "status": "recorded",
+        "support_function": "none",
+        "value": {
+          "link_ref": "link-321ea547ff25f0b0837d90ae558f684810be5d53c2c9ab5996ed5c34d77657d8",
+          "relation_level": 2
+        },
+        "variant": "C"
+      },
+      {
+        "audit_refs": [
+          "source:src-2a5a602e7ea9",
+          "source:src-5a6a4d287e72",
+          "source:src-b5ac69fc467c",
+          "source:src-fcfb11b41f94"
+        ],
+        "caveats": [
+          "no_root_cause_or_physical_mechanism_selected"
+        ],
+        "claim_type": "quality_or_scope_limitation",
+        "config_hash": "f68b96f1e153248fd65defa7ffc9a07aa1a3ba4d854656b21832d928997e02dc",
+        "entity_scope": {
+          "entity": null,
+          "link_ref": null,
+          "operation": null,
+          "population": "source_or_relation"
+        },
+        "factual_refs": [],
+        "family": "R-QA",
+        "finding_id": "finding-5983d7a104b3d0b2d0b80d541561fa13399f70d0a2c5f1cfc4c8b6f4a7bd7bd4",
+        "precondition_results": [
+          {
+            "passed": true,
+            "requirement": "input_integrity"
+          },
+          {
+            "passed": true,
+            "requirement": "profile_complete"
+          }
+        ],
+        "premise_refs": [
+          "rule_assumption:scope-quality"
+        ],
+        "provenance": {
+          "catalog_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+          "manifest_sha256": "0654e83b56d114aa278bd26fd54b9454024732e6a2725528a651f0ef9ab09440",
+          "profile_sha256": "c9892b1f6e51c3798996bd42e463cbbd5b43e739e5427f8c3ccd5edc3e0e735e",
+          "registry_sha256": "c3148933234be199b617a1d8e379d08295a842f87afc900c6a6ef179a1542831",
+          "rule_engine_version": "0.1.0-p72a",
+          "schema_sha256": "088b8d99a1e77079f9e6768f5b62ea72c123faed84ce47cf899f78a6f7f875d5",
+          "scoped_semantic_proof_refs": []
+        },
+        "reason_code": null,
+        "rule_id": "scope-quality",
+        "scope_key": "quality",
+        "status": "recorded",
+        "support_function": "quality",
+        "value": {
+          "issues": [
+            {
+              "evaluation_ref": "evaluation-d794d3cb1bc422dbfb42b4cbd1ee0b10ec6a4a674a7c4be21f61cceabee6d04b",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-2ca7ef339bf0c781a9490bb72230c2da2feb0ac47db659dc30f15312fc6b7f56",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b3ad158b860c1428f3b64b5adeb89eb7923cd07f2843ed33dc050ead3cab697e",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-56e9a4332c741badfc5d50d367cbfad6437a14d968eaed41f4ccfe3f95612a80",
+              "reason": "ROLES_UNVERIFIED"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-fcfb11b41f94"
+            },
+            {
+              "evaluation_ref": "evaluation-6cd452dddf086bf0defd8320c5bbe55249f5f95f22d9fd3b8fe275d2f9cc5cf6",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-6cd452dddf086bf0defd8320c5bbe55249f5f95f22d9fd3b8fe275d2f9cc5cf6",
+              "reason": "STATUS_PROTOCOL_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b731a49aa698d9416a0545a112b8f96440909ec02b713d5bf5bcbe21cd030f1a",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-6bbba07078c8325bf4b7d696cbbdeccca4aa0957dd04e0bbe633f8deaf65977d",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-37ff60484b65b8a57e442197",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "evaluation_ref": "evaluation-b731a49aa698d9416a0545a112b8f96440909ec02b713d5bf5bcbe21cd030f1a",
+              "reason": "NATIVE_COMPARABILITY_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-d794d3cb1bc422dbfb42b4cbd1ee0b10ec6a4a674a7c4be21f61cceabee6d04b",
+              "reason": "STATUS_PROTOCOL_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-32df3e350b0788f6050d30fd",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "evaluation_ref": "evaluation-6bbba07078c8325bf4b7d696cbbdeccca4aa0957dd04e0bbe633f8deaf65977d",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "issue_ref": "quality-c796f0c28edee9e75c0db2a3",
+              "reason": "CLIENT_SERVER_ROLE_NOT_ASSESSABLE"
+            },
+            {
+              "issue_ref": "quality-4c1f37df556ff054b78278d3",
+              "reason": "SOURCE_NOT_AVAILABLE"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-2a5a602e7ea9"
+            },
+            {
+              "evaluation_ref": "evaluation-2ca7ef339bf0c781a9490bb72230c2da2feb0ac47db659dc30f15312fc6b7f56",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "evaluation_ref": "evaluation-b3ad158b860c1428f3b64b5adeb89eb7923cd07f2843ed33dc050ead3cab697e",
+              "reason": "COVERAGE_UNVERIFIED"
+            },
+            {
+              "availability": {
+                "reason_code": "NOT_VERIFIED",
+                "status": "unknown"
+              },
+              "reason": "SOURCE_NOT_AVAILABLE",
+              "source_alias": "src-5a6a4d287e72"
+            }
+          ]
+        },
+        "variant": "scope"
+      }
+    ],
+    "invalidations": [],
+    "manifest_sha256": "0654e83b56d114aa278bd26fd54b9454024732e6a2725528a651f0ef9ab09440",
+    "registry_sha256": "c3148933234be199b617a1d8e379d08295a842f87afc900c6a6ef179a1542831",
+    "rule_engine_version": "0.1.0-p72a"
+  },
+  "audit": {
+    "configuration_complete": true,
+    "diagnostic_execution": false,
+    "exact_fact_duplicates_ignored": 0,
+    "input_analytical_sha256": "7cca036214325bde572a14931a1eabfe27d46134673de029c6e3c797ab601485",
+    "isolation": "OS_ISOLATION_NOT_VERIFIED",
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "purpose": "synthetic_only"
+  },
+  "rule_run_version": "1.0.0"
+}

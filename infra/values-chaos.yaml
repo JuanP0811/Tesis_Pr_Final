@@ -1,0 +1,16 @@
+controllerManager:
+  enableFilterNamespace: true
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+chaosDaemon:
+  runtime: docker
+  socketPath: /var/run/docker.sock
+dashboard:
+  create: false
+dnsServer:
+  create: false

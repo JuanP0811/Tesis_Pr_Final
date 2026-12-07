@@ -1,0 +1,159 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r1\\runs\\p1-case-0006-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0006",
+  "case_id": "case-0006",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 446208,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-b65ddd25",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-943cb174",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-15589dd1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-6096c88e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-38a0be49",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-0b898162",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-03420c0d",
+          "inference_level": "inferred",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-4845d739",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "exclusion"
+          ],
+          "evidence_id": "EV-b21fa89b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las perspectivas servidor de PlaceOrder en checkoutservice y cliente de varias llamadas muestran demoras, pero las trazas no aíslan el trabajo propio del servicio de la espera por dependencias.",
+        "Las llamadas sin emparejar a shippingservice no permiten separar tiempo de destino, espera del llamador y red; por ello shippingservice es una alternativa débil.",
+        "paymentservice tiene una subida propia de latencia en métricas, aunque su span servidor de Charge no aumenta. No se puede establecer qué explica la diferencia.",
+        "No se recolectó Kubernetes ni hay métricas de red; las unidades de las duraciones y recursos no están certificadas. Los errores de exportación de trazas en checkoutservice no demuestran una falla de procesamiento de pedidos."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice es el candidato más respaldado: su operación servidor PlaceOrder se alarga marcadamente, en línea con el fuerte aumento de sus latencias agregadas. También suben las duraciones cliente de varias llamadas salientes, mientras las perspectivas servidor disponibles de algunos destinos permanecen estables o bajan. Esto localiza el impacto en el procesamiento de checkout, pero no determina si el origen es trabajo propio, espera en dependencias o red.",
+          "confidence": 0.82,
+          "evidence_ids": [
+            "EV-b65ddd25",
+            "EV-943cb174",
+            "EV-15589dd1",
+            "EV-6096c88e",
+            "EV-38a0be49"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "shippingservice es una alternativa de baja confianza porque las llamadas GetQuote y ShipOrder observadas desde checkoutservice se vuelven mucho más lentas. Al no haber spans emparejados del destino, la demora podría estar en shippingservice, en la espera del llamador o en la red; sus logs muestran menos solicitudes completadas, sin localizar la causa.",
+          "confidence": 0.24,
+          "evidence_ids": [
+            "EV-0b898162",
+            "EV-03420c0d"
+          ],
+          "failure_type": "unknown",
+          "service": "shippingservice"
+        },
+        {
+          "causal_explanation": "paymentservice es una alternativa débil: sus métricas propias muestran un aumento de latencia, en especial en latency-90. Sin embargo, el tiempo servidor de Charge medido en trazas baja ligeramente mientras la duración cliente de esa llamada aumenta mucho, así que la evidencia no atribuye la demora al servicio y puede reflejar espera o red.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-4845d739",
+            "EV-b21fa89b"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 641474,
+    "output_tokens": 17804,
+    "ranking": [
+      "checkoutservice",
+      "shippingservice",
+      "paymentservice"
+    ],
+    "seconds": 429.821659,
+    "status": "diagnosed",
+    "tool_calls": 107,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

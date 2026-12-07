@@ -1,0 +1,199 @@
+{
+  "contract_version": "0.1.0",
+  "mode": "offline",
+  "run_id": "run-00000000-0000-4000-8000-000000000001",
+  "case_id": "case-12345678",
+  "dataset_alias": "dataset-000000000001",
+  "system_entity": {
+    "type": "cluster",
+    "name": "system-000000000001"
+  },
+  "observation_windows": {
+    "reference": {
+      "start": 0,
+      "end_exclusive": 720
+    },
+    "analysis": {
+      "start": 720,
+      "end_exclusive": 1440
+    }
+  },
+  "sources": [
+    {
+      "source": "metrics",
+      "alias": "src-402e0570fae2",
+      "format": null,
+      "relative_path": null,
+      "sha256": null,
+      "adapter_id": null,
+      "availability": {
+        "status": "unknown",
+        "reason_code": "NOT_VERIFIED"
+      },
+      "schema_columns": [],
+      "column_map": {},
+      "timestamp": null,
+      "units": [],
+      "semantics": {}
+    },
+    {
+      "source": "logs",
+      "alias": "src-1b19a27b749d",
+      "format": null,
+      "relative_path": null,
+      "sha256": null,
+      "adapter_id": null,
+      "availability": {
+        "status": "unknown",
+        "reason_code": "NOT_VERIFIED"
+      },
+      "schema_columns": [],
+      "column_map": {},
+      "timestamp": null,
+      "units": [],
+      "semantics": {}
+    },
+    {
+      "source": "traces",
+      "alias": "src-b5ac69fc467c",
+      "format": "parquet",
+      "relative_path": "data/src-b5ac69fc467c.parquet",
+      "sha256": "8dfb5dd9c7622923791272e03d4e93bc268473d81555692e9278aab942b00f6d",
+      "adapter_id": "traces_table_v1",
+      "availability": {
+        "status": "available",
+        "reason_code": "CAPTURED"
+      },
+      "schema_columns": [
+        {
+          "name": "time",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "auxiliary"
+        },
+        {
+          "name": "traceID",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "trace_id"
+        },
+        {
+          "name": "spanID",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "span_id"
+        },
+        {
+          "name": "parentSpanID",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "parent_span_id"
+        },
+        {
+          "name": "serviceName",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "entity"
+        },
+        {
+          "name": "operationName",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "operation"
+        },
+        {
+          "name": "startTime",
+          "logical_type": "int64",
+          "nullable": true,
+          "role": "timestamp"
+        },
+        {
+          "name": "duration",
+          "logical_type": "int64",
+          "nullable": true,
+          "role": "duration"
+        },
+        {
+          "name": "statusCode",
+          "logical_type": "int64",
+          "nullable": true,
+          "role": "status"
+        },
+        {
+          "name": "role",
+          "logical_type": "string",
+          "nullable": true,
+          "role": "auxiliary"
+        }
+      ],
+      "column_map": {
+        "timestamp": "startTime",
+        "entity": "serviceName",
+        "trace_id": "traceID",
+        "span_id": "spanID",
+        "parent_span_id": "parentSpanID",
+        "operation": "operationName",
+        "duration": "duration",
+        "status": "statusCode"
+      },
+      "timestamp": {
+        "column": "startTime",
+        "encoding": "unix_integer",
+        "unit": "s",
+        "timezone": "UTC"
+      },
+      "units": [
+        {
+          "field": "startTime",
+          "unit": "s",
+          "status": "documented",
+          "native_identity": "field-startTime"
+        },
+        {
+          "field": "duration",
+          "unit": "ms",
+          "status": "documented",
+          "native_identity": "field-duration"
+        },
+        {
+          "field": "statusCode",
+          "unit": "unknown",
+          "status": "unknown",
+          "native_identity": "field-statusCode"
+        }
+      ],
+      "semantics": {
+        "instrumentation_profile": "tabular-v1"
+      }
+    },
+    {
+      "source": "kubernetes",
+      "alias": "src-f3d1395c8ed2",
+      "format": null,
+      "relative_path": null,
+      "sha256": null,
+      "adapter_id": null,
+      "availability": {
+        "status": "unknown",
+        "reason_code": "NOT_VERIFIED"
+      },
+      "schema_columns": [],
+      "column_map": {},
+      "timestamp": null,
+      "units": [],
+      "semantics": {}
+    }
+  ],
+  "read_capabilities": {
+    "listed_files_only": true,
+    "network": false,
+    "discovery": false,
+    "plugins": false
+  },
+  "technical_limits": {
+    "max_input_bytes": 134217728,
+    "max_rows_per_source": 1000000,
+    "max_context_records": 20,
+    "max_wall_seconds": 600
+  }
+}

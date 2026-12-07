@@ -1,0 +1,62 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["fault_identification"],
+      "evidence_id": "EV-b12512ff",
+      "inference_level": "direct",
+      "suspected_fault": "oom_killed"
+    },
+    {
+      "diagnostic_function": ["fault_identification", "impact"],
+      "evidence_id": "EV-f0f8eb15",
+      "inference_level": "direct",
+      "suspected_fault": "oom_killed"
+    },
+    {
+      "diagnostic_function": ["impact", "localization"],
+      "evidence_id": "EV-18c41c77",
+      "inference_level": "inferred",
+      "suspected_fault": "oom_killed"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-81856519",
+      "inference_level": "direct",
+      "suspected_fault": "oom_killed"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-90a89f3a",
+      "inference_level": "direct",
+      "suspected_fault": "oom_killed"
+    }
+  ],
+  "limitations": [
+    "La causa más sustentada es currencyservice: las métricas de POST registran OOMKilled y la fotografía posterior muestra CrashLoopBackOff con reinicios y código de salida 137. Las trazas agregadas y los logs de frontend muestran efectos compatibles con la indisponibilidad de currencyservice, pero no identifican por sí solos el origen.",
+    "Las trazas no incluyen spans individuales y las métricas no contienen tasas de solicitudes ni señales de red. La fotografía de Kubernetes es posterior a las ventanas; no permite reconstruir por sí sola todo el estado histórico."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "currencyservice es el origen más probable: hay una terminación OOMKilled medida en POST y la fotografía posterior confirma reinicios en CrashLoopBackOff. Las llamadas de checkoutservice a Convert fallan en todas las llamadas POST observadas, consistente con el impacto de esa falla.",
+      "confidence": 0.96,
+      "evidence_ids": ["EV-b12512ff", "EV-f0f8eb15", "EV-18c41c77"],
+      "failure_type": "oom_killed",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa débil: sus logs registran errores y respuestas 500 al intentar obtener monedas, incluida una conexión rechazada a currencyservice. Esto localiza el síntoma en la llamada a la dependencia y no demuestra que frontend lo origine.",
+      "confidence": 0.12,
+      "evidence_ids": ["EV-81856519"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "checkoutservice también podría considerarse por los fallos en sus llamadas a Convert, pero las trazas muestran el fallo en la arista hacia currencyservice y el resto de llamadas de checkout no presenta el mismo patrón. Es más probable que informe propagación que origen.",
+      "confidence": 0.08,
+      "evidence_ids": ["EV-18c41c77"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    }
+  ],
+  "status": "diagnosed"
+}

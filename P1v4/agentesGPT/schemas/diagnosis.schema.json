@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B1 diagnostic submission v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "ranking", "evidence_interpretations", "limitations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["diagnosed", "abstained"]},
+    "ranking": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["service", "failure_type", "evidence_ids", "causal_explanation", "confidence"],
+        "properties": {
+          "service": {"type": "string", "minLength": 1},
+          "failure_type": {"type": "string", "enum": ["cpu", "memory", "oom_killed", "crash_loop", "network_delay", "network_loss", "unknown"]},
+          "evidence_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "causal_explanation": {"type": "string", "minLength": 1},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "evidence_interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["evidence_id", "inference_level", "diagnostic_function", "suspected_fault"],
+        "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
+          "inference_level": {"type": "string", "enum": ["direct", "inferred"]},
+          "diagnostic_function": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "enum": ["localization", "fault_identification", "exclusion", "impact", "context"]}},
+          "suspected_fault": {"type": "string", "enum": ["cpu", "memory", "oom_killed", "crash_loop", "network_delay", "network_loss", "unknown"]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

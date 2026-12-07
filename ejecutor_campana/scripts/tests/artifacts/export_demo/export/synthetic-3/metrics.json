@@ -1,0 +1,190 @@
+{
+  "window": {
+    "start": "2000-01-01T00:40:00Z",
+    "t_inject": "2000-01-01T00:45:00Z",
+    "end": "2000-01-01T00:50:00Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "services": {
+    "checkoutservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-checkout-a"
+            },
+            "points": [
+              [
+                946687199,
+                999
+              ],
+              [
+                946687200,
+                1
+              ],
+              [
+                946687500,
+                999
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "pod": "synthetic-checkout-b"
+            },
+            "points": [
+              [
+                946687350,
+                1.05
+              ],
+              [
+                946687470,
+                1
+              ],
+              [
+                946687800,
+                999
+              ]
+            ]
+          }
+        ],
+        "memory_working_set_bytes": [
+          {
+            "labels": {
+              "pod": "synthetic-checkout-a"
+            },
+            "points": [
+              [
+                946687200,
+                100
+              ],
+              [
+                946687350,
+                105
+              ],
+              [
+                946687470,
+                100
+              ],
+              [
+                946687500,
+                9999
+              ],
+              [
+                946687800,
+                9999
+              ]
+            ]
+          }
+        ],
+        "restarts_total": [
+          {
+            "labels": {},
+            "points": [
+              [
+                946687200,
+                999
+              ]
+            ]
+          }
+        ],
+        "container_ready": [
+          {
+            "labels": {},
+            "points": [
+              [
+                946687200,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "productcatalogservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-product"
+            },
+            "points": [
+              [
+                946687200,
+                1
+              ],
+              [
+                946687350,
+                1.05
+              ],
+              [
+                946687470,
+                1
+              ],
+              [
+                946687500,
+                999
+              ]
+            ]
+          }
+        ],
+        "memory_working_set_bytes": [
+          {
+            "labels": {
+              "pod": "synthetic-product"
+            },
+            "points": [
+              [
+                946687200,
+                100
+              ],
+              [
+                946687350,
+                105
+              ],
+              [
+                946687470,
+                100
+              ],
+              [
+                946687500,
+                9999
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "currencyservice": {
+      "series": {
+        "cpu_usage_cores": [
+          {
+            "labels": {
+              "pod": "synthetic-currency"
+            },
+            "points": [
+              [
+                946687200,
+                1
+              ],
+              [
+                946687350,
+                1.05
+              ],
+              [
+                946687470,
+                1
+              ],
+              [
+                946687500,
+                999
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

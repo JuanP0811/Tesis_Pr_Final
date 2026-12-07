@@ -1,0 +1,134 @@
+{
+  "case_id": "case-dev0002",
+  "window": {
+    "start": "2026-11-06T00:12:40Z",
+    "t_inject": "2026-11-06T00:14:40Z",
+    "end": "2026-11-06T00:19:20Z",
+    "pre_seconds": 120,
+    "post_seconds": 280,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "missing": [
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "emailservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "paymentservice",
+      "phase": "POST"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "productcatalogservice",
+      "phase": "PRE"
+    },
+    {
+      "source": "loki",
+      "signal": "logs",
+      "reason": "no_lines_in_phase",
+      "service": "productcatalogservice",
+      "phase": "POST"
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_traces_any_service",
+      "detail": "Ningun servicio instrumentado tiene trazas en la ventana. Causa probable: retencion o reinicio del backend de trazas (con almacenamiento en memoria un reinicio borra todo); no interpretar como ausencia de trafico."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "adservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "cartservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "checkoutservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "currencyservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "emailservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "frontend",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "paymentservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "productcatalogservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "no_data",
+      "service": "recommendationservice",
+      "detail": "Sin trazas en la ventana (posible retencion o ausencia de trafico)."
+    },
+    {
+      "source": "jaeger",
+      "signal": "traces",
+      "reason": "unavailable",
+      "service": "shippingservice",
+      "detail": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    }
+  ],
+  "caveats": [
+    {
+      "source": "kubectl",
+      "signal": "pods",
+      "note": "k8s_state.pods es un snapshot al exportar, no el estado durante la ventana."
+    }
+  ],
+  "summary": {
+    "loki": {
+      "no_lines_in_phase": 4
+    },
+    "jaeger": {
+      "no_traces_any_service": 1,
+      "unavailable": 3,
+      "no_data": 7
+    }
+  }
+}

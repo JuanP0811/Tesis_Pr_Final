@@ -1,0 +1,169 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0014-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0014",
+  "case_id": "case-0014",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 395520,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-c28208e9",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-05aef96a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-5160691f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-8e76c5ae",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-8f48f817",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-2779a213",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-f833719a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-9ee28807",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-5339d689",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-fa7dca8c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Las unidades de las métricas y trazas no están certificadas. El aumento propio de CPU y memoria de checkoutservice no demuestra por sí solo saturación ni establece límites disponibles.",
+        "No hay métricas por pod ni datos de reinicios o terminaciones; no se puede determinar OOMKilled o CrashLoopBackOff. Kubernetes no fue recolectado.",
+        "Las duraciones de cliente incluyen red, colas y destino. Las perspectivas servidor disponibles para paymentservice y productcatalogservice cambiaron poco, pero faltan perspectivas servidor para varias llamadas; no se puede excluir una demora en esos destinos ni la red.",
+        "Los aumentos de latencia de checkoutservice pueden reflejar tanto el procesamiento local más lento como demoras propagadas desde sus llamadas. La evidencia no demuestra un mecanismo único."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "checkoutservice tiene un cambio propio especialmente marcado de CPU, acompañado por mayor memoria y latencia, mientras su carga media bajó ligeramente. Su operación servidor PlaceOrder también se alargó, y varias llamadas cliente muestran colas de latencia mucho mayores. En conjunto, las señales propias hacen de checkoutservice el origen más sustentado; las llamadas lentas también podrían incluir propagación o demora de red.",
+          "confidence": 0.83,
+          "evidence_ids": [
+            "EV-c28208e9",
+            "EV-05aef96a",
+            "EV-5160691f",
+            "EV-8e76c5ae",
+            "EV-8f48f817",
+            "EV-2779a213"
+          ],
+          "failure_type": "cpu",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "frontend tiene un aumento propio moderado de latency-90 con CPU algo mayor y carga casi estable. Es una alternativa débil: el cambio es menor que el de checkoutservice y no localiza por sí mismo una causa interna.",
+          "confidence": 0.28,
+          "evidence_ids": [
+            "EV-9ee28807",
+            "EV-5339d689"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        },
+        {
+          "causal_explanation": "paymentservice presenta aumentos modestos en sus latencias métricas, por lo que permanece como alternativa débil. Sin embargo, la duración servidor de Charge se mantuvo casi estable mientras la duración cliente de esa llamada creció mucho; eso no respalda que paymentservice sea el origen principal.",
+          "confidence": 0.18,
+          "evidence_ids": [
+            "EV-fa7dca8c",
+            "EV-f833719a"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 604680,
+    "output_tokens": 14345,
+    "ranking": [
+      "checkoutservice",
+      "frontend",
+      "paymentservice"
+    ],
+    "seconds": 365.414036,
+    "status": "diagnosed",
+    "tool_calls": 107,
+    "top1": "checkoutservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

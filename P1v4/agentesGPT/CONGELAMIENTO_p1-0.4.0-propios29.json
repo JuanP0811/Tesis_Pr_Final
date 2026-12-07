@@ -1,0 +1,33 @@
+{
+ "frozen_at": "2026-12-05T18:32:33-05:00",
+ "architecture": "p1-0.4.0",
+ "preregistration": "docs/PREREGISTRO_PROPIOS29.md",
+ "changed_from_previous": [
+  "../agent_runtime/case_source.py",
+  "config/codex-release-p1.json",
+  "config/codex-release.json",
+  "config/release/codex-release-p1.luna.json",
+  "config/release/codex-release.luna.json",
+  "tests/test_launcher_contracts.py",
+  "tests/test_p1_launch.py"
+ ],
+ "previous_files_otherwise_unchanged": true,
+ "aggregate_sha256": "4d7e48f1a5b44f74d15b364ba77d2caeb9c75c8aa09c274756d70ad4d737a375",
+ "files": {
+  "../agent_runtime/case_source.py": "ba9a01bdb3a2c4774f5ab48665d40d7eb6083ce399deda3105f67b842a61831f",
+  "config/codex-release-p1.json": "b3fab38a30eff24b33acd19ac670ac4e687d7c6c063f41c82f7a001e6c1dbf0e",
+  "config/codex-release.json": "a5f69bbf7c67cf49ea88c93b38b6f89bef08371a3be4f6d703b01c710084949a",
+  "config/release/codex-release-p1.luna.json": "b3fab38a30eff24b33acd19ac670ac4e687d7c6c063f41c82f7a001e6c1dbf0e",
+  "config/release/codex-release.luna.json": "a5f69bbf7c67cf49ea88c93b38b6f89bef08371a3be4f6d703b01c710084949a",
+  "tests/test_launcher_contracts.py": "dc3cd15dc98ce8a2334114a9d596d0a87f463ad3627e0bd498f4e013efbcb7ac",
+  "tests/test_p1_launch.py": "abb86b8fdd04e670be6fef6d5385031588e9c486e79804beb5f228034773f9cb",
+  "docs/PREREGISTRO_PROPIOS29.md": "79279a8ccd410d3e94db85837b2512ecac282499b56146bae435d7e572a87619",
+  "../../campana_propios29/lanzar.py": "8bbf38e4b56e369522f6daf20bfbfa1b909761370e4263a0644821e12a55708b",
+  "campaign_p040_propios29_r1/config.json": "b63c3c31663390d8236b2fe69ad9a485dfbf64351aaf999b17452bd3b7f77a45",
+  "campaign_p040_propios29_r1/cases.lock.json": "af5e0bf1356d94bb592faa6814df160aafe196b39239024c6cc540d6c31be704",
+  "campaign_p040_propios29_r1/plan.json": "08a73c3aa479285c645a3f4dd8cab54375eb233745e3b4222799ce1ec4a9e3df",
+  "campaign_p040_propios29_r2/config.json": "7a44e4f40a5f64af7d65e01ab79c6b4b9e96d5feb7618b832226ed0360630416",
+  "campaign_p040_propios29_r2/cases.lock.json": "af5e0bf1356d94bb592faa6814df160aafe196b39239024c6cc540d6c31be704",
+  "campaign_p040_propios29_r2/plan.json": "c8e082d57f1b326dc5d4aa19ffbb05a442f6a7121007122c31b1795fcf735fe6"
+ }
+}

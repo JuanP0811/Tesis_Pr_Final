@@ -1,0 +1,747 @@
+{
+  "pre_seconds": 300,
+  "tail_seconds": 0,
+  "baseline_servicios_disponibles": [
+    "checkoutservice",
+    "currencyservice",
+    "productcatalogservice"
+  ],
+  "esperado_limpios": [
+    "case-2001",
+    "case-2007",
+    "case-2008",
+    "case-2009",
+    "case-2010",
+    "case-2018",
+    "case-2020",
+    "case-2021",
+    "case-2023",
+    "case-2027"
+  ],
+  "matriz_a_temporal": {
+    "clase_positiva": "sucio",
+    "VP_sucio_detectado": 19,
+    "FP_marcado_sucio_pero_limpio": 0,
+    "FN_marcado_limpio_pero_sucio": 0,
+    "VN_limpio_detectado": 10,
+    "total": 29
+  },
+  "matriz_c_senal": {
+    "clase_positiva": "sucio",
+    "VP_sucio_detectado": 18,
+    "FP_marcado_sucio_pero_limpio": 10,
+    "FN_marcado_limpio_pero_sucio": 1,
+    "VN_limpio_detectado": 0,
+    "total": 29
+  },
+  "detalle_a": {
+    "case-2001": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2002": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2001",
+          "solape_s": 293.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2003": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2002",
+          "solape_s": 180.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2004": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2003",
+          "solape_s": 294.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2005": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2004",
+          "solape_s": 180.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2006": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2008",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2007": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2008": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2009": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2010": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2011": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2010",
+          "solape_s": 298.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2012": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2011",
+          "solape_s": 180.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2013": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2012",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2014": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2013",
+          "solape_s": 179.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2015": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2014",
+          "solape_s": 180.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2016": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2015",
+          "solape_s": 293.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2017": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2016",
+          "solape_s": 180.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2018": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2019": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2027",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2020": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2021": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2022": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2028",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2023": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2024": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2023",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2025": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2024",
+          "solape_s": 167.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2026": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2025",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2027": {
+      "ok": true,
+      "solapes": [],
+      "restauraciones_ausentes": []
+    },
+    "case-2028": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2019",
+          "solape_s": 299.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    },
+    "case-2029": {
+      "ok": false,
+      "solapes": [
+        {
+          "con": "case-2021",
+          "solape_s": 300.0
+        }
+      ],
+      "restauraciones_ausentes": []
+    }
+  },
+  "detalle_c": {
+    "case-2001": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2002": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2003": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2004": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2005": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2006": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2007": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2008": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2009": {
+      "ok": false,
+      "fuera_de_banda": [
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2010": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2011": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2012": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2013": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2014": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2015": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2016": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2017": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2018": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2019": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2020": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2021": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2022": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2023": {
+      "ok": false,
+      "fuera_de_banda": [
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2024": {
+      "ok": false,
+      "fuera_de_banda": [
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2025": {
+      "ok": false,
+      "fuera_de_banda": [
+        "currencyservice/cpu",
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2026": {
+      "ok": true,
+      "fuera_de_banda": [],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2027": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2028": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "productcatalogservice/cpu"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    },
+    "case-2029": {
+      "ok": false,
+      "fuera_de_banda": [
+        "checkoutservice/mem",
+        "currencyservice/cpu"
+      ],
+      "metricas_revisadas": [
+        "checkoutservice/cpu",
+        "checkoutservice/mem",
+        "currencyservice/cpu",
+        "currencyservice/mem",
+        "productcatalogservice/cpu",
+        "productcatalogservice/mem"
+      ]
+    }
+  }
+}

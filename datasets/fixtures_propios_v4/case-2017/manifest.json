@@ -1,0 +1,709 @@
+{
+  "case_id": "case-2017",
+  "exporter": {
+    "name": "rca-exporter",
+    "version": "0.3.0"
+  },
+  "dry_run": false,
+  "ventana_limpia": true,
+  "criterio_version": "v2-intervalos",
+  "ventana_limpia_detalle": {
+    "criterio_version": "v2-intervalos",
+    "ventana_limpia": true,
+    "estado": "limpia",
+    "regla": "PRE y POST sin interseccion de duracion positiva con [t_otro, restaurado + cola]",
+    "window_margin_seconds": 120,
+    "assumed_fault_duration_seconds": 360,
+    "otras_inyecciones": [
+      {
+        "t_inject": "2026-12-03T22:53:28Z",
+        "t_restaurado": "2026-12-03T22:59:39.883190Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T22:59:39.883190Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:01:39.883190Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:07:27Z",
+        "t_restaurado": "2026-12-03T23:13:45Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:13:45Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:15:45Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:21:24Z",
+        "t_restaurado": "2026-12-03T23:27:37.649613Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:27:37.649613Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:29:37.649613Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:36:43Z",
+        "t_restaurado": "2026-12-03T23:42:58Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-03T23:42:58Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-03T23:44:58Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-03T23:56:04Z",
+        "t_restaurado": "2026-12-04T00:02:16.985319Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:02:16.985319Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:04:16.985319Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:10:04Z",
+        "t_restaurado": "2026-12-04T00:16:08.282603Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:16:08.282603Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:18:08.282603Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:25:02Z",
+        "t_restaurado": "2026-12-04T00:31:05.224455Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:31:05.224455Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:33:05.224455Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:43:17Z",
+        "t_restaurado": "2026-12-04T00:49:26.653640Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T00:49:26.653640Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T00:51:26.653640Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T00:57:53Z",
+        "t_restaurado": "2026-12-04T01:04:04Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T01:04:04Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T01:06:04Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T02:46:03Z",
+        "t_restaurado": "2026-12-04T02:52:11.875594Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T02:52:11.875594Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T02:54:11.875594Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T02:59:53Z",
+        "t_restaurado": "2026-12-04T03:06:03Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T03:06:03Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T03:08:03Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T03:23:13Z",
+        "t_restaurado": "2026-12-04T03:29:24.177852Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T03:29:24.177852Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T03:31:24.177852Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T03:37:09Z",
+        "t_restaurado": "2026-12-04T03:43:25Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T03:43:25Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T03:45:25Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T03:59:06Z",
+        "t_restaurado": "2026-12-04T04:05:18Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T04:05:18Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T04:07:18Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T04:21:06Z",
+        "t_restaurado": "2026-12-04T04:27:17.061995Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T04:27:17.061995Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T04:29:17.061995Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      },
+      {
+        "t_inject": "2026-12-04T04:36:17Z",
+        "t_restaurado": "2026-12-04T04:42:32Z",
+        "restauracion_asumida": false,
+        "t_restaurado_efectivo": "2026-12-04T04:42:32Z",
+        "cola_seconds": 120,
+        "fin_falla_con_cola": "2026-12-04T04:44:32Z",
+        "solape_pre_s": 0.0,
+        "solape_post_s": 0.0,
+        "solape_s": 0.0,
+        "solapa": false
+      }
+    ]
+  },
+  "times": {
+    "export_started_at": "2026-12-04T05:03:46.101312Z",
+    "export_finished_at": "2026-12-04T05:04:06.164478Z",
+    "k8s_snapshot_time": "2026-12-04T05:03:46.149230Z",
+    "start": "2026-12-04T04:53:00Z",
+    "t_inject": "2026-12-04T04:58:00Z",
+    "end": "2026-12-04T05:03:00Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "durations_s": {
+    "preflight": 0.047,
+    "kubectl": 0.476,
+    "prometheus": 5.523,
+    "loki": 0.195,
+    "jaeger": 13.812,
+    "write": 0.009,
+    "total": 20.063
+  },
+  "parameters": {
+    "case_id": "case-2017",
+    "t_inject": "2026-12-04T04:58:00Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "candidates": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "topology_file": "topologia-extraida.txt",
+    "output_dir": "C:\\rca_runs\\export_propios_v2",
+    "overwrite": false,
+    "prometheus_url": "http://localhost:9090",
+    "loki_url": "http://localhost:3100",
+    "jaeger_url": "http://localhost:16686",
+    "namespace": "online-boutique",
+    "kube_context": "docker-desktop",
+    "kubectl_binary": "kubectl",
+    "other_injections": [
+      "2026-12-03T22:53:28Z",
+      "2026-12-03T23:07:27Z",
+      "2026-12-03T23:21:24Z",
+      "2026-12-03T23:36:43Z",
+      "2026-12-03T23:56:04Z",
+      "2026-12-04T00:10:04Z",
+      "2026-12-04T00:25:02Z",
+      "2026-12-04T00:43:17Z",
+      "2026-12-04T00:57:53Z",
+      "2026-12-04T02:46:03Z",
+      "2026-12-04T02:59:53Z",
+      "2026-12-04T03:23:13Z",
+      "2026-12-04T03:37:09Z",
+      "2026-12-04T03:59:06Z",
+      "2026-12-04T04:21:06Z",
+      "2026-12-04T04:36:17Z"
+    ],
+    "allow_unknown_window_cleanliness": false,
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300,
+    "jaeger_memory_guard": 0.7,
+    "prom_step_seconds": 15,
+    "prom_rate_window": "1m",
+    "http_timeout": 5.0,
+    "events_ttl_seconds": 3600,
+    "dry_run": false,
+    "other_intervals": [
+      [
+        "2026-12-03T22:53:28Z",
+        "2026-12-03T22:59:39.883190Z"
+      ],
+      [
+        "2026-12-03T23:07:27Z",
+        "2026-12-03T23:13:45Z"
+      ],
+      [
+        "2026-12-03T23:21:24Z",
+        "2026-12-03T23:27:37.649613Z"
+      ],
+      [
+        "2026-12-03T23:36:43Z",
+        "2026-12-03T23:42:58Z"
+      ],
+      [
+        "2026-12-03T23:56:04Z",
+        "2026-12-04T00:02:16.985319Z"
+      ],
+      [
+        "2026-12-04T00:10:04Z",
+        "2026-12-04T00:16:08.282603Z"
+      ],
+      [
+        "2026-12-04T00:25:02Z",
+        "2026-12-04T00:31:05.224455Z"
+      ],
+      [
+        "2026-12-04T00:43:17Z",
+        "2026-12-04T00:49:26.653640Z"
+      ],
+      [
+        "2026-12-04T00:57:53Z",
+        "2026-12-04T01:04:04Z"
+      ],
+      [
+        "2026-12-04T02:46:03Z",
+        "2026-12-04T02:52:11.875594Z"
+      ],
+      [
+        "2026-12-04T02:59:53Z",
+        "2026-12-04T03:06:03Z"
+      ],
+      [
+        "2026-12-04T03:23:13Z",
+        "2026-12-04T03:29:24.177852Z"
+      ],
+      [
+        "2026-12-04T03:37:09Z",
+        "2026-12-04T03:43:25Z"
+      ],
+      [
+        "2026-12-04T03:59:06Z",
+        "2026-12-04T04:05:18Z"
+      ],
+      [
+        "2026-12-04T04:21:06Z",
+        "2026-12-04T04:27:17.061995Z"
+      ],
+      [
+        "2026-12-04T04:36:17Z",
+        "2026-12-04T04:42:32Z"
+      ]
+    ],
+    "window_margin_seconds": 120,
+    "assumed_fault_duration_seconds": 360,
+    "candidates_effective": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "always_excluded": [
+      "loadgenerator",
+      "redis-cart",
+      "jaeger"
+    ],
+    "trace_emitters": [
+      "frontend",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "trace_non_emitters": [
+      "shippingservice",
+      "cartservice",
+      "adservice"
+    ]
+  },
+  "tool_versions": {
+    "python": "3.14.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "prometheus": {
+      "version": "3.16.0",
+      "revision": "e2e28adeee2c5883d000fc82aca6008cfbf7e96d",
+      "branch": "HEAD",
+      "buildUser": "root@880187fc0808",
+      "buildDate": "20261105-15:13:16",
+      "goVersion": "go1.27.3"
+    },
+    "loki": {
+      "version": "3.7.9",
+      "revision": "d3b4a2f7",
+      "branch": "release-3.7.x",
+      "buildUser": "root@buildkitsandbox",
+      "buildDate": "2026-10-20T21:43:00Z",
+      "goVersion": ""
+    },
+    "jaeger": {
+      "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+      "services_reported": [
+        "frontend",
+        "productcatalogservice",
+        "checkoutservice",
+        "recommendationservice",
+        "paymentservice",
+        "jaeger",
+        "emailservice",
+        "currencyservice"
+      ],
+      "version": "no expuesto por el API de consulta"
+    },
+    "kubernetes_server": {
+      "major": "1",
+      "minor": "36",
+      "emulationMajor": "1",
+      "emulationMinor": "36",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "35",
+      "gitVersion": "v1.36.1",
+      "gitCommit": "756939600b9a7180fc2df6550a4585b638875e67",
+      "gitTreeState": "clean",
+      "buildDate": "2026-05-12T09:51:34Z",
+      "goVersion": "go1.26.2",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kubectl_client": "no recolectado: el wrapper solo permite get/describe/logs (no 'version')"
+  },
+  "preflight": {
+    "prometheus": {
+      "url": "http://localhost:9090/-/ready",
+      "ok": true,
+      "latency_ms": 36.9
+    },
+    "loki": {
+      "url": "http://localhost:3100/ready",
+      "ok": true,
+      "latency_ms": 10.4
+    }
+  },
+  "jaeger_probe": {
+    "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+    "probe_service": "frontend",
+    "time_filter_verified": true,
+    "probe_traces": 5
+  },
+  "jaeger_memory": {
+    "evaluated_at": "2026-12-04T05:03:52.342817Z",
+    "lookback_seconds": 300,
+    "threshold": 0.7,
+    "pods": [
+      {
+        "pod": "jaeger-69f75dd6bd-7gfqp",
+        "memory_max_bytes": 381911040.0,
+        "limit_bytes": 1610612736.0,
+        "ratio": 0.23712158203125
+      }
+    ],
+    "queries": {
+      "memory_max_bytes": "max by (pod) (max_over_time(container_memory_working_set_bytes{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\"}[5m]))",
+      "limit_bytes": "sum by (pod) (kube_pod_container_resource_limits{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\",resource=\"memory\",unit=\"byte\"})"
+    },
+    "errors": {},
+    "unknown": false,
+    "blocked": false
+  },
+  "jaeger_state": {
+    "before": {
+      "observed_at": "2026-12-04T05:03:52.371926Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-7gfqp",
+          "uid": "cf257118-b44a-4492-afd7-4d063b67f4e9",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "observed_at": "2026-12-04T05:04:06.002252Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-7gfqp",
+          "uid": "cf257118-b44a-4492-afd7-4d063b67f4e9",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "restarted_during_export": false,
+    "collection_attempted": true
+  },
+  "truncation": {
+    "loki": {
+      "adservice": {
+        "lines": 911,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "cartservice": {
+        "lines": 1678,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "checkoutservice": {
+        "lines": 199,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "currencyservice": {
+        "lines": 4883,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "emailservice": {
+        "lines": 66,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "frontend": {
+        "lines": 5469,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "paymentservice": {
+        "lines": 146,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "productcatalogservice": {
+        "lines": 0,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "recommendationservice": {
+        "lines": 1135,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      },
+      "shippingservice": {
+        "lines": 932,
+        "truncated": false,
+        "lines_cut_to_max_bytes": 0
+      }
+    },
+    "jaeger": {
+      "checkoutservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      }
+    }
+  },
+  "any_truncated": false,
+  "limits": {
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300
+  },
+  "http": {
+    "requests": 539,
+    "bytes_received": 134669767
+  },
+  "kubectl_commands": [
+    "get --context docker-desktop --namespace online-boutique svc -o json",
+    "get --context docker-desktop --namespace online-boutique pods -o json",
+    "get --context docker-desktop --namespace online-boutique events -o json",
+    "get --context docker-desktop --raw /version",
+    "get --context docker-desktop pods --namespace monitoring -o json",
+    "get --context docker-desktop pods --namespace monitoring -o json"
+  ],
+  "topology_file_sha256": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+  "files": {
+    "metrics.json": {
+      "sha256": "15c8d006dbea87a4922dd7b0529d30f39c2fd5dd97d23da98a608a6016221ef6",
+      "bytes": 242421
+    },
+    "logs.jsonl": {
+      "sha256": "be13d2b2a6c62ab5c44808f7aa4aa97beb2fbbcf9510e7a5e51cb24596e5990b",
+      "bytes": 6670394
+    },
+    "traces_agg.json": {
+      "sha256": "cd282e3ed10626db5807c7190f79e8ce7eff2c90d9cce90cad575dce01b1c59d",
+      "bytes": 17280
+    },
+    "k8s_state.json": {
+      "sha256": "08f5f701f8279f6510b00b6acf9e172e9c5b5661d8632d9d636edd1e1f9fee80",
+      "bytes": 8016
+    },
+    "ip_to_service.json": {
+      "sha256": "b2c6a1157695547dc332da3e9b02c4254cf690c8a9d484f52ae029a0a502d225",
+      "bytes": 4571
+    },
+    "missing_signals.json": {
+      "sha256": "1fb9a1868396844075944c4b1fab7144fcf42e88e7d371c5b0047fc49e7dfe16",
+      "bytes": 1458
+    }
+  },
+  "hash_algorithm": "sha256",
+  "logs_recuperados": {
+    "fecha": "2026-12-05T22:28:19.800071Z",
+    "selectores": {
+      "adservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(adservice-7dd46d9b8d-c9pmz)\"}",
+      "cartservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(cartservice-7ffdf988dc-74t75)\"}",
+      "checkoutservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(checkoutservice-6b6fbb547d-8wzd7)\"}",
+      "currencyservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(currencyservice-bfd577f4-rmssx)\"}",
+      "emailservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(emailservice-66c94495b-t9j5l)\"}",
+      "frontend": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(frontend-77ffb95f54-fwfkl)\"}",
+      "paymentservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(paymentservice-78c457945c-rsnhx)\"}",
+      "productcatalogservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"^$\"}",
+      "recommendationservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(recommendationservice-5d48f77999-rvj7x)\"}",
+      "shippingservice": "{namespace=\"online-boutique\", container=\"server\", pod=~\"(shippingservice-5454f646c8-8hrh8)\"}"
+    },
+    "exporter_version": "0.3.1",
+    "hashes": {
+      "logs.jsonl": {
+        "anterior": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "nuevo": {
+          "sha256": "be13d2b2a6c62ab5c44808f7aa4aa97beb2fbbcf9510e7a5e51cb24596e5990b",
+          "bytes": 6670394
+        },
+        "alcance": "archivo_completo"
+      },
+      "metrics.json": {
+        "anterior": {
+          "sha256": "e23a21a3c1dd34485b16b52fabe5d12f340c6e393e203ef3e91803ecf1650362",
+          "bytes": 242384
+        },
+        "nuevo": {
+          "sha256": "15c8d006dbea87a4922dd7b0529d30f39c2fd5dd97d23da98a608a6016221ef6",
+          "bytes": 242421
+        },
+        "alcance": "archivo_completo"
+      },
+      "missing_signals.json": {
+        "anterior": {
+          "sha256": "af176775131162d29289b844a44e673bdecaa38b75d3ec87cc5ca35a95dcf638",
+          "bytes": 1210
+        },
+        "nuevo": {
+          "sha256": "1fb9a1868396844075944c4b1fab7144fcf42e88e7d371c5b0047fc49e7dfe16",
+          "bytes": 1458
+        },
+        "alcance": "archivo_completo"
+      },
+      "manifest.json": {
+        "anterior": {
+          "sha256": "d254cbcdfc8337b17941dce3cccd524a799ed01afcc8f3461a3cb212c7181013",
+          "bytes": 18613
+        },
+        "nuevo": {
+          "sha256": "1d62a1c06c2b03f5feb0cb6ad3475a3b206c15bd0a6333a1b24861fa6604c50a",
+          "bytes": 18640
+        },
+        "alcance_anterior": "archivo_completo",
+        "alcance_nuevo": "dumps(manifest sin logs_recuperados)"
+      }
+    }
+  }
+}

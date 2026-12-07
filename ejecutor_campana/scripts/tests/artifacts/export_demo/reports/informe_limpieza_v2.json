@@ -1,0 +1,60 @@
+{
+  "criterio_version": "v2-intervalos",
+  "casos": [
+    {
+      "case_id": "synthetic-1",
+      "a_temporal_ok": true,
+      "c_senal_ok": true,
+      "separacion_s": null,
+      "solape_maximo_s": 0,
+      "metricas_fuera_de_banda": [],
+      "restauraciones_ausentes": [],
+      "rachas_fuera_de_banda": {
+        "checkoutservice/cpu": 0,
+        "checkoutservice/mem": 0,
+        "productcatalogservice/cpu": 0,
+        "productcatalogservice/mem": 0,
+        "currencyservice/cpu": 0
+      },
+      "estado": "limpio",
+      "errores": []
+    },
+    {
+      "case_id": "synthetic-2",
+      "a_temporal_ok": true,
+      "c_senal_ok": true,
+      "separacion_s": 1140.0,
+      "solape_maximo_s": 0,
+      "metricas_fuera_de_banda": [],
+      "restauraciones_ausentes": [],
+      "rachas_fuera_de_banda": {
+        "checkoutservice/cpu": 0,
+        "checkoutservice/mem": 0,
+        "productcatalogservice/cpu": 0,
+        "productcatalogservice/mem": 0,
+        "currencyservice/cpu": 0
+      },
+      "estado": "limpio",
+      "errores": []
+    },
+    {
+      "case_id": "synthetic-3",
+      "a_temporal_ok": true,
+      "c_senal_ok": true,
+      "separacion_s": 1140.0,
+      "solape_maximo_s": 0,
+      "metricas_fuera_de_banda": [],
+      "restauraciones_ausentes": [],
+      "rachas_fuera_de_banda": {
+        "checkoutservice/cpu": 0,
+        "checkoutservice/mem": 0,
+        "productcatalogservice/cpu": 0,
+        "productcatalogservice/mem": 0,
+        "currencyservice/cpu": 0
+      },
+      "estado": "limpio",
+      "errores": []
+    }
+  ],
+  "ok": true
+}

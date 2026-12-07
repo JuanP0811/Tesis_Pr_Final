@@ -1,0 +1,44 @@
+{
+  "base_freeze_status": {
+    "status": "OK"
+  },
+  "files": {
+    "ANEXO_EVALUACION_B0.md": "9dd3a159e9733f81402e60c2ea2e68fa4d4c8a74dd227f89aff0c604f7cc2154",
+    "FREEZE.json": "84b5475f3f875dbe8bb3b11368cd28dd4bdcdad6912fab0011fa703c5cf25a37",
+    "REGLAS_EVALUACION_B0.md": "d187edb05eda0438451b57e2e7d8a079c8dc7fa7011e90f321a8c3324affb86f",
+    "diagnose/b0_diagnose/__init__.py": "b43a8f02d0add73f1312603a50f837141d4b8c811ad71c06d9796c2c9a2655cd",
+    "diagnose/b0_diagnose/__main__.py": "3d2438ae92f4746e9ffaa1f837b1fe803f6281091d1f31f8c95643716f257d9a",
+    "diagnose/b0_diagnose/cli.py": "ba544b989139aa457bb362646061e7df2b0b850f091b180b3690ed444bd09208",
+    "diagnose/b0_diagnose/diagnose.py": "752394d4721b4e91df8ea88adaaecf9e17d211e4c882e84a793bffa14940cc92",
+    "diagnose/b0_diagnose/freeze.py": "b832ac8e65ec14378a8b5f6e5c7dbf482a64f27a905dade036e7283c653d6e81",
+    "diagnose/b0_diagnose/rules.py": "b5f8477bc8597b8c27885098599341dd3b8deef265217e8c4f3528539657f13b",
+    "diagnose/b0_diagnose/scoring.py": "ff921b292124b10f1e531d51cfd853ac7032508f32ffc9e68bca66b18034c0af",
+    "mm/b0_mm/__init__.py": "41a43a8ee629c3a8f267a7089c0a235d70abda5d866192a7108547df9cbaf1c8",
+    "mm/b0_mm/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "mm/b0_mm/agent_output.py": "b1f5709c10f4ae4939697bc908a2e6009965c1431e9c05d099b404c4ed4dadee",
+    "mm/b0_mm/cli.py": "43dbdccb05c6f0769e01b3e93be4d4eef96888e598c259af7a947070212f47ea",
+    "mm/b0_mm/components.py": "f447f176a5c8b6931b31c1321e346001c97749d629256fef44299f77d562be1b",
+    "mm/b0_mm/diagnose_mm.py": "5ae79ad5230968d5d9783de9a837be4f130594164e9421a4102f07d567e8d1a1",
+    "mm/b0_mm/freeze.py": "33c78d03748ed509e769288f946ebd277b02d43ec1c801574ff6a7358040640b",
+    "mm/b0_mm/onset.py": "f09623ded8642ec1913248ac9f09c716ee7b26003a3108fab4398fa51589daa8",
+    "mm/b0_mm/profile.py": "b2fba5b7e3839fb28c2b2cb17e06e4686aefc6d30fda4a27c29dd6eaccd519ed",
+    "mm/b0_mm/topology.py": "37084b8b3f914e928fd2b109e237a231581d35a5db1a4a0854864534a53fd15e",
+    "mm/b0_mm/traces.py": "b3c10ea96b14f70a4b0f1200d6d1d6f75b4b5706809fd72246bf2c5db8cac735",
+    "mm/b0_mm/types.py": "8e6d2ad63ed1f5ff7e53d2a40938ec39f1f8531c93cd45453d9a47c8ba24f673",
+    "mm/b0_mm/variant.py": "cd98dfae52d30861b39c5fab4d7a34a8937c3a17e58ee275937817a1f37322ff",
+    "mm/topology/topologia.txt": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+    "pipeline/b0_pipeline/__init__.py": "2d2e42e323c59a14153b0b3487038a4f5dcb982abd7a800ecdf84afc05abf927",
+    "pipeline/b0_pipeline/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "pipeline/b0_pipeline/cli.py": "c8e7737c1f6b5540b2a980039f73ba030f61c6f9100cbe64ab7de9fda5dc8095",
+    "pipeline/b0_pipeline/freeze.py": "969a8d65fab0e777513a821ad6251af4952e11e8cae92c7aed1a11f75ab9968c",
+    "pipeline/b0_pipeline/official.py": "6b526319da2ba07349311cece8eaa5a94de4c40f4ee5837ff54195d5006960af",
+    "pipeline/b0_pipeline/profile.py": "0ca7a724f6b465a1337d75e70aa9b775498d2bcfbcfd27c0a2feb6bd1cc70bab",
+    "pipeline/b0_pipeline/runner.py": "61311783e56919f1c44aff18fc6c948cbffcf1455e89d22b2bbc940da3db5ea6",
+    "pipeline/b0_pipeline/steps.py": "b7c1f7114bb29ae59f05c5b9214aeb170767e4de0bb6a3dcbbc541102bc2c5d5"
+  },
+  "profile_sha256": {
+    "diagnose_lib": "0826b40f6d03641c18897e8a4e4467259a92e6952f011e12453c817b474d4dc8",
+    "mm": "6493f7f9d23a6d6f98a40c83a96c60505f377fa0feb45829ecf9b668fe86b372",
+    "pipeline": "0f98a0afa09dac051567e423dc98b2e756b65dd305d0178c4184a975cbf45241"
+  }
+}

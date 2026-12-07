@@ -1,0 +1,166 @@
+## holdout_rank
+
+            B1    P1             B1 por rep             P1 por rep  dif P1-B1  IC95 bajo  IC95 alto
+métrica                                                                                            
+top1     0.958 0.667  0.917 / 0.958 / 1.000  0.625 / 0.708 / 0.667     -0.292     -0.444     -0.139
+top3     0.972 0.903  0.958 / 0.958 / 1.000  0.875 / 0.917 / 0.917     -0.069     -0.139      0.000
+rr       0.965 0.775  0.938 / 0.958 / 1.000  0.743 / 0.799 / 0.785     -0.190     -0.292     -0.090
+raw_top1 0.986 0.750  0.958 / 1.000 / 1.000  0.708 / 0.792 / 0.750     -0.236     -0.389     -0.097
+accepted 0.972 0.917  0.958 / 0.958 / 1.000  0.917 / 0.917 / 0.917     -0.056     -0.125      0.000
+
+## holdout_evidencia
+
+                              B1     P1
+aceptadas                 70.000 66.000
+cita la verdad (todas)     0.986  0.773
+cita la verdad (aciertos)  1.000  1.000
+pertinencia en aciertos    0.745  0.805
+precisión de evidencia     0.735  0.595
+interpretación directa     0.912  0.997
+citas promedio             5.357  5.848
+
+## holdout_tipo_falla
+
+method                             b1  p1
+corridas                           72  72
+tipo emitido (≠unknown)            28   8
+tipo correcto                      22   7
+aciertos de servicio               69  48
+tipo correcto | servicio correcto  22   7
+
+## holdout_abstenciones
+
+Empty DataFrame
+Columns: [abstenciones]
+Index: []
+
+## holdout_por_servicio
+
+                       top1        top3      
+method                   b1    p1    b1    p1
+gt_service                                   
+checkoutservice       0.958 0.917 0.958 0.917
+currencyservice       1.000 0.333 1.000 0.917
+productcatalogservice 0.917 0.750 0.958 0.875
+
+## holdout_por_falla
+
+          top1        top3      
+method      b1    p1    b1    p1
+gt_fault                        
+cpu      1.000 0.667 1.000 0.833
+delay    0.889 0.722 0.944 0.944
+loss     0.944 0.611 0.944 0.889
+mem      1.000 0.667 1.000 0.944
+
+## holdout_estabilidad
+
+           b1  p1             gt_service gt_fault
+case                                             
+case-0013   3   2        checkoutservice      cpu
+case-0014   3   3        checkoutservice      cpu
+case-0015   3   3        checkoutservice      mem
+case-0016   3   3        checkoutservice      mem
+case-0017   3   2        checkoutservice    delay
+case-0018   2   3        checkoutservice    delay
+case-0019   3   3        checkoutservice     loss
+case-0020   3   3        checkoutservice     loss
+case-0021   3   1        currencyservice      cpu
+case-0022   3   2        currencyservice      cpu
+case-0023   3   0        currencyservice      mem
+case-0024   3   2        currencyservice      mem
+case-0025   3   0        currencyservice    delay
+case-0026   3   2        currencyservice    delay
+case-0027   3   1        currencyservice     loss
+case-0028   3   0        currencyservice     loss
+case-0029   3   3  productcatalogservice      cpu
+case-0030   3   1  productcatalogservice      cpu
+case-0031   3   2  productcatalogservice      mem
+case-0032   3   2  productcatalogservice      mem
+case-0033   3   3  productcatalogservice    delay
+case-0034   2   3  productcatalogservice    delay
+case-0035   3   2  productcatalogservice     loss
+case-0036   2   2  productcatalogservice     loss
+
+## holdout_confusion_b1
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice  recommendationservice
+gt_service                                                                                                        
+checkoutservice                  1               23                0                      0                      0
+currencyservice                  0                0               24                      0                      0
+productcatalogservice            1                0                0                     22                      1
+
+## holdout_confusion_p1
+
+pred                   (rechazado)  checkoutservice  currencyservice  productcatalogservice  recommendationservice
+gt_service                                                                                                        
+checkoutservice                  2               22                0                      0                      0
+currencyservice                  1               15                8                      0                      0
+productcatalogservice            3                0                0                     18                      3
+
+## egt12_evidencia
+
+                     B1    P1             B1 por rep             P1 por rep  dif P1-B1  IC95 bajo  IC95 alto
+métrica                                                                                                     
+precision_strict  0.735 0.675  0.719 / 0.722 / 0.764  0.704 / 0.645 / 0.674     -0.061     -0.157      0.048
+precision_matched 0.819 0.886  0.806 / 0.831 / 0.819  0.878 / 0.954 / 0.837      0.055     -0.047      0.174
+recall            0.686 0.571  0.804 / 0.575 / 0.679  0.596 / 0.625 / 0.492     -0.115     -0.272      0.042
+grounded          0.944 0.972  0.917 / 0.917 / 1.000  1.000 / 1.000 / 0.917      0.028     -0.056      0.111
+grounded_service  0.944 0.972  0.917 / 0.917 / 1.000  1.000 / 1.000 / 0.917      0.028     -0.056      0.111
+top1              0.889 0.694  0.833 / 0.833 / 1.000  0.750 / 0.667 / 0.667     -0.194     -0.333     -0.083
+top3              0.944 0.972  0.917 / 0.917 / 1.000  1.000 / 1.000 / 0.917      0.028     -0.056      0.111
+
+## egt12_micro
+
+method                                    b1    p1
+precisión micro                        0.775 0.730
+recall micro                           0.550 0.433
+recall (sin case-0010)                 0.712 0.598
+citas promedio                         4.194 5.444
+línea base azar (precisión con pareja) 0.703 0.703
+
+## egt12_etiquetas
+
+egt_label  (sin pareja)  Non-diagnostic  Required  Supporting  All
+method                                                            
+b1                   15              19        33          84  151
+p1                   35              18        28         115  196
+All                  50              37        61         199  347
+
+## todos_36
+
+            B1    P1             B1 por rep             P1 por rep  dif P1-B1  IC95 bajo  IC95 alto
+métrica                                                                                            
+top1     0.935 0.676  0.889 / 0.917 / 1.000  0.667 / 0.694 / 0.667     -0.259     -0.370     -0.157
+top3     0.963 0.926  0.944 / 0.944 / 1.000  0.917 / 0.944 / 0.917     -0.037     -0.093      0.019
+rr       0.948 0.793  0.912 / 0.931 / 1.000  0.782 / 0.810 / 0.787     -0.154     -0.230     -0.082
+accepted 0.963 0.935  0.944 / 0.944 / 1.000  0.944 / 0.944 / 0.917     -0.028     -0.083      0.028
+
+## recorte_codex
+
+                                    B1        P1
+corridas                       104.000   101.000
+mediana tokens omitidos      23805.000 27334.000
+Top-1 con recorte <= mediana     1.000     0.745
+Top-1 con recorte > mediana      0.942     0.700
+corridas sin recorte             8.000     1.000
+Top-1 sin recorte                1.000     0.000
+correlación punto-biserial      -0.160    -0.106
+
+## costo
+
+method                 b1         p1
+input_tokens   234105.500 676941.000
+tool_calls         48.500     98.000
+seconds            97.602    418.046
+tokens_omitted  23805.000  27334.000
+
+## exploratorio_vs_p031
+
+                          p1-0.3.1 B1  p1-0.3.1 P1  p1-0.3.2 B1  p1-0.3.2 P1
+holdout Top-1                   0.375        0.375        0.958        0.667
+holdout Top-3                   0.792        0.917        0.972        0.903
+egt12 Top-1                     0.583        0.417        0.889        0.694
+egt12 Precision estricta        0.529        0.571        0.735        0.675
+egt12 Recall                    0.375        0.375        0.686        0.571
+

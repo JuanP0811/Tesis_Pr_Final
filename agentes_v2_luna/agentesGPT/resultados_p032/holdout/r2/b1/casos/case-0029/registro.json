@@ -1,0 +1,129 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0029-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0029",
+  "case_id": "case-0029",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 125184,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "fault_identification"
+          ],
+          "evidence_id": "EV-9c402ea6",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-ea547649",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "context"
+          ],
+          "evidence_id": "EV-d8175d48",
+          "inference_level": "direct",
+          "suspected_fault": "network_delay"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-8f31155b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-0d29df93",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-6a92642e",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el candidato con mayor sustento: su CPU media sube de 3.88 a 18.61 y su latencia-90 media de 0.00443 a 0.07789. Sin embargo, las duraciones server de sus llamadas ListProducts desde recommendationservice se mantienen casi iguales (p90 21 frente a 21); las duraciones client suben mucho. Esto localiza la demora alrededor de la llamada, pero no demuestra que el CPU sea el mecanismo causal.",
+        "Las unidades de métricas y trazas no están certificadas. El cambio de CPU es señal propia, pero no basta para demostrar saturación. No se recolectó Kubernetes y el error de productcatalogservice no está disponible; esos vacíos no indican normalidad.",
+        "recommendationservice y frontend muestran aumentos de latencia compatibles con propagación. La evidencia no establece si la demora se origina dentro del servicio de catálogo, en la espera o red de sus llamadas, o en otra parte del recorrido."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "El mayor indicio causal propio está en productcatalogservice: fuerte aumento de CPU junto con un alza marcada de latencia-90. Las llamadas client a este destino se vuelven mucho más lentas, aunque las duraciones server observadas en ListProducts permanecen estables; el CPU es una hipótesis plausible, no un mecanismo demostrado.",
+          "confidence": 0.66,
+          "evidence_ids": [
+            "EV-9c402ea6",
+            "EV-ea547649",
+            "EV-d8175d48",
+            "EV-8f31155b"
+          ],
+          "failure_type": "cpu",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "recommendationservice es una alternativa plausible porque su latencia propia aumenta mucho. A la vez, la duración server de ListRecommendations incluye el trabajo aguas abajo y su llamada client a ProductCatalogService/ListProducts se alarga mientras la duración server del catálogo se mantiene estable; podría ser propagación de demora alrededor de esa dependencia.",
+          "confidence": 0.22,
+          "evidence_ids": [
+            "EV-0d29df93",
+            "EV-d8175d48",
+            "EV-8f31155b"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "frontend presenta un aumento propio de latencia-50 y puede reflejar impacto de sus dependencias lentas, entre ellas catálogo y recomendaciones. La evidencia disponible no localiza una causa propia del frontend.",
+          "confidence": 0.12,
+          "evidence_ids": [
+            "EV-6a92642e"
+          ],
+          "failure_type": "unknown",
+          "service": "frontend"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 177858,
+    "output_tokens": 3818,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontend"
+    ],
+    "seconds": 80.82800000000861,
+    "status": "diagnosed",
+    "tool_calls": 29,
+    "top1": "productcatalogservice",
+    "top1_type": "cpu",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,219 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0029-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0029",
+  "case_id": "case-0029",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 504960,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-eabeab17",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-172f2998",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-7efdb6cc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-9e24e4a1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-f578c693",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-c6677561",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-45a196e5",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-036b44b3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4a43a48a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "localization"
+          ],
+          "evidence_id": "EV-5cb7c4c7",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-601a2b2a",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-8db6ab54",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-e4b4720f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-a3a4d7f1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-e3e15550",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-a902cdfa",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice es el candidato mejor sustentado: sus métricas propias muestran aumentos de CPU, memoria y latencia pese a que su workload disminuyó; las llamadas cliente también se alargan mucho mientras los spans servidor de esas operaciones apenas cambian. Esto apunta a demora asociada al servicio o a la espera previa a que atienda, pero no demuestra saturación ni establece el mecanismo.",
+        "Las unidades de métricas y trazas no están certificadas. No hay métricas por pod, límites de recursos ni estado de Kubernetes; tampoco se puede distinguir demora de red de cola o espera. La falta de métricas de error en algunos servicios no permite descartarlos por tasa de errores."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas propias de productcatalogservice cambian conjuntamente: CPU y memoria suben mientras workload baja, y latency-90 crece con fuerza. Las llamadas desde frontendservice también se alargan mucho aunque el tiempo servidor registrado para GetProduct permanece casi estable. Es la señal propia más clara de un problema asociado a este servicio; los datos no establecen saturación ni una familia concreta.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-eabeab17",
+            "EV-172f2998",
+            "EV-7efdb6cc",
+            "EV-9e24e4a1",
+            "EV-f578c693",
+            "EV-c6677561"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "recommendationservice presenta aumentos propios de latencia y de duración de ListRecommendations. Su llamada cliente a productcatalogservice se vuelve mucho más lenta mientras el span servidor de ListProducts permanece casi estable, por lo que parte importante del cambio podría propagarse desde la dependencia. Es una alternativa plausible, con evidencia causal más débil que productcatalogservice.",
+          "confidence": 0.43,
+          "evidence_ids": [
+            "EV-45a196e5",
+            "EV-036b44b3",
+            "EV-4a43a48a",
+            "EV-5cb7c4c7"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "La operación frontend sin emparejar aumenta notablemente de duración, y las métricas de frontend muestran más latencia con CPU y workload ligeramente menores. Sin embargo, las trazas no separan el tiempo propio del frontend de la demora propagada desde sus dependencias; frontendservice es el nombre correspondiente en trazas.",
+          "confidence": 0.31,
+          "evidence_ids": [
+            "EV-601a2b2a",
+            "EV-8db6ab54",
+            "EV-e4b4720f",
+            "EV-a3a4d7f1",
+            "EV-e3e15550",
+            "EV-a902cdfa"
+          ],
+          "failure_type": "unknown",
+          "service": "frontendservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 664401,
+    "output_tokens": 18235,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "frontendservice"
+    ],
+    "seconds": 428.513006,
+    "status": "diagnosed",
+    "tool_calls": 102,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

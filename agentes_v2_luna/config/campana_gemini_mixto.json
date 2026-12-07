@@ -1,0 +1,14 @@
+{
+  "extends": "campana_gemini.json",
+  "model_id": "gemini-3.5-flash",
+  "agent_models": {
+    "metrics": "gemini-3.5-flash-lite",
+    "logs": "gemini-3.5-flash-lite",
+    "traces": "gemini-3.5-flash-lite",
+    "k8s": "gemini-3.5-flash-lite",
+    "rca": "gemini-3.5-flash"
+  },
+  "batch_limits": {
+    "max_total_tokens": 15000000
+  }
+}

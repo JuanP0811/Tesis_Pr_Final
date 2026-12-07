@@ -1,0 +1,101 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "fault_identification"],
+      "evidence_id": "EV-cbb5d1cc",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-bddf50f7",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-eff345de",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-c1098354",
+      "inference_level": "inferred",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-56a079ea",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-dc4d1197",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-89a4838d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion"],
+      "evidence_id": "EV-ddcc6526",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-9696d814",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "productcatalogservice es el origen más probable: hubo 34 eventos de probes fallidas y la latencia p90 de varias operaciones entrantes creció marcadamente. Las trazas reflejan duración de llamadas y no separan demora interna del servicio de demora de red.",
+    "Las métricas disponibles no muestran aumento de CPU ni de memoria de productcatalogservice; por ello no se sostiene atribuir el problema a saturación de esos recursos. Las trazas tampoco muestran errores en las operaciones afectadas.",
+    "Los logs de productcatalogservice no tienen líneas medidas, lo que no demuestra ausencia de actividad. Kubernetes es una fotografía posterior a las ventanas, aunque los eventos agrupados incluyen ocurrencias dentro del periodo observado.",
+    "La latencia elevada de frontend y recommendationservice puede ser propagación de las llamadas lentas a productcatalogservice; las señales disponibles no establecen una familia de fallo."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "productcatalogservice es el candidato con mayor sustento: sus probes fallaron repetidamente y las llamadas a GetProduct y ListProducts desde varios servicios muestran grandes aumentos de p90. El enlace desde recommendationservice también presenta una demora elevada. Las métricas de CPU y memoria no muestran un aumento que explique el cambio; la causa específica permanece indeterminada.",
+      "confidence": 0.85,
+      "evidence_ids": [
+        "EV-cbb5d1cc",
+        "EV-bddf50f7",
+        "EV-eff345de",
+        "EV-c1098354",
+        "EV-56a079ea",
+        "EV-dc4d1197"
+      ],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "frontend es una alternativa más débil porque su duración p90 agregada aumentó mucho. Esa duración incluye el tiempo de sus dependencias y sus métricas de CPU no aumentaron, por lo que puede estar informando latencia propagada.",
+      "confidence": 0.22,
+      "evidence_ids": [
+        "EV-89a4838d",
+        "EV-ddcc6526"
+      ],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "recommendationservice también muestra mayor p90 en llamadas entrantes, pero su llamada a productcatalogservice presenta una demora aún mayor y puede explicar el síntoma observado. La evidencia respalda más una propagación que un origen en recommendationservice.",
+      "confidence": 0.14,
+      "evidence_ids": [
+        "EV-9696d814",
+        "EV-c1098354"
+      ],
+      "failure_type": "unknown",
+      "service": "recommendationservice"
+    }
+  ],
+  "status": "diagnosed"
+}

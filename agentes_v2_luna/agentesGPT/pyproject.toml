@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tesis-rca-gpt"
+version = "0.2.0"
+description = "Arquitectura B1 con herramientas observacionales y transporte Codex"
+requires-python = ">=3.11"
+dependencies = ["jsonschema==4.26.0", "mcp==1.30.0", "pywin32==312; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+rca-gpt = "rca_gpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

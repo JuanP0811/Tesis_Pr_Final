@@ -1,0 +1,137 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_egt12_r1\\runs\\p1-case-0012-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0012",
+  "case_id": "case-0012",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 471168,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e0aa500c",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-f504675d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-1cdf331f",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-ad4ccce1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-6e5707b0",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-b504b2b3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-294f9893",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "productcatalogservice tiene el cambio propio más distintivo: sube su CPU, aparecen errores y la latencia agregada crece marcadamente. Esto sostiene que sea el origen más probable, pero las métricas no demuestran que el aumento de CPU cause el fallo ni establecen presión de memoria.",
+        "Las trazas muestran demoras muy grandes en llamadas a productcatalogservice desde recommendationservice, mientras los spans de servidor del catálogo permanecen bajos. La demora de cliente puede incluir espera en el llamador o red; por sí sola no localiza la causa.",
+        "recommendationservice y checkoutservice también muestran aumentos de duración propios en spans de servidor, aunque pueden incluir la espera de sus dependencias. Las unidades de métricas y trazas no están certificadas.",
+        "Kubernetes no fue recolectado, así que no se pueden confirmar OOMKilled ni CrashLoopBackOff. Las señales disponibles tampoco permiten distinguir network_delay de saturación."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato con las señales propias más fuertes: sus métricas muestran un marcado aumento de CPU, aparición de errores y un gran aumento de latencia. A la vez, las trazas de llamadas entrantes registran poca duración dentro del catálogo, por lo que el aumento de CPU y la demora de las llamadas no prueban un único mecanismo causal.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-e0aa500c",
+            "EV-f504675d",
+            "EV-1cdf331f",
+            "EV-6e5707b0"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "La duración de servidor de ListRecommendations aumenta enormemente y la latencia de su llamada saliente a productcatalogservice también. Esto la hace una alternativa plausible como origen de espera o procesamiento lento; las señales no separan trabajo propio de demora en la dependencia o la red.",
+          "confidence": 0.52,
+          "evidence_ids": [
+            "EV-b504b2b3",
+            "EV-ad4ccce1"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "El span de servidor de PlaceOrder y las métricas propias de latencia aumentan, así que checkoutservice es otra alternativa. Sin embargo, PlaceOrder incluye la ejecución de dependencias y puede reflejar propagación del problema observado en el catálogo.",
+          "confidence": 0.34,
+          "evidence_ids": [
+            "EV-294f9893"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 647901,
+    "output_tokens": 18313,
+    "ranking": [
+      "productcatalogservice",
+      "recommendationservice",
+      "checkoutservice"
+    ],
+    "seconds": 429.406677,
+    "status": "diagnosed",
+    "tool_calls": 86,
+    "top1": "productcatalogservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

@@ -1,0 +1,2 @@
+Termina ahora: llama a la herramienta terminal disponible (submit_diagnosis o submit_findings según tu rol), o responde SOLO con el objeto JSON de esa entrega. Completa todos los campos obligatorios, usa las listas autorizadas y cita únicamente evidencia observada. No añadas explicaciones fuera del JSON.
+Esqueleto estructural (marcadores sin valores sugeridos): {skeleton}

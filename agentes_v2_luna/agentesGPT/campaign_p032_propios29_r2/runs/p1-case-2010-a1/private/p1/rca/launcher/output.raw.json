@@ -1,0 +1,83 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-17ca538b",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-0cff0370",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["context", "impact"],
+      "evidence_id": "EV-4d9bf841",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "context", "impact"],
+      "evidence_id": "EV-e5924b70",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-9ba09215",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "productcatalogservice tiene el cambio propio más marcado: su media de memoria sube con fuerza, aunque el valor POST permanece por debajo del límite. Las llamadas observadas a ese servicio aumentan, pero su latencia baja; el cambio de memoria no demuestra por sí solo que causara una degradación.",
+    "El aumento del p90 de PlaceOrder es una señal de cola en una llamada frontend→checkoutservice. El p50 disminuye y no hay errores; estos agregados no separan el servicio destino de su llamador o de la red.",
+    "La latencia p90 agregada de frontend baja y no hay errores, lo que debilita esa alternativa. Kubernetes es una fotografía posterior y no permite establecer el estado durante las ventanas."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "El fuerte aumento propio de memoria en PRE a POST hace de productcatalogservice el candidato más respaldado. Las llamadas observadas aumentan, pero su latencia mejora y el consumo sigue bajo el límite; por eso la familia de fallo y el vínculo causal no quedan establecidos.",
+      "confidence": 0.58,
+      "evidence_ids": ["EV-17ca538b", "EV-0cff0370", "EV-4d9bf841"],
+      "failure_type": "unknown",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "checkoutservice es una alternativa débil porque el p90 de PlaceOrder aumenta. La caída del p50, la ausencia de errores y las latencias mayormente menores de sus dependencias no identifican un fallo propio.",
+      "confidence": 0.28,
+      "evidence_ids": ["EV-e5924b70"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "frontend es la contraparte posible de la llamada con p90 de PlaceOrder más alto, pero sus agregados de raíz muestran p90 menor y cero errores. La evidencia deja abierta una contribución del llamador o de la red, con poco respaldo propio.",
+      "confidence": 0.14,
+      "evidence_ids": ["EV-e5924b70", "EV-9ba09215"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "Los registros muestran un aumento propio marcado de memoria en productcatalogservice entre ventanas; las llamadas a ese servicio no se vuelven más lentas, por lo que se acepta como principal candidato, sin afirmar causalidad demostrada.",
+      "role": "metrics",
+      "service": "productcatalogservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "El registro de PlaceOrder muestra p90 mayor en POST, aunque p50 baja y no hay errores. Se acepta checkoutservice como alternativa débil, sin poder atribuirle el origen del cambio.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "El mismo agregado de llamada deja abierta la posibilidad de que el cambio ocurra en frontend o en la red; la latencia p90 de raíz de frontend disminuye, así que se mantiene solo como alternativa de baja confianza.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    }
+  ],
+  "status": "diagnosed"
+}

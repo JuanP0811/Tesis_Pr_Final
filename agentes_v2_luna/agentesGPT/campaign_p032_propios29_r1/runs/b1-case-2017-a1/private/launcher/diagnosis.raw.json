@@ -1,0 +1,69 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["fault_identification", "localization"],
+      "evidence_id": "EV-a141b5d4",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["fault_identification", "localization"],
+      "evidence_id": "EV-f33a5c9f",
+      "inference_level": "direct",
+      "suspected_fault": "cpu"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-ea5c9622",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-be92b236",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["impact", "context"],
+      "evidence_id": "EV-33185002",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["exclusion", "context"],
+      "evidence_id": "EV-39ff323d",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "currencyservice es el candidato más sustentado: su CPU media subió de 0.017 a 0.174 cores, aproximadamente el 87 % del límite, y las llamadas desde frontend y checkoutservice a Convert muestran aumentos marcados de p90. Esto vincula una señal propia del servicio con la latencia observada por sus llamadores, aunque las trazas raíz de currencyservice no muestran un aumento comparable; la correlación no demuestra el mecanismo.",
+    "checkoutservice y frontend son alternativas débiles porque sus recorridos observados se volvieron más lentos. Sus métricas propias no muestran presión de CPU en POST; frontend incluso redujo su CPU media. Las fuentes no miden red directamente, así que no permiten separar por completo latencia de red de otros efectos.",
+    "Las métricas disponibles no muestran evidencia de OOMKilled ni de reinicios para los candidatos principales. La fotografía Kubernetes es posterior a las ventanas y no establece su estado histórico."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "La CPU de currencyservice aumentó de forma marcada y quedó cerca de su límite; al mismo tiempo, frontend y checkoutservice observaron p90 mucho mayores al llamar a CurrencyService/Convert. La señal propia hace de currencyservice el origen más plausible, aunque sus trazas raíz no confirman una latencia alta equivalente.",
+      "confidence": 0.82,
+      "evidence_ids": ["EV-a141b5d4", "EV-f33a5c9f", "EV-ea5c9622", "EV-be92b236"],
+      "failure_type": "cpu",
+      "service": "currencyservice"
+    },
+    {
+      "causal_explanation": "PlaceOrder desde frontend se hizo mucho más lento. checkoutservice podría contribuir a ese recorrido, pero su CPU y memoria cambiaron poco y las trazas no aíslan un fallo propio; parte de la latencia observada coincide con las llamadas lentas a currencyservice.",
+      "confidence": 0.15,
+      "evidence_ids": ["EV-33185002"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    },
+    {
+      "causal_explanation": "Frontend también muestra mayor latencia de respuesta y spans raíz más lentos, por lo que podría estar afectado o contribuir al recorrido. Su CPU bajó entre ventanas y no se ve una señal propia que lo identifique como origen.",
+      "confidence": 0.08,
+      "evidence_ids": ["EV-373bc4fa", "EV-39ff323d"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    }
+  ],
+  "status": "diagnosed"
+}

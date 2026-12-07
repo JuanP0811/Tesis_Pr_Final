@@ -1,0 +1,580 @@
+{
+  "caveats": [
+    "k8s_state.pods es un snapshot, no se usa",
+    "ausencia de evidencia no es salud",
+    "las reglas describen lo observado, no el mecanismo"
+  ],
+  "inputs_sha256": {
+    "k8s_state.json": "68c9b060ec74bc545c7c98341bffbbc3cae3e15a3f96205b02c87fe00785bc7e",
+    "metrics.json": "d0bcf3da4d3b68108a7a4ba5317898dce6329122cc2f61084cea6a972505aa57"
+  },
+  "profile_sha256": "24dafe7f233c73420e99009ee332688346987ba6c3c1aa58cd70ac7b024a0f9c",
+  "rules_version": "K8S-RULES-1.0.0",
+  "services": {
+    "adservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "cartservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "checkoutservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "currencyservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "emailservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "frontend": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "paymentservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": [
+            {
+              "container": "server",
+              "exit_code": 137.0,
+              "pod": "paymentservice-654c7cbfc4-rm685",
+              "reason": "Error"
+            }
+          ]
+        },
+        "reason_codes": [
+          "TERMINATION_ALREADY_IN_PRE"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "productcatalogservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "recommendationservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    },
+    "shippingservice": {
+      "K1": {
+        "evidence": {
+          "pods": [],
+          "restarts_post": 0,
+          "restarts_pre": 0
+        },
+        "reason_codes": [
+          "NO_RESTARTS_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K2": {
+        "evidence": {
+          "terminations": []
+        },
+        "reason_codes": [
+          "NO_TERMINATION_RECORDED_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K3": {
+        "evidence": {
+          "waiting": []
+        },
+        "reason_codes": [
+          "NO_WAITING_REASON_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K4": {
+        "evidence": {
+          "samples_post": 21,
+          "samples_pre": 20,
+          "unready_post": 0,
+          "unready_pre": 0
+        },
+        "reason_codes": [
+          "READY_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "K5": {
+        "evidence": {
+          "events": []
+        },
+        "reason_codes": [
+          "NO_WARNING_EVENTS_NEW_IN_POST"
+        ],
+        "status": "not_triggered"
+      },
+      "corroborated_by_events": false,
+      "f_flag": 0,
+      "f_status": "no_evidence"
+    }
+  },
+  "window": {
+    "end": "2026-11-14T05:27:42Z",
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]",
+    "post_seconds": 300,
+    "pre_seconds": 300,
+    "start": "2026-11-14T05:17:42Z",
+    "t_inject": "2026-11-14T05:22:42Z"
+  }
+}

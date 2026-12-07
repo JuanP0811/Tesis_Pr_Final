@@ -1,0 +1,28 @@
+{
+  "source": "C:\\Users\\JPbau\\Documents\\Ultimo Semestre\\Tesis\\P1v4\\agentesGPT\\campaign_p040_propios29_r2\\runs\\p1-case-2022-a1",
+  "status": "completed",
+  "reason": null,
+  "usage": {
+    "input_tokens": 315216,
+    "cached_input_tokens": 266240,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5020,
+    "reasoning_output_tokens": 2698
+  },
+  "elapsed_seconds": 109.39000000001397,
+  "ranking": [
+    {
+      "service": "currencyservice",
+      "confidence": 0.69
+    },
+    {
+      "service": "cartservice",
+      "confidence": 0.19
+    },
+    {
+      "service": "checkoutservice",
+      "confidence": 0.08
+    }
+  ],
+  "consultas_emitidas": 1
+}

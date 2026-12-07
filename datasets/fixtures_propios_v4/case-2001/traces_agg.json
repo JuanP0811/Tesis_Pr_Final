@@ -1,0 +1,710 @@
+{
+  "window": {
+    "start": "2026-12-03T22:48:28Z",
+    "t_inject": "2026-12-03T22:53:28Z",
+    "end": "2026-12-03T22:58:28Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "aggregation": "por (origen, destino, operacion) y fase; duracion en ms; percentiles con interpolacion lineal",
+  "raw_spans_included": false,
+  "available": true,
+  "partial": false,
+  "reliable": true,
+  "unique_traces": 3212,
+  "traces_returned_per_service": {
+    "checkoutservice": 498,
+    "currencyservice": 1624,
+    "emailservice": 301,
+    "frontend": 1817,
+    "paymentservice": 181,
+    "productcatalogservice": 1715,
+    "recommendationservice": 1376
+  },
+  "service_trace_status": {
+    "adservice": {
+      "status": "unavailable",
+      "reason": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    "cartservice": {
+      "status": "unavailable",
+      "reason": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    },
+    "checkoutservice": {
+      "status": "available",
+      "traces_fetched": 498
+    },
+    "currencyservice": {
+      "status": "available",
+      "traces_fetched": 1624
+    },
+    "emailservice": {
+      "status": "available",
+      "traces_fetched": 301
+    },
+    "frontend": {
+      "status": "available",
+      "traces_fetched": 1817
+    },
+    "paymentservice": {
+      "status": "available",
+      "traces_fetched": 181
+    },
+    "productcatalogservice": {
+      "status": "available",
+      "traces_fetched": 1715
+    },
+    "recommendationservice": {
+      "status": "available",
+      "traces_fetched": 1376
+    },
+    "shippingservice": {
+      "status": "unavailable",
+      "reason": "El servicio no emite spans (no instrumentado). No interpretar como 'normal'."
+    }
+  },
+  "edges": [
+    {
+      "source": "__root__",
+      "target": "checkoutservice",
+      "operation": "grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.011,
+        "p90_ms": 0.031
+      },
+      "POST": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.011,
+        "p90_ms": 0.017
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "currencyservice",
+      "operation": "grpc.grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.062,
+        "p90_ms": 0.155
+      },
+      "POST": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.055,
+        "p90_ms": 0.094
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "currencyservice",
+      "operation": "grpc.hipstershop.CurrencyService/Convert",
+      "PRE": {
+        "count": 1814,
+        "error_count": 0,
+        "p50_ms": 0.226,
+        "p90_ms": 0.439
+      },
+      "POST": {
+        "count": 1593,
+        "error_count": 0,
+        "p50_ms": 0.199,
+        "p90_ms": 0.369
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "currencyservice",
+      "operation": "grpc.hipstershop.CurrencyService/GetSupportedCurrencies",
+      "PRE": {
+        "count": 672,
+        "error_count": 0,
+        "p50_ms": 0.245,
+        "p90_ms": 0.445
+      },
+      "POST": {
+        "count": 633,
+        "error_count": 0,
+        "p50_ms": 0.219,
+        "p90_ms": 0.416
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "emailservice",
+      "operation": "/grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 120,
+        "error_count": 0,
+        "p50_ms": 0.051,
+        "p90_ms": 0.083
+      },
+      "POST": {
+        "count": 120,
+        "error_count": 0,
+        "p50_ms": 0.053,
+        "p90_ms": 0.092
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "frontend",
+      "operation": "frontend",
+      "PRE": {
+        "count": 879,
+        "error_count": 0,
+        "p50_ms": 19.688,
+        "p90_ms": 50.34
+      },
+      "POST": {
+        "count": 816,
+        "error_count": 0,
+        "p50_ms": 18.182,
+        "p90_ms": 43.35
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "paymentservice",
+      "operation": "grpc.grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.064,
+        "p90_ms": 0.092
+      },
+      "POST": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.068,
+        "p90_ms": 0.126
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "paymentservice",
+      "operation": "grpc.hipstershop.PaymentService/Charge",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 0.361,
+        "p90_ms": 1.0
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 0.359,
+        "p90_ms": 0.711
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "productcatalogservice",
+      "operation": "grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.011,
+        "p90_ms": 0.031
+      },
+      "POST": {
+        "count": 60,
+        "error_count": 0,
+        "p50_ms": 0.012,
+        "p90_ms": 0.021
+      }
+    },
+    {
+      "source": "__root__",
+      "target": "recommendationservice",
+      "operation": "/grpc.health.v1.Health/Check",
+      "PRE": {
+        "count": 120,
+        "error_count": 0,
+        "p50_ms": 0.055,
+        "p90_ms": 0.088
+      },
+      "POST": {
+        "count": 120,
+        "error_count": 0,
+        "p50_ms": 0.053,
+        "p90_ms": 0.088
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "cartservice",
+      "operation": "hipstershop.CartService/EmptyCart",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 1.942,
+        "p90_ms": 3.579
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 1.981,
+        "p90_ms": 73.265
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "cartservice",
+      "operation": "hipstershop.CartService/GetCart",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 1.99,
+        "p90_ms": 3.847
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 1.951,
+        "p90_ms": 32.701
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "currencyservice",
+      "operation": "hipstershop.CurrencyService/Convert",
+      "PRE": {
+        "count": 117,
+        "error_count": 0,
+        "p50_ms": 2.452,
+        "p90_ms": 22.936
+      },
+      "POST": {
+        "count": 80,
+        "error_count": 0,
+        "p50_ms": 2.391,
+        "p90_ms": 8.09
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "emailservice",
+      "operation": "hipstershop.EmailService/SendOrderConfirmation",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 2.811,
+        "p90_ms": 4.822
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 3.153,
+        "p90_ms": 73.364
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "paymentservice",
+      "operation": "hipstershop.PaymentService/Charge",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 2.918,
+        "p90_ms": 5.723
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 3.253,
+        "p90_ms": 12.067
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "productcatalogservice",
+      "operation": "hipstershop.ProductCatalogService/GetProduct",
+      "PRE": {
+        "count": 83,
+        "error_count": 0,
+        "p50_ms": 0.769,
+        "p90_ms": 1.754
+      },
+      "POST": {
+        "count": 53,
+        "error_count": 0,
+        "p50_ms": 0.957,
+        "p90_ms": 58.449
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "shippingservice",
+      "operation": "hipstershop.ShippingService/GetQuote",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 0.794,
+        "p90_ms": 1.991
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 0.798,
+        "p90_ms": 40.754
+      }
+    },
+    {
+      "source": "checkoutservice",
+      "target": "shippingservice",
+      "operation": "hipstershop.ShippingService/ShipOrder",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 0.973,
+        "p90_ms": 2.551
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 1.644,
+        "p90_ms": 38.043
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "adservice",
+      "operation": "hipstershop.AdService/GetAds",
+      "PRE": {
+        "count": 458,
+        "error_count": 0,
+        "p50_ms": 1.239,
+        "p90_ms": 2.361
+      },
+      "POST": {
+        "count": 443,
+        "error_count": 0,
+        "p50_ms": 1.155,
+        "p90_ms": 2.342
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "cartservice",
+      "operation": "hipstershop.CartService/AddItem",
+      "PRE": {
+        "count": 93,
+        "error_count": 0,
+        "p50_ms": 2.134,
+        "p90_ms": 4.821
+      },
+      "POST": {
+        "count": 75,
+        "error_count": 0,
+        "p50_ms": 1.879,
+        "p90_ms": 4.569
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "cartservice",
+      "operation": "hipstershop.CartService/GetCart",
+      "PRE": {
+        "count": 638,
+        "error_count": 0,
+        "p50_ms": 1.55,
+        "p90_ms": 3.111
+      },
+      "POST": {
+        "count": 606,
+        "error_count": 0,
+        "p50_ms": 1.569,
+        "p90_ms": 2.998
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "checkoutservice",
+      "operation": "hipstershop.CheckoutService/PlaceOrder",
+      "PRE": {
+        "count": 34,
+        "error_count": 0,
+        "p50_ms": 32.13,
+        "p90_ms": 91.149
+      },
+      "POST": {
+        "count": 27,
+        "error_count": 0,
+        "p50_ms": 122.41,
+        "p90_ms": 195.089
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "currencyservice",
+      "operation": "hipstershop.CurrencyService/Convert",
+      "PRE": {
+        "count": 1697,
+        "error_count": 0,
+        "p50_ms": 1.892,
+        "p90_ms": 4.566
+      },
+      "POST": {
+        "count": 1513,
+        "error_count": 0,
+        "p50_ms": 1.714,
+        "p90_ms": 4.071
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "currencyservice",
+      "operation": "hipstershop.CurrencyService/GetSupportedCurrencies",
+      "PRE": {
+        "count": 672,
+        "error_count": 0,
+        "p50_ms": 2.155,
+        "p90_ms": 4.205
+      },
+      "POST": {
+        "count": 633,
+        "error_count": 0,
+        "p50_ms": 1.987,
+        "p90_ms": 3.674
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "productcatalogservice",
+      "operation": "hipstershop.ProductCatalogService/GetProduct",
+      "PRE": {
+        "count": 3703,
+        "error_count": 0,
+        "p50_ms": 0.565,
+        "p90_ms": 1.309
+      },
+      "POST": {
+        "count": 3460,
+        "error_count": 0,
+        "p50_ms": 0.545,
+        "p90_ms": 1.27
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "productcatalogservice",
+      "operation": "hipstershop.ProductCatalogService/ListProducts",
+      "PRE": {
+        "count": 89,
+        "error_count": 0,
+        "p50_ms": 0.756,
+        "p90_ms": 1.412
+      },
+      "POST": {
+        "count": 80,
+        "error_count": 0,
+        "p50_ms": 0.791,
+        "p90_ms": 1.604
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "recommendationservice",
+      "operation": "hipstershop.RecommendationService/ListRecommendations",
+      "PRE": {
+        "count": 583,
+        "error_count": 0,
+        "p50_ms": 4.303,
+        "p90_ms": 8.702
+      },
+      "POST": {
+        "count": 553,
+        "error_count": 0,
+        "p50_ms": 4.096,
+        "p90_ms": 7.874
+      }
+    },
+    {
+      "source": "frontend",
+      "target": "shippingservice",
+      "operation": "hipstershop.ShippingService/GetQuote",
+      "PRE": {
+        "count": 180,
+        "error_count": 0,
+        "p50_ms": 0.78,
+        "p90_ms": 1.644
+      },
+      "POST": {
+        "count": 163,
+        "error_count": 0,
+        "p50_ms": 0.723,
+        "p90_ms": 2.032
+      }
+    },
+    {
+      "source": "recommendationservice",
+      "target": "productcatalogservice",
+      "operation": "/hipstershop.ProductCatalogService/ListProducts",
+      "PRE": {
+        "count": 583,
+        "error_count": 0,
+        "p50_ms": 1.683,
+        "p90_ms": 3.223
+      },
+      "POST": {
+        "count": 553,
+        "error_count": 0,
+        "p50_ms": 1.61,
+        "p90_ms": 2.881
+      }
+    }
+  ],
+  "excluded_non_candidate_calls": 360,
+  "calls_outside_window": 0,
+  "topology": {
+    "source_sha256": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+    "active_edges": [
+      {
+        "source": "cartservice",
+        "target": "redis-cart",
+        "port": 6379,
+        "status": "activa",
+        "involves_non_candidate": true,
+        "involves_excluded_service": true
+      },
+      {
+        "source": "checkoutservice",
+        "target": "paymentservice",
+        "port": 50051,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "checkoutservice",
+        "target": "productcatalogservice",
+        "port": 3550,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "checkoutservice",
+        "target": "shippingservice",
+        "port": 50051,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "checkoutservice",
+        "target": "emailservice",
+        "port": 5000,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "checkoutservice",
+        "target": "currencyservice",
+        "port": 7000,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "checkoutservice",
+        "target": "cartservice",
+        "port": 7070,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "productcatalogservice",
+        "port": 3550,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "currencyservice",
+        "port": 7000,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "cartservice",
+        "port": 7070,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "recommendationservice",
+        "port": 8080,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "shippingservice",
+        "port": 50051,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "checkoutservice",
+        "port": 5050,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "frontend",
+        "target": "adservice",
+        "port": 9555,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      },
+      {
+        "source": "loadgenerator",
+        "target": "frontend",
+        "port": 80,
+        "status": "activa",
+        "involves_non_candidate": true,
+        "involves_excluded_service": true
+      },
+      {
+        "source": "recommendationservice",
+        "target": "productcatalogservice",
+        "port": 3550,
+        "status": "activa",
+        "involves_non_candidate": false,
+        "involves_excluded_service": false
+      }
+    ],
+    "excluded_edges": [
+      {
+        "source": "frontend",
+        "target": "shoppingassistantservice",
+        "port": 80,
+        "status": "declarada, no desplegada"
+      }
+    ]
+  },
+  "notes": [
+    "La ausencia de trazas nunca demuestra ausencia de actividad.",
+    "Status 'unavailable' indica falta de instrumentacion o consulta omitida por la proteccion; revise reason. Los no instrumentados pueden aparecer como DESTINO de spans cliente.",
+    "'__root__' agrupa spans servidor sin padre en la traza: entrada externa o servicio que no propaga el contexto. En ese caso la misma llamada puede verse tambien como arista cliente desde el llamador (no sumar ambas)."
+  ]
+}

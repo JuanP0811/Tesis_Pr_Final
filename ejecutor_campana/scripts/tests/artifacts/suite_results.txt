@@ -1,0 +1,25 @@
+test_bad_or_missing_required_metric_causes_discrepancy (test_verificar_limpieza.ExportTests.test_bad_or_missing_required_metric_causes_discrepancy) ... ok
+test_recovery_export_and_cli_consecutive_parameter (test_verificar_limpieza.ExportTests.test_recovery_export_and_cli_consecutive_parameter) ... ok
+test_three_case_cli_export_has_zero_discrepancies (test_verificar_limpieza.ExportTests.test_three_case_cli_export_has_zero_discrepancies) ... ok
+test_legacy_pre_metric_and_metric_pre (test_verificar_limpieza.MetricValuesTests.test_legacy_pre_metric_and_metric_pre) ... ok
+test_legacy_timestamped_points_are_sorted (test_verificar_limpieza.MetricValuesTests.test_legacy_timestamped_points_are_sorted) ... ok
+test_real_schema_uses_explicit_half_open_window_and_all_groups (test_verificar_limpieza.MetricValuesTests.test_real_schema_uses_explicit_half_open_window_and_all_groups) ... ok
+test_all_three_services_in_band (test_verificar_limpieza.SignalTests.test_all_three_services_in_band) ... ok
+test_checkout_memory_outside_in_second_group (test_verificar_limpieza.SignalTests.test_checkout_memory_outside_in_second_group) ... ok
+test_consecutive_required_matches_runner_and_is_configurable (test_verificar_limpieza.SignalTests.test_consecutive_required_matches_runner_and_is_configurable) ... ok
+test_currency_cpu_is_required (test_verificar_limpieza.SignalTests.test_currency_cpu_is_required) ... ok
+test_currency_memory_never_evaluated (test_verificar_limpieza.SignalTests.test_currency_memory_never_evaluated) ... ok
+test_each_position_in_final_three_must_be_in_band (test_verificar_limpieza.SignalTests.test_each_position_in_final_three_must_be_in_band) ... ok
+test_initial_outside_streak_then_clean_tail_is_ok (test_verificar_limpieza.SignalTests.test_initial_outside_streak_then_clean_tail_is_ok) ... ok
+test_insufficient_required_points_fail_closed (test_verificar_limpieza.SignalTests.test_insufficient_required_points_fail_closed) ... ok
+test_invalid_consecutive_required_is_rejected (test_verificar_limpieza.SignalTests.test_invalid_consecutive_required_is_rejected) ... ok
+test_invalid_window_fails_closed_without_legacy_fallback (test_verificar_limpieza.SignalTests.test_invalid_window_fails_closed_without_legacy_fallback) ... ok
+test_nonfinite_pre_value_fails_closed (test_verificar_limpieza.SignalTests.test_nonfinite_pre_value_fails_closed) ... ok
+test_required_metric_missing_empty_or_without_pre_fails_closed (test_verificar_limpieza.SignalTests.test_required_metric_missing_empty_or_without_pre_fails_closed) ... ok
+test_uses_shared_band_and_policy (test_verificar_limpieza.SignalTests.test_uses_shared_band_and_policy) ... ok
+test_verifier_recalculates_and_detects_forgery (tests.test_fase2.Phase2.test_verifier_recalculates_and_detects_forgery) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.786s
+
+OK

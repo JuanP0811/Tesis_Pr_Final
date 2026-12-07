@@ -1,0 +1,145 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": null,
+      "folder": "campaign_p032_holdout_r2\\runs\\b1-case-0016-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0016",
+  "case_id": "case-0016",
+  "method": "b1",
+  "result": {
+    "cached_input_tokens": 147200,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-60fc394d",
+          "inference_level": "direct",
+          "suspected_fault": "cpu"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-fc295f1b",
+          "inference_level": "direct",
+          "suspected_fault": "memory"
+        },
+        {
+          "diagnostic_function": [
+            "impact"
+          ],
+          "evidence_id": "EV-2d4f63a1",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-cbb145db",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-2fd333d3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context"
+          ],
+          "evidence_id": "EV-e03f2580",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-84ecc8f3",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-7ecda9ba",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "checkoutservice es el origen más probable: sus métricas propias de CPU y memoria aumentan con fuerza frente a PRE, mientras la carga media apenas cambia y su latencia de aplicación empeora. El span servidor de PlaceOrder también se alarga. Como CPU y memoria cambian a la vez, la familia causal no queda aislada; no atribuyo CPU, memoria ni OOM como diagnóstico final.",
+        "Las demoras de llamadas a varias dependencias son síntomas compatibles con propagación. Para paymentservice, por ejemplo, la latencia p90 de la métrica aumenta mientras el span servidor apenas cambia. Cartservice sigue siendo una alternativa: su latencia p90 propia aumenta moderadamente y el span cliente de GetCart presenta una cola POST muy larga, pero cartservice no emite spans propios en este conjunto.",
+        "No hay estado de Kubernetes, límites de recursos ni unidades certificadas para las métricas; los logs consultados tampoco identifican por sí solos una terminación o mecanismo causal."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Las métricas propias de checkoutservice muestran un gran aumento de CPU y memoria, junto con una fuerte degradación de latencia pese a una carga media similar. El span servidor de PlaceOrder también se alarga, lo que apoya localizar allí el origen más que atribuir todas las demoras a sus dependencias. CPU y memoria cambian simultáneamente, por lo que la familia queda sin determinar.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-60fc394d",
+            "EV-fc295f1b",
+            "EV-2d4f63a1",
+            "EV-cbb145db"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "Alternativa menos sustentada: cartservice muestra un aumento más moderado de su latencia propia y la llamada GetCart desde checkoutservice tiene una cola POST muy larga. Sin spans propios de cartservice, no se puede confirmar que la demora se origine allí.",
+          "confidence": 0.2,
+          "evidence_ids": [
+            "EV-2fd333d3",
+            "EV-e03f2580"
+          ],
+          "failure_type": "unknown",
+          "service": "cartservice"
+        },
+        {
+          "causal_explanation": "Alternativa débil: paymentservice presenta mayor latencia en sus métricas, pero su duración de servidor en Charge cambia poco y el p90 incluso disminuye. Esto deja abierta una demora de llamada o propagación, sin localizarla en paymentservice.",
+          "confidence": 0.11,
+          "evidence_ids": [
+            "EV-84ecc8f3",
+            "EV-7ecda9ba"
+          ],
+          "failure_type": "unknown",
+          "service": "paymentservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 197613,
+    "output_tokens": 4199,
+    "ranking": [
+      "checkoutservice",
+      "cartservice",
+      "paymentservice"
+    ],
+    "seconds": 87.73399999999674,
+    "status": "diagnosed",
+    "tool_calls": 77,
+    "top1": "checkoutservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

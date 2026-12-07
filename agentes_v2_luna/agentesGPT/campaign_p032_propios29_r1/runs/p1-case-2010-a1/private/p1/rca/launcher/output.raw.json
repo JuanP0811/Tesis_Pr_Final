@@ -1,0 +1,95 @@
+{
+  "evidence_interpretations": [
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-17ca538b",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-0cff0370",
+      "inference_level": "direct",
+      "suspected_fault": "memory"
+    },
+    {
+      "diagnostic_function": ["impact", "exclusion"],
+      "evidence_id": "EV-655e460a",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["localization", "impact"],
+      "evidence_id": "EV-9fd99f69",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-01893bec",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-c17fc878",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    },
+    {
+      "diagnostic_function": ["context", "exclusion"],
+      "evidence_id": "EV-e14f0ade",
+      "inference_level": "direct",
+      "suspected_fault": "unknown"
+    }
+  ],
+  "limitations": [
+    "El aumento marcado de memoria en productcatalogservice es una señal propia, pero las llamadas GetProduct observadas aumentaron sin errores y con menor latencia; no se demuestra que el cambio causara una degradación.",
+    "El p90 de frontend→checkoutservice aumentó mientras el p50 bajó y no hubo errores. Esa duración agregada no permite separar frontend, checkoutservice y red; las llamadas salientes observadas desde checkoutservice no muestran un aumento general de latencia.",
+    "La disponibilidad de trazas es parcial por servicio. Los logs de productcatalogservice no tienen líneas medidas y las fotografías Kubernetes son posteriores a las ventanas, por lo que no permiten descartar fallos durante el incidente."
+  ],
+  "ranking": [
+    {
+      "causal_explanation": "El incremento de memoria propio, de unos 12,3 MB a 76,1 MB de media, es el cambio específico más marcado. Sin evidencia de presión cerca del límite ni deterioro de GetProduct, su relación causal con un impacto sigue sin confirmarse.",
+      "confidence": 0.48,
+      "evidence_ids": ["EV-17ca538b", "EV-0cff0370", "EV-655e460a"],
+      "failure_type": "memory",
+      "service": "productcatalogservice"
+    },
+    {
+      "causal_explanation": "El p90 de la llamada desde frontend a PlaceOrder aumentó, y frontend tuvo pequeños aumentos propios de CPU y memoria. Las métricas permanecieron muy por debajo de los límites y las trazas raíz de frontend no muestran aumento del p90; el indicio no localiza con certeza el origen.",
+      "confidence": 0.3,
+      "evidence_ids": ["EV-9fd99f69", "EV-01893bec"],
+      "failure_type": "unknown",
+      "service": "frontend"
+    },
+    {
+      "causal_explanation": "checkoutservice es la contraparte de la llamada PlaceOrder cuyo p90 aumentó. Sus logs muestran confirmaciones y pagos exitosos, y las latencias observadas de sus dependencias no aumentan en general, por lo que queda como alternativa débil.",
+      "confidence": 0.22,
+      "evidence_ids": ["EV-9fd99f69", "EV-c17fc878", "EV-e14f0ade"],
+      "failure_type": "unknown",
+      "service": "checkoutservice"
+    }
+  ],
+  "source_assessment": [
+    {
+      "reason": "Las métricas originales confirman el fuerte aumento de memoria propio; las trazas de GetProduct muestran latencias menores y cero errores, así que el mecanismo de memoria está observado pero su impacto causal no.",
+      "role": "metrics",
+      "service": "productcatalogservice",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "La traza cliente confirma un p90 mayor en PlaceOrder; los cambios propios de CPU son pequeños y el p90 raíz de frontend no sube, así que solo se sostiene como alternativa.",
+      "role": "traces",
+      "service": "frontend",
+      "verdict": "accepted"
+    },
+    {
+      "reason": "La llamada PlaceOrder a checkoutservice presenta el aumento del p90, pero los logs de checkout muestran éxitos y las latencias de varias dependencias bajan; se mantiene únicamente como contraparte alternativa.",
+      "role": "traces",
+      "service": "checkoutservice",
+      "verdict": "accepted"
+    }
+  ],
+  "status": "diagnosed"
+}

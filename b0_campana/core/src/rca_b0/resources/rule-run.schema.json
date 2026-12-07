@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rca-b0:rule-run:1.0.0",
+  "title": "B0 P7.2-A intermediate rule findings, not a diagnostic package",
+  "type": "object",
+  "required": ["rule_run_version", "analytical", "audit"],
+  "additionalProperties": false,
+  "properties": {
+    "rule_run_version": {"const": "1.0.0"},
+    "analytical": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rule_engine_version", "catalog_sha256", "manifest_sha256", "configuration_sha256", "registry_sha256", "entities", "correlations", "correlation_limitations", "evaluations", "findings", "invalidations"],
+      "properties": {
+        "rule_engine_version": {"const": "0.1.0-p72a"},
+        "catalog_sha256": {"$ref": "#/$defs/hash"}, "manifest_sha256": {"$ref": "#/$defs/hash"},
+        "configuration_sha256": {"$ref": "#/$defs/hash"}, "registry_sha256": {"$ref": "#/$defs/hash"},
+        "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+        "correlations": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+        "correlation_limitations": {"type": "array", "items": {"type": "object"}},
+        "evaluations": {"type": "array", "items": {"$ref": "#/$defs/evaluation"}},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+        "invalidations": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["finding_id", "status", "contradiction_refs"],
+          "properties": {"finding_id": {"type": "string"}, "status": {"const": "invalidated"}, "contradiction_refs": {"$ref": "#/$defs/refs"}}}}
+      }
+    },
+    "audit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_analytical_sha256", "exact_fact_duplicates_ignored", "purpose", "configuration_complete", "isolation", "diagnostic_execution", "llm_calls", "llm_tokens"],
+      "properties": {
+        "input_analytical_sha256": {"$ref": "#/$defs/hash"}, "exact_fact_duplicates_ignored": {"type": "integer", "minimum": 0},
+        "purpose": {"enum": ["synthetic_only", "approved_analysis"]}, "configuration_complete": {"type": "boolean"},
+        "isolation": {"const": "OS_ISOLATION_NOT_VERIFIED"}, "diagnostic_execution": {"const": false},
+        "llm_calls": {"const": 0}, "llm_tokens": {"const": 0}
+      }
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "refs": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "family": {"enum": ["R-LA", "R-IM", "R-PS", "R-HC", "R-CF", "R-QA"]},
+    "checks": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+      "required": ["requirement", "passed"], "properties": {"requirement": {"type": "string"}, "passed": {"type": "boolean"}}}},
+    "entity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["local_key", "raw_name", "raw_kind", "source_alias", "canonical_key", "canonical_name", "status", "proof_refs"],
+      "properties": {
+        "local_key": {"type": "string"}, "raw_name": {"type": "string"}, "raw_kind": {"type": "string"}, "source_alias": {"type": "string"},
+        "canonical_key": {"type": ["string", "null"]}, "canonical_name": {"type": ["string", "null"]},
+        "status": {"enum": ["verified", "proposed", "unresolved"]}, "proof_refs": {"$ref": "#/$defs/refs"}
+      }
+    },
+    "scope": {"type": "object", "additionalProperties": false,
+      "required": ["entity", "operation", "population", "link_ref"],
+      "properties": {"entity": {"anyOf": [{"$ref": "#/$defs/entity"}, {"type": "null"}]},
+        "operation": {"type": ["string", "null"]}, "population": {"type": "string"}, "link_ref": {"type": ["string", "null"]}}},
+    "link": {
+      "type": "object", "additionalProperties": false,
+      "required": ["link_id", "level", "granularity", "parent", "child", "operation", "phase", "fact_refs", "proof_refs", "scope_key", "detail", "limitations"],
+      "properties": {
+        "link_id": {"type": "string"}, "level": {"type": "integer", "minimum": 1, "maximum": 4},
+        "granularity": {"enum": ["examples_only", "aggregate_population"]},
+        "parent": {"anyOf": [{"$ref": "#/$defs/entity"}, {"type": "null"}]},
+        "child": {"anyOf": [{"$ref": "#/$defs/entity"}, {"type": "null"}]},
+        "operation": {"type": ["string", "null"]}, "phase": {"enum": ["PRE", "POST", null]},
+        "fact_refs": {"$ref": "#/$defs/refs"}, "proof_refs": {"$ref": "#/$defs/refs"},
+        "scope_key": {"type": "string"}, "detail": {"type": "object"}, "limitations": {"$ref": "#/$defs/refs"}
+      }
+    },
+    "evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evaluation_id", "rule_id", "family", "variant", "scope_key", "eligibility", "outcome", "reason_codes", "precondition_results", "factual_refs", "finding_refs", "predicate_results"],
+      "properties": {
+        "evaluation_id": {"type": "string"}, "rule_id": {"type": "string"}, "family": {"$ref": "#/$defs/family"},
+        "variant": {"type": "string"}, "scope_key": {"type": "string"}, "eligibility": {"enum": ["assessable", "not_assessable"]},
+        "outcome": {"enum": ["triggered", "not_triggered", "blocked_data", "skipped_disabled", "skipped_optional"]},
+        "reason_codes": {"$ref": "#/$defs/refs"}, "precondition_results": {"$ref": "#/$defs/checks"},
+        "factual_refs": {"$ref": "#/$defs/refs"}, "finding_refs": {"$ref": "#/$defs/refs"}, "predicate_results": {"type": "object"}
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finding_id", "rule_id", "family", "variant", "status", "claim_type", "entity_scope", "factual_refs", "audit_refs", "precondition_results", "reason_code", "caveats", "support_function", "scope_key", "config_hash", "provenance", "value", "premise_refs"],
+      "properties": {
+        "finding_id": {"type": "string"}, "rule_id": {"type": "string"}, "family": {"$ref": "#/$defs/family"}, "variant": {"type": "string"},
+        "status": {"const": "recorded"}, "claim_type": {"type": "string"}, "entity_scope": {"$ref": "#/$defs/scope"},
+        "factual_refs": {"$ref": "#/$defs/refs"}, "audit_refs": {"$ref": "#/$defs/refs"}, "precondition_results": {"$ref": "#/$defs/checks"},
+        "reason_code": {"type": ["string", "null"]}, "caveats": {"$ref": "#/$defs/refs"},
+        "support_function": {"enum": ["none", "local_support", "impact", "corroboration", "contradiction", "quality"]},
+        "scope_key": {"type": "string"}, "config_hash": {"$ref": "#/$defs/hash"}, "provenance": {"type": "object"},
+        "value": {"type": "object"}, "premise_refs": {"$ref": "#/$defs/refs"}
+      }
+    }
+  }
+}

@@ -1,0 +1,348 @@
+rep,method,case,evidence_id,source,entity,signal,egt_label
+1,b1,case-0001,EV-4b915c3f,metrics,checkoutservice,checkoutservice_cpu,Required
+1,b1,case-0001,EV-4904ea80,metrics,checkoutservice,checkoutservice_workload,(sin pareja)
+1,b1,case-0001,EV-1c28008a,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+1,b1,case-0002,EV-5e3e8a7c,metrics,currencyservice,currencyservice_mem,Required
+1,b1,case-0002,EV-a69c958a,metrics,currencyservice,currencyservice_cpu,Supporting
+1,b1,case-0002,EV-45a88ee6,metrics,currencyservice,currencyservice_latency-50,Supporting
+1,b1,case-0002,EV-83f7a534,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+1,b1,case-0002,EV-57980dc6,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+1,b1,case-0003,EV-9b40abfb,metrics,productcatalogservice,productcatalogservice_latency-90,Required
+1,b1,case-0003,EV-d4e6e8c2,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,b1,case-0003,EV-54faae10,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Non-diagnostic
+1,b1,case-0004,EV-a687959f,metrics,recommendationservice,recommendationservice_mem,(sin pareja)
+1,b1,case-0004,EV-3cc20871,metrics,recommendationservice,recommendationservice_latency-90,Supporting
+1,b1,case-0004,EV-7b32bc6d,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Required
+1,b1,case-0004,EV-97f493a5,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+1,b1,case-0004,EV-94bb64b3,logs,recommendationservice,"	debug_error_string = ""UNKNOWN:Error received from peer  {created_time:""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>"", grpc_status:<NUM>, grpc_message:""no healthy upstream""}",Non-diagnostic
+1,b1,case-0005,EV-b9e08f46,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+1,b1,case-0005,EV-58abfe8f,metrics,checkoutservice,checkoutservice_latency-90,Required
+1,b1,case-0005,EV-13008b6d,traces,checkoutservice,hipstershop.EmailService/SendOrderConfirmation,Supporting
+1,b1,case-0005,EV-56cff4f7,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+1,b1,case-0006,EV-5cc62499,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+1,b1,case-0006,EV-943cb174,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+1,b1,case-0006,EV-e869812b,traces,frontendservice,hipstershop.CheckoutService/PlaceOrder,Required
+1,b1,case-0006,EV-9dfea337,traces,checkoutservice,hipstershop.CurrencyService/Convert,(sin pareja)
+1,b1,case-0006,EV-a0b76561,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,(sin pareja)
+1,b1,case-0007,EV-fde40f43,metrics,checkoutservice,checkoutservice_cpu,Supporting
+1,b1,case-0007,EV-a8561beb,metrics,checkoutservice,checkoutservice_mem,Required
+1,b1,case-0007,EV-8d2508cc,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+1,b1,case-0007,EV-3ebbb80f,traces,checkoutservice,hipstershop.EmailService/SendOrderConfirmation,Supporting
+1,b1,case-0007,EV-8a53c64e,traces,emailservice,/hipstershop.EmailService/SendOrderConfirmation,(sin pareja)
+1,b1,case-0008,EV-41dd01fb,metrics,currencyservice,currencyservice_latency-50,Supporting
+1,b1,case-0008,EV-7824a756,metrics,currencyservice,currencyservice_cpu,Required
+1,b1,case-0008,EV-bba30bb7,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+1,b1,case-0008,EV-70db88ef,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+1,b1,case-0010,EV-9b12972a,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+1,b1,case-0010,EV-2157fe3a,metrics,currencyservice,currencyservice_socket,Non-diagnostic
+1,b1,case-0010,EV-84da2036,traces,frontendservice,hipstershop.CurrencyService/Convert,Required
+1,b1,case-0010,EV-9edd3a57,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Required
+1,b1,case-0011,EV-5838fdb7,metrics,productcatalogservice,productcatalogservice_cpu,Required
+1,b1,case-0011,EV-71fcac3d,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+1,b1,case-0011,EV-d5ae2b0b,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+1,b1,case-0011,EV-8827159e,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,b1,case-0011,EV-e4962f47,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,b1,case-0012,EV-e0aa500c,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+1,b1,case-0012,EV-ac91e988,metrics,productcatalogservice,productcatalogservice_mem,Required
+1,b1,case-0012,EV-e229285d,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+1,b1,case-0012,EV-1cdf331f,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+1,b1,case-0012,EV-7c720e9d,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+1,b1,case-0012,EV-6e5707b0,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+1,b1,case-0012,EV-2326e20d,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+1,p1,case-0001,EV-d8d8cced,metrics,checkoutservice,checkoutservice_cpu,Required
+1,p1,case-0001,EV-42b4a5e9,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+1,p1,case-0001,EV-82c15fc9,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+1,p1,case-0001,EV-5d8e0c5f,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+1,p1,case-0001,EV-c6ddd8fa,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,p1,case-0001,EV-6516f6e1,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,(sin pareja)
+1,p1,case-0002,EV-0eb0e080,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+1,p1,case-0002,EV-7ba0ba1d,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+1,p1,case-0002,EV-d83dcb97,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+1,p1,case-0002,EV-e662565b,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+1,p1,case-0002,EV-8f096980,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+1,p1,case-0003,EV-2d21de97,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+1,p1,case-0003,EV-43fa9aa2,metrics,productcatalogservice,productcatalogservice_latency-90,Required
+1,p1,case-0003,EV-3e6ebfd9,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+1,p1,case-0003,EV-3ce99ad4,metrics,productcatalogservice,productcatalogservice_mem,Supporting
+1,p1,case-0003,EV-1f901f03,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,p1,case-0003,EV-dea7d3a8,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Non-diagnostic
+1,p1,case-0003,EV-88c50f47,traces,frontendservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+1,p1,case-0003,EV-29de94b4,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Non-diagnostic
+1,p1,case-0003,EV-94469fb6,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+1,p1,case-0003,EV-0254ece5,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+1,p1,case-0003,EV-98332100,traces,productcatalogservice,opentelemetry.proto.collector.trace.v1.TraceService/Export,(sin pareja)
+1,p1,case-0004,EV-b6d800ee,metrics,recommendationservice,recommendationservice_mem,(sin pareja)
+1,p1,case-0004,EV-cfb78284,metrics,recommendationservice,recommendationservice_latency-90,Supporting
+1,p1,case-0004,EV-3ed3ff09,metrics,recommendationservice,recommendationservice_socket,(sin pareja)
+1,p1,case-0004,EV-a9145f49,traces,recommendationservice,/hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+1,p1,case-0004,EV-90b13ac2,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Required
+1,p1,case-0004,EV-e0e24076,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+1,p1,case-0005,EV-4d1a6331,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+1,p1,case-0005,EV-fd3edf1a,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+1,p1,case-0005,EV-13008b6d,traces,checkoutservice,hipstershop.EmailService/SendOrderConfirmation,Supporting
+1,p1,case-0005,EV-024566a3,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+1,p1,case-0005,EV-9804c6d5,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+1,p1,case-0005,EV-45479444,metrics,checkoutservice,checkoutservice_latency-90,Required
+1,p1,case-0005,EV-7a7e7b8b,metrics,checkoutservice,checkoutservice_cpu,Supporting
+1,p1,case-0005,EV-cf6fbe3e,metrics,checkoutservice,checkoutservice_workload,Supporting
+1,p1,case-0006,EV-b65ddd25,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+1,p1,case-0006,EV-943cb174,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+1,p1,case-0006,EV-15589dd1,metrics,checkoutservice,checkoutservice_mem,Supporting
+1,p1,case-0006,EV-6096c88e,traces,checkoutservice,hipstershop.PaymentService/Charge,(sin pareja)
+1,p1,case-0006,EV-38a0be49,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+1,p1,case-0007,EV-62344881,metrics,checkoutservice,checkoutservice_cpu,Supporting
+1,p1,case-0007,EV-f000bec6,metrics,checkoutservice,checkoutservice_mem,Required
+1,p1,case-0007,EV-3257ec7c,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+1,p1,case-0007,EV-38f3523d,metrics,checkoutservice,checkoutservice_workload,Supporting
+1,p1,case-0008,EV-7824a756,metrics,currencyservice,currencyservice_cpu,Required
+1,p1,case-0008,EV-41dd01fb,metrics,currencyservice,currencyservice_latency-50,Supporting
+1,p1,case-0008,EV-84c771ac,metrics,currencyservice,currencyservice_latency-90,Supporting
+1,p1,case-0008,EV-b571f46f,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+1,p1,case-0008,EV-a18563c3,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+1,p1,case-0009,EV-dc000e11,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+1,p1,case-0009,EV-68b36f1b,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+1,p1,case-0009,EV-48845021,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+1,p1,case-0009,EV-a03bb3f0,traces,frontendservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+1,p1,case-0010,EV-d45037d3,metrics,currencyservice,currencyservice_latency-50,Supporting
+1,p1,case-0010,EV-67293d85,metrics,currencyservice,currencyservice_latency-90,Supporting
+1,p1,case-0010,EV-9b12972a,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+1,p1,case-0010,EV-2157fe3a,metrics,currencyservice,currencyservice_socket,Non-diagnostic
+1,p1,case-0010,EV-54cc3228,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Required
+1,p1,case-0010,EV-ab6feea4,traces,frontendservice,hipstershop.CurrencyService/Convert,Required
+1,p1,case-0011,EV-5838fdb7,metrics,productcatalogservice,productcatalogservice_cpu,Required
+1,p1,case-0011,EV-a11e417a,metrics,productcatalogservice,productcatalogservice_latency-50,(sin pareja)
+1,p1,case-0011,EV-6d7b8b91,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+1,p1,case-0011,EV-b54d337a,metrics,productcatalogservice,productcatalogservice_mem,Non-diagnostic
+1,p1,case-0011,EV-88abdf38,metrics,productcatalogservice,productcatalogservice_socket,(sin pareja)
+1,p1,case-0011,EV-6879e8ee,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+1,p1,case-0012,EV-e0aa500c,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+1,p1,case-0012,EV-f504675d,metrics,productcatalogservice,productcatalogservice_error,Non-diagnostic
+1,p1,case-0012,EV-1cdf331f,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+1,p1,case-0012,EV-6e5707b0,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+2,b1,case-0001,EV-309a05c7,metrics,checkoutservice,checkoutservice_cpu,Required
+2,b1,case-0002,EV-5e3e8a7c,metrics,currencyservice,currencyservice_mem,Required
+2,b1,case-0002,EV-c3ad6b49,metrics,currencyservice,currencyservice_latency-90,Supporting
+2,b1,case-0002,EV-ba1e539b,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0002,EV-ee1cca19,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0004,EV-3cc20871,metrics,recommendationservice,recommendationservice_latency-90,Supporting
+2,b1,case-0004,EV-a687959f,metrics,recommendationservice,recommendationservice_mem,(sin pareja)
+2,b1,case-0004,EV-0de9b3ba,traces,recommendationservice,/hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+2,b1,case-0004,EV-25b3d958,logs,recommendationservice,"	debug_error_string = ""UNKNOWN:Error received from peer  {created_time:""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>"", grpc_status:<NUM>, grpc_message:""no healthy upstream""}",Non-diagnostic
+2,b1,case-0005,EV-2e3980d3,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0005,EV-e460ba63,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,(sin pareja)
+2,b1,case-0005,EV-d4e3727b,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,b1,case-0005,EV-922b542c,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+2,b1,case-0006,EV-a0b347c0,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+2,b1,case-0006,EV-8e802c15,metrics,checkoutservice,checkoutservice_mem,Supporting
+2,b1,case-0006,EV-1b5776bb,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+2,b1,case-0006,EV-fc0156c3,traces,checkoutservice,hipstershop.PaymentService/Charge,(sin pareja)
+2,b1,case-0006,EV-df056440,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+2,b1,case-0007,EV-828eca18,metrics,checkoutservice,checkoutservice_cpu,Supporting
+2,b1,case-0007,EV-fd27b062,metrics,checkoutservice,checkoutservice_mem,Required
+2,b1,case-0007,EV-3257ec7c,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,b1,case-0007,EV-4ac7cf2b,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,(sin pareja)
+2,b1,case-0007,EV-1e8d6244,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,(sin pareja)
+2,b1,case-0008,EV-44aa4842,metrics,currencyservice,currencyservice_latency-50,Supporting
+2,b1,case-0008,EV-b623feac,metrics,currencyservice,currencyservice_cpu,Required
+2,b1,case-0008,EV-1c22122f,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0008,EV-1fc20237,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0008,EV-9a427e32,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0009,EV-2406506e,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0009,EV-ef45ba2b,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Non-diagnostic
+2,b1,case-0009,EV-10719c65,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+2,b1,case-0009,EV-4f610b49,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Non-diagnostic
+2,b1,case-0009,EV-8b173a9e,metrics,currencyservice,currencyservice_latency-50,Supporting
+2,b1,case-0009,EV-de0a0cc3,metrics,currencyservice,currencyservice_workload,Supporting
+2,b1,case-0010,EV-b5a03b21,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+2,b1,case-0010,EV-a506324c,metrics,currencyservice,currencyservice_latency-50,Supporting
+2,b1,case-0010,EV-4946b023,metrics,currencyservice,currencyservice_latency-90,Supporting
+2,b1,case-0010,EV-ab6feea4,traces,frontendservice,hipstershop.CurrencyService/Convert,Required
+2,b1,case-0010,EV-54cc3228,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Required
+2,b1,case-0011,EV-5838fdb7,metrics,productcatalogservice,productcatalogservice_cpu,Required
+2,b1,case-0011,EV-6d7b8b91,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+2,b1,case-0011,EV-3bc31a2e,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+2,b1,case-0012,EV-e0aa500c,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+2,b1,case-0012,EV-ac91e988,metrics,productcatalogservice,productcatalogservice_mem,Required
+2,b1,case-0012,EV-e229285d,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+2,b1,case-0012,EV-9e191844,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+2,b1,case-0012,EV-7ecd8024,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+2,p1,case-0001,EV-d8d8cced,metrics,checkoutservice,checkoutservice_cpu,Required
+2,p1,case-0001,EV-30d00241,metrics,checkoutservice,checkoutservice_workload,(sin pareja)
+2,p1,case-0001,EV-42b4a5e9,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,p1,case-0001,EV-8ac83c3f,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+2,p1,case-0001,EV-b4fdefcf,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+2,p1,case-0002,EV-ab4ea20a,metrics,currencyservice,currencyservice_mem,Required
+2,p1,case-0002,EV-768cf6f9,metrics,currencyservice,currencyservice_cpu,Supporting
+2,p1,case-0002,EV-2425e285,metrics,currencyservice,currencyservice_latency-50,Supporting
+2,p1,case-0002,EV-60057cb5,metrics,currencyservice,currencyservice_latency-90,Supporting
+2,p1,case-0002,EV-e03878ce,metrics,currencyservice,currencyservice_socket,Non-diagnostic
+2,p1,case-0002,EV-83f7a534,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0002,EV-57980dc6,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0002,EV-7ba5b99c,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0002,EV-1b554682,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0003,EV-3ee271a2,traces,recommendationservice,/hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+2,p1,case-0003,EV-07baf3bc,traces,frontendservice,hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+2,p1,case-0004,EV-0de9b3ba,traces,recommendationservice,/hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+2,p1,case-0004,EV-af3d62e0,metrics,recommendationservice,recommendationservice_latency-50,Supporting
+2,p1,case-0004,EV-cfb78284,metrics,recommendationservice,recommendationservice_latency-90,Supporting
+2,p1,case-0004,EV-b6d800ee,metrics,recommendationservice,recommendationservice_mem,(sin pareja)
+2,p1,case-0004,EV-3ed3ff09,metrics,recommendationservice,recommendationservice_socket,(sin pareja)
+2,p1,case-0005,EV-47238b46,metrics,checkoutservice,checkoutservice_cpu,Supporting
+2,p1,case-0005,EV-599080ec,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+2,p1,case-0005,EV-89e6d45a,metrics,checkoutservice,checkoutservice_latency-90,Required
+2,p1,case-0005,EV-fd3edf1a,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,p1,case-0005,EV-13008b6d,traces,checkoutservice,hipstershop.EmailService/SendOrderConfirmation,Supporting
+2,p1,case-0005,EV-73287d34,traces,emailservice,/hipstershop.EmailService/SendOrderConfirmation,(sin pareja)
+2,p1,case-0005,EV-024566a3,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+2,p1,case-0005,EV-6bd5ce7d,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+2,p1,case-0005,EV-66fc268b,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+2,p1,case-0005,EV-0d0f7956,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,(sin pareja)
+2,p1,case-0006,EV-1b5776bb,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+2,p1,case-0006,EV-1a4ca377,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+2,p1,case-0006,EV-83c6d1eb,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+2,p1,case-0006,EV-7317d34c,metrics,checkoutservice,checkoutservice_cpu,Supporting
+2,p1,case-0007,EV-afe8a605,metrics,checkoutservice,checkoutservice_cpu,Supporting
+2,p1,case-0007,EV-46959455,metrics,checkoutservice,checkoutservice_mem,Required
+2,p1,case-0007,EV-8904b622,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+2,p1,case-0007,EV-fb965875,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,p1,case-0007,EV-acef6d34,traces,frontendservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+2,p1,case-0008,EV-64305898,metrics,currencyservice,currencyservice_cpu,Required
+2,p1,case-0008,EV-5342fb70,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+2,p1,case-0008,EV-db23f7f1,metrics,currencyservice,currencyservice_latency-50,Supporting
+2,p1,case-0008,EV-47b8687d,metrics,currencyservice,currencyservice_latency-90,Supporting
+2,p1,case-0008,EV-5e40a524,metrics,currencyservice,currencyservice_workload,Non-diagnostic
+2,p1,case-0008,EV-c1aab1f4,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0008,EV-53c9b219,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+2,p1,case-0008,EV-4b0caf66,traces,frontendservice,hipstershop.CurrencyService/GetSupportedCurrencies,Supporting
+2,p1,case-0008,EV-3ab42ccc,traces,currencyservice,grpc.hipstershop.CurrencyService/GetSupportedCurrencies,Supporting
+2,p1,case-0009,EV-68b36f1b,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+2,p1,case-0009,EV-48845021,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+2,p1,case-0009,EV-2f7510b2,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+2,p1,case-0009,EV-5a3cfb4b,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+2,p1,case-0010,EV-80332529,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+2,p1,case-0010,EV-34aab16f,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+2,p1,case-0011,EV-5838fdb7,metrics,productcatalogservice,productcatalogservice_cpu,Required
+2,p1,case-0011,EV-76dffd40,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+2,p1,case-0011,EV-6d7b8b91,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+2,p1,case-0011,EV-8960f592,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+2,p1,case-0011,EV-f555dd4e,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+2,p1,case-0012,EV-e0aa500c,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+2,p1,case-0012,EV-ac91e988,metrics,productcatalogservice,productcatalogservice_mem,Required
+2,p1,case-0012,EV-e229285d,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+2,p1,case-0012,EV-1cdf331f,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+2,p1,case-0012,EV-f504675d,metrics,productcatalogservice,productcatalogservice_error,Non-diagnostic
+2,p1,case-0012,EV-2326e20d,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+2,p1,case-0012,EV-fbcb70cd,traces,checkoutservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+2,p1,case-0012,EV-d8a0f951,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,b1,case-0001,EV-309a05c7,metrics,checkoutservice,checkoutservice_cpu,Required
+3,b1,case-0001,EV-33f3efdb,metrics,checkoutservice,checkoutservice_mem,Non-diagnostic
+3,b1,case-0001,EV-bd51ea72,metrics,checkoutservice,checkoutservice_workload,(sin pareja)
+3,b1,case-0001,EV-e13d7ca7,traces,checkoutservice,hipstershop.ShippingService/GetQuote,Supporting
+3,b1,case-0002,EV-5e3e8a7c,metrics,currencyservice,currencyservice_mem,Required
+3,b1,case-0002,EV-45a88ee6,metrics,currencyservice,currencyservice_latency-50,Supporting
+3,b1,case-0002,EV-ba1e539b,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0002,EV-ee1cca19,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0003,EV-5198f307,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+3,b1,case-0003,EV-5d4d708f,traces,frontendservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,b1,case-0003,EV-fc14202e,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Non-diagnostic
+3,b1,case-0004,EV-514a8ecb,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+3,b1,case-0004,EV-5c9e227b,metrics,productcatalogservice,productcatalogservice_mem,Supporting
+3,b1,case-0004,EV-fe8cfb2b,metrics,productcatalogservice,productcatalogservice_socket,Non-diagnostic
+3,b1,case-0004,EV-27b88421,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Required
+3,b1,case-0004,EV-dfc7e46d,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+3,b1,case-0004,EV-cbb0b232,logs,recommendationservice,"	debug_error_string = ""UNKNOWN:Error received from peer  {created_time:""<NUM>-<NUM>-<NUM>T<NUM>:<NUM>:<NUM>+<NUM>:<NUM>"", grpc_status:<NUM>, grpc_message:""no healthy upstream""}",Non-diagnostic
+3,b1,case-0005,EV-a8db16f2,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,b1,case-0005,EV-f0ae932d,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+3,b1,case-0005,EV-024566a3,traces,checkoutservice,hipstershop.PaymentService/Charge,Supporting
+3,b1,case-0006,EV-6edd9107,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+3,b1,case-0006,EV-fc0156c3,traces,checkoutservice,hipstershop.PaymentService/Charge,(sin pareja)
+3,b1,case-0006,EV-df056440,traces,paymentservice,grpc.hipstershop.PaymentService/Charge,(sin pareja)
+3,b1,case-0006,EV-8e802c15,metrics,checkoutservice,checkoutservice_mem,Supporting
+3,b1,case-0007,EV-afe8a605,metrics,checkoutservice,checkoutservice_cpu,Supporting
+3,b1,case-0007,EV-46959455,metrics,checkoutservice,checkoutservice_mem,Required
+3,b1,case-0007,EV-c1f5e69f,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,b1,case-0007,EV-3257ec7c,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+3,b1,case-0008,EV-7824a756,metrics,currencyservice,currencyservice_cpu,Required
+3,b1,case-0008,EV-41dd01fb,metrics,currencyservice,currencyservice_latency-50,Supporting
+3,b1,case-0008,EV-bba30bb7,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0008,EV-70db88ef,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0009,EV-05c70404,metrics,currencyservice,currencyservice_latency-50,Supporting
+3,b1,case-0009,EV-e292e38a,metrics,currencyservice,currencyservice_latency-90,Required
+3,b1,case-0009,EV-674e4aa8,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0009,EV-2406506e,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+3,b1,case-0009,EV-7588087a,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Non-diagnostic
+3,b1,case-0009,EV-ef45ba2b,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Non-diagnostic
+3,b1,case-0010,EV-9b12972a,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+3,b1,case-0010,EV-2157fe3a,metrics,currencyservice,currencyservice_socket,Non-diagnostic
+3,b1,case-0010,EV-84da2036,traces,frontendservice,hipstershop.CurrencyService/Convert,Required
+3,b1,case-0010,EV-9edd3a57,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Required
+3,b1,case-0011,EV-8fcbad65,metrics,productcatalogservice,productcatalogservice_cpu,Required
+3,b1,case-0011,EV-fb338c6c,metrics,productcatalogservice,productcatalogservice_mem,Non-diagnostic
+3,b1,case-0011,EV-3f253715,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+3,b1,case-0011,EV-a68b2e70,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+3,b1,case-0011,EV-3bc31a2e,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+3,b1,case-0011,EV-6879e8ee,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+3,b1,case-0012,EV-831342e1,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+3,b1,case-0012,EV-c3924312,metrics,productcatalogservice,productcatalogservice_mem,Required
+3,b1,case-0012,EV-14b678f4,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+3,b1,case-0012,EV-22f778e9,metrics,productcatalogservice,productcatalogservice_workload,Supporting
+3,b1,case-0012,EV-dae98146,traces,frontendservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,b1,case-0012,EV-88c7b9e4,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,p1,case-0002,EV-0eb0e080,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+3,p1,case-0002,EV-d83dcb97,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,p1,case-0002,EV-7ba0ba1d,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+3,p1,case-0002,EV-4cd334e5,metrics,checkoutservice,checkoutservice_workload,(sin pareja)
+3,p1,case-0003,EV-657afbc3,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+3,p1,case-0003,EV-b4eaefeb,metrics,productcatalogservice,productcatalogservice_latency-90,Required
+3,p1,case-0003,EV-5d4d708f,traces,frontendservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,p1,case-0003,EV-fc14202e,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Non-diagnostic
+3,p1,case-0003,EV-4472d8f5,traces,frontendservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+3,p1,case-0003,EV-34f8ddfa,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+3,p1,case-0003,EV-7a1a9ee3,traces,recommendationservice,/hipstershop.ProductCatalogService/ListProducts,Supporting
+3,p1,case-0003,EV-7fa9aaff,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Non-diagnostic
+3,p1,case-0004,EV-0de9b3ba,traces,recommendationservice,/hipstershop.RecommendationService/ListRecommendations,(sin pareja)
+3,p1,case-0004,EV-761af219,traces,frontendservice,hipstershop.RecommendationService/ListRecommendations,Supporting
+3,p1,case-0004,EV-8fff4b90,metrics,recommendationservice,recommendationservice_mem,(sin pareja)
+3,p1,case-0005,EV-fd3edf1a,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+3,p1,case-0005,EV-56cff4f7,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+3,p1,case-0005,EV-91c5034e,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,(sin pareja)
+3,p1,case-0005,EV-73287d34,traces,emailservice,/hipstershop.EmailService/SendOrderConfirmation,(sin pareja)
+3,p1,case-0005,EV-7a7e7b8b,metrics,checkoutservice,checkoutservice_cpu,Supporting
+3,p1,case-0005,EV-9804c6d5,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,p1,case-0005,EV-cf6fbe3e,metrics,checkoutservice,checkoutservice_workload,Supporting
+3,p1,case-0006,EV-1b5776bb,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+3,p1,case-0006,EV-a255894b,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Required
+3,p1,case-0006,EV-a0b347c0,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,p1,case-0006,EV-5cc62499,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+3,p1,case-0006,EV-8e802c15,metrics,checkoutservice,checkoutservice_mem,Supporting
+3,p1,case-0006,EV-f283306e,metrics,checkoutservice,checkoutservice_cpu,Supporting
+3,p1,case-0006,EV-b3c5f93c,logs,frontend,request error,Supporting
+3,p1,case-0007,EV-a5baf974,metrics,checkoutservice,checkoutservice_cpu,Supporting
+3,p1,case-0007,EV-2207593d,metrics,checkoutservice,checkoutservice_mem,Required
+3,p1,case-0007,EV-7a2820c8,metrics,checkoutservice,checkoutservice_latency-50,Supporting
+3,p1,case-0007,EV-ae00d976,metrics,checkoutservice,checkoutservice_latency-90,Supporting
+3,p1,case-0007,EV-c75141c4,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,Supporting
+3,p1,case-0008,EV-98068b30,traces,checkoutservice,hipstershop.CheckoutService/PlaceOrder,(sin pareja)
+3,p1,case-0008,EV-1f32eae2,metrics,checkoutservice,checkoutservice_latency-50,(sin pareja)
+3,p1,case-0008,EV-a18563c3,traces,checkoutservice,hipstershop.CurrencyService/Convert,Supporting
+3,p1,case-0008,EV-b571f46f,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Supporting
+3,p1,case-0009,EV-69c85b30,metrics,currencyservice,currencyservice_latency-50,Supporting
+3,p1,case-0009,EV-55ce216b,metrics,currencyservice,currencyservice_latency-90,Required
+3,p1,case-0009,EV-4547a693,traces,frontendservice,hipstershop.CurrencyService/Convert,Supporting
+3,p1,case-0009,EV-c362a73b,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Non-diagnostic
+3,p1,case-0010,EV-9b12972a,metrics,currencyservice,currencyservice_mem,Non-diagnostic
+3,p1,case-0010,EV-2157fe3a,metrics,currencyservice,currencyservice_socket,Non-diagnostic
+3,p1,case-0010,EV-d45037d3,metrics,currencyservice,currencyservice_latency-50,Supporting
+3,p1,case-0010,EV-67293d85,metrics,currencyservice,currencyservice_latency-90,Supporting
+3,p1,case-0010,EV-ab6feea4,traces,frontendservice,hipstershop.CurrencyService/Convert,Required
+3,p1,case-0010,EV-54cc3228,traces,currencyservice,grpc.hipstershop.CurrencyService/Convert,Required
+3,p1,case-0011,EV-06b491e9,metrics,productcatalogservice,productcatalogservice_cpu,Required
+3,p1,case-0011,EV-d69a321a,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+3,p1,case-0011,EV-6879e8ee,traces,productcatalogservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+3,p1,case-0011,EV-6839e340,traces,frontendservice,hipstershop.ProductCatalogService/ListProducts,Supporting
+3,p1,case-0012,EV-e393f7ff,metrics,productcatalogservice,productcatalogservice_cpu,Supporting
+3,p1,case-0012,EV-fb5059e4,metrics,productcatalogservice,productcatalogservice_mem,Required
+3,p1,case-0012,EV-a07fdea0,metrics,productcatalogservice,productcatalogservice_latency-50,Supporting
+3,p1,case-0012,EV-57fcfc6a,metrics,productcatalogservice,productcatalogservice_latency-90,Supporting
+3,p1,case-0012,EV-7c4940b0,traces,frontendservice,hipstershop.ProductCatalogService/GetProduct,Supporting
+3,p1,case-0012,EV-54b9cd2f,traces,productcatalogservice,hipstershop.ProductCatalogService/GetProduct,Supporting

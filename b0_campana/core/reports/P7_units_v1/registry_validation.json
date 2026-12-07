@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "schema_valid": true,
+  "unique_fields": 81,
+  "expected_field_occurrences": 313,
+  "registry_field_occurrences": 313,
+  "evidence_excerpts": 23,
+  "source_snapshots": 22,
+  "unknowns_promoted_to_physical_units": false,
+  "transformations_executed": false,
+  "validation_scope": "JSON Schema, exact descriptor coverage, evidence excerpts/hashes, CSV consistency, local source drift"
+}

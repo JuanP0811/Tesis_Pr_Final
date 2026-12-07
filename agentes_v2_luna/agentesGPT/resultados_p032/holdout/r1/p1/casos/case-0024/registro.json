@@ -1,0 +1,252 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r1\\runs\\p1-case-0024-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0024",
+  "case_id": "case-0024",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 554112,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-ac35901c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-4b029cf9",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-b8b12724",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-2b726bbc",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-99b9baef",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-5cdc0e58",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-1eacc0ab",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-7e24e012",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-28ba199c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-5c0f7a04",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-18185f6b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "context",
+            "impact"
+          ],
+          "evidence_id": "EV-862a3f3d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-8cab8073",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-5d30cc73",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-e9db3749",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-6add9a99",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-3c3d0160",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "exclusion",
+            "context"
+          ],
+          "evidence_id": "EV-556dc870",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "Kubernetes no fue recolectado; no hay evidencia para confirmar OOMKilled, CrashLoopBackOff ni reinicios. Las métricas son agregadas, sus unidades no están certificadas y no incluyen límites de recursos.",
+        "Currencyservice muestra aumentos propios de CPU, memoria y latencia mientras su workload baja. A la vez, las llamadas client de dos llamadores a currencyservice se alargan mucho, pero los spans server de currencyservice permanecen estables o bajan. Esto localiza un cambio en el trayecto hacia el servicio, pero no distingue el destino, la espera previa o la red.",
+        "Checkoutservice tiene una subida marcada de latencia propia y en PlaceOrder, aunque sus métricas de CPU y memoria no suben. La lentitud de llamadas a currencyservice podría propagarse a PlaceOrder; las ventanas agregadas no permiten separar esas contribuciones.",
+        "Recommendationservice presenta aumentos propios más moderados: sube la duración server p90 y su latencia p90, con CPU menor. La llamada saliente a productcatalogservice apenas cambia en duración server, lo que favorece recommendationservice frente a productcatalogservice como explicación de esa señal.",
+        "Los fallos de recuperación de anuncios y los nuevos estados de GetAds son una señal acotada de llamada. No hay span server de adservice para ubicar su origen; no bastan para explicar el patrón más amplio de latencia."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "Es el candidato con mayor sustento: sus métricas propias muestran aumentos pronunciados de memoria, CPU y latencia con menos solicitudes. También se alargan mucho las llamadas client desde checkoutservice y frontendservice, mientras los spans server de currencyservice no se alargan. Esto sugiere un problema asociado al trayecto hacia currencyservice, pero no establece que el mecanismo esté dentro del servicio; la familia queda indeterminada.",
+          "confidence": 0.57,
+          "evidence_ids": [
+            "EV-ac35901c",
+            "EV-4b029cf9",
+            "EV-b8b12724",
+            "EV-2b726bbc",
+            "EV-99b9baef",
+            "EV-5cdc0e58",
+            "EV-1eacc0ab",
+            "EV-7e24e012"
+          ],
+          "failure_type": "unknown",
+          "service": "currencyservice"
+        },
+        {
+          "causal_explanation": "PlaceOrder empeora sustancialmente tanto en las métricas de checkoutservice como en su duración server. Es una alternativa plausible, aunque parte de la demora podría propagarse desde las llamadas lentas a currencyservice; CPU y memoria propias no aumentan.",
+          "confidence": 0.27,
+          "evidence_ids": [
+            "EV-28ba199c",
+            "EV-5c0f7a04",
+            "EV-18185f6b",
+            "EV-862a3f3d"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        },
+        {
+          "causal_explanation": "La duración server p90 de recommendationservice aumenta y sus métricas propias de latencia p90 suben, pese a una caída de CPU. Es una alternativa más débil: la mediana server cambia poco y la llamada server a productcatalogservice se mantiene cercana, así que no hay sustento para atribuirlo a productcatalogservice.",
+          "confidence": 0.14,
+          "evidence_ids": [
+            "EV-8cab8073",
+            "EV-5d30cc73",
+            "EV-e9db3749",
+            "EV-6add9a99",
+            "EV-3c3d0160",
+            "EV-556dc870"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 700719,
+    "output_tokens": 19512,
+    "ranking": [
+      "currencyservice",
+      "checkoutservice",
+      "recommendationservice"
+    ],
+    "seconds": 444.539515,
+    "status": "diagnosed",
+    "tool_calls": 85,
+    "top1": "currencyservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

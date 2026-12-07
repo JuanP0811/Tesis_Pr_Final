@@ -1,0 +1,7 @@
+{
+  "description": "Sintetico: memoria de productcatalog fuera al inicio y recuperada al final; grupos y puntos desordenados.",
+  "groups": [
+    {"labels": {"pod": "synthetic-product-b"}, "points": [[946685085, 100], [946684830, 1000], [946685055, 105]]},
+    {"labels": {"pod": "synthetic-product-a"}, "points": [[946684860, 1000], [946685070, 100], [946684800, 1000]]}
+  ]
+}

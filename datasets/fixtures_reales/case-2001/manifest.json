@@ -1,0 +1,364 @@
+{
+  "case_id": "case-2001",
+  "exporter": {
+    "name": "rca-exporter",
+    "version": "0.2.0"
+  },
+  "dry_run": false,
+  "ventana_limpia": false,
+  "ventana_limpia_detalle": {
+    "ventana_limpia": false,
+    "estado": "no_comprobada",
+    "motivo": "No se pasaron --other-injections; se uso --allow-unknown-window-cleanliness. false significa 'no comprobada', no necesariamente 'solapada'.",
+    "otras_inyecciones": []
+  },
+  "times": {
+    "export_started_at": "2026-11-08T22:19:54.665506Z",
+    "export_finished_at": "2026-11-08T22:20:11.222032Z",
+    "k8s_snapshot_time": "2026-11-08T22:19:54.738964Z",
+    "start": "2026-11-08T22:09:09Z",
+    "t_inject": "2026-11-08T22:14:09Z",
+    "end": "2026-11-08T22:19:09Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "phase_convention": "PRE=[start, t_inject) ; POST=[t_inject, end]"
+  },
+  "durations_s": {
+    "preflight": 0.073,
+    "kubectl": 0.469,
+    "prometheus": 3.793,
+    "loki": 0.642,
+    "jaeger": 11.49,
+    "write": 0.089,
+    "total": 16.556
+  },
+  "parameters": {
+    "case_id": "case-2001",
+    "t_inject": "2026-11-08T22:14:09Z",
+    "pre_seconds": 300,
+    "post_seconds": 300,
+    "candidates": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "topology_file": "topologia-extraida.txt",
+    "output_dir": "C:\\rca_runs\\campana\\casos",
+    "overwrite": false,
+    "prometheus_url": "http://localhost:9090",
+    "loki_url": "http://localhost:3100",
+    "jaeger_url": "http://localhost:16686",
+    "namespace": "online-boutique",
+    "kube_context": "docker-desktop",
+    "kubectl_binary": "kubectl",
+    "other_injections": null,
+    "allow_unknown_window_cleanliness": true,
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300,
+    "jaeger_memory_guard": 0.7,
+    "prom_step_seconds": 15,
+    "prom_rate_window": "1m",
+    "http_timeout": 5.0,
+    "events_ttl_seconds": 3600,
+    "dry_run": false,
+    "candidates_effective": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "always_excluded": [
+      "loadgenerator",
+      "redis-cart",
+      "jaeger"
+    ],
+    "trace_emitters": [
+      "frontend",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "trace_non_emitters": [
+      "shippingservice",
+      "cartservice",
+      "adservice"
+    ]
+  },
+  "tool_versions": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "prometheus": {
+      "version": "3.16.0",
+      "revision": "e2e28adeee2c5883d000fc82aca6008cfbf7e96d",
+      "branch": "HEAD",
+      "buildUser": "root@880187fc0808",
+      "buildDate": "20261105-15:13:16",
+      "goVersion": "go1.27.3"
+    },
+    "loki": {
+      "version": "3.7.9",
+      "revision": "d3b4a2f7",
+      "branch": "release-3.7.x",
+      "buildUser": "root@buildkitsandbox",
+      "buildDate": "2026-10-20T21:43:00Z",
+      "goVersion": ""
+    },
+    "jaeger": {
+      "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+      "services_reported": [
+        "frontend",
+        "recommendationservice",
+        "jaeger",
+        "emailservice",
+        "productcatalogservice",
+        "currencyservice",
+        "paymentservice",
+        "checkoutservice"
+      ],
+      "version": "no expuesto por el API de consulta"
+    },
+    "kubernetes_server": {
+      "major": "1",
+      "minor": "36",
+      "emulationMajor": "1",
+      "emulationMinor": "36",
+      "minCompatibilityMajor": "1",
+      "minCompatibilityMinor": "35",
+      "gitVersion": "v1.36.1",
+      "gitCommit": "756939600b9a7180fc2df6550a4585b638875e67",
+      "gitTreeState": "clean",
+      "buildDate": "2026-05-12T09:51:34Z",
+      "goVersion": "go1.26.2",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kubectl_client": "no recolectado: el wrapper solo permite get/describe/logs (no 'version')"
+  },
+  "preflight": {
+    "prometheus": {
+      "url": "http://localhost:9090/-/ready",
+      "ok": true,
+      "latency_ms": 62.3
+    },
+    "loki": {
+      "url": "http://localhost:3100/ready",
+      "ok": true,
+      "latency_ms": 10.8
+    }
+  },
+  "jaeger_probe": {
+    "api": "jaeger-query HTTP /api (formato JSON de la UI)",
+    "probe_service": "frontend",
+    "time_filter_verified": true,
+    "probe_traces": 5
+  },
+  "jaeger_memory": {
+    "evaluated_at": "2026-11-08T22:19:59.642436Z",
+    "lookback_seconds": 300,
+    "threshold": 0.7,
+    "pods": [
+      {
+        "pod": "jaeger-69f75dd6bd-h65x5",
+        "memory_max_bytes": 508231680.0,
+        "limit_bytes": 1610612736.0,
+        "ratio": 0.3155517578125
+      }
+    ],
+    "queries": {
+      "memory_max_bytes": "max by (pod) (max_over_time(container_memory_working_set_bytes{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\"}[5m]))",
+      "limit_bytes": "sum by (pod) (kube_pod_container_resource_limits{namespace=\"monitoring\",pod=~\"jaeger($|-.*)\",resource=\"memory\",unit=\"byte\"})"
+    },
+    "errors": {},
+    "unknown": false,
+    "blocked": false
+  },
+  "jaeger_state": {
+    "before": {
+      "observed_at": "2026-11-08T22:19:59.666623Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-h65x5",
+          "uid": "7d4bfba0-445e-4186-a10c-5b97219f373c",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "observed_at": "2026-11-08T22:20:11.025922Z",
+      "namespace": "monitoring",
+      "pods": [
+        {
+          "pod": "jaeger-69f75dd6bd-h65x5",
+          "uid": "7d4bfba0-445e-4186-a10c-5b97219f373c",
+          "containers": [
+            {
+              "name": "jaeger",
+              "restart_count": 0,
+              "last_terminated": null
+            }
+          ]
+        }
+      ]
+    },
+    "restarted_during_export": false,
+    "collection_attempted": true
+  },
+  "truncation": {
+    "loki": {
+      "adservice": {
+        "truncated": false,
+        "lines": 893,
+        "lines_cut_to_max_bytes": 0
+      },
+      "cartservice": {
+        "truncated": false,
+        "lines": 1614,
+        "lines_cut_to_max_bytes": 0
+      },
+      "checkoutservice": {
+        "truncated": false,
+        "lines": 135,
+        "lines_cut_to_max_bytes": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "lines": 4808,
+        "lines_cut_to_max_bytes": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "lines": 45,
+        "lines_cut_to_max_bytes": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "lines": 5298,
+        "lines_cut_to_max_bytes": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "lines": 90,
+        "lines_cut_to_max_bytes": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "lines": 0,
+        "lines_cut_to_max_bytes": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "lines": 1121,
+        "lines_cut_to_max_bytes": 0
+      },
+      "shippingservice": {
+        "truncated": false,
+        "lines": 876,
+        "lines_cut_to_max_bytes": 0
+      }
+    },
+    "jaeger": {
+      "checkoutservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "currencyservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "emailservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "frontend": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "paymentservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "productcatalogservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      },
+      "recommendationservice": {
+        "truncated": false,
+        "truncated_chunks": 0
+      }
+    }
+  },
+  "any_truncated": false,
+  "limits": {
+    "loki_page_size": 1000,
+    "loki_max_lines_per_service": 20000,
+    "loki_max_line_bytes": 8192,
+    "jaeger_chunk_seconds": 30,
+    "jaeger_limit_per_chunk": 300
+  },
+  "http": {
+    "requests": 550,
+    "bytes_received": 134648770
+  },
+  "kubectl_commands": [
+    "get --context docker-desktop --namespace online-boutique svc -o json",
+    "get --context docker-desktop --namespace online-boutique pods -o json",
+    "get --context docker-desktop --namespace online-boutique events -o json",
+    "get --context docker-desktop --raw /version",
+    "get --context docker-desktop pods --namespace monitoring -o json",
+    "get --context docker-desktop pods --namespace monitoring -o json"
+  ],
+  "topology_file_sha256": "8da1876131a9080b2d7f2e31125989169c72a6fadc6a349ee5872c624829d71d",
+  "files": {
+    "metrics.json": {
+      "sha256": "72f12a9a649982154a8dc4d5726072f7c6a8cd75b10f8b477b8bf9069c946d68",
+      "bytes": 253928
+    },
+    "logs.jsonl": {
+      "sha256": "06cb097a53b15b88b4bd1d26dae77ffdd7da0762d4ab052937f1a6e3f4891e8d",
+      "bytes": 6463219
+    },
+    "traces_agg.json": {
+      "sha256": "58c343cba863f306fd1632c5b276f09bd55a54f505ee908ac72ace67856e809a",
+      "bytes": 17280
+    },
+    "k8s_state.json": {
+      "sha256": "ffc5ac2a72c5d921dedcf8c44742ad290c2fc2adad7ac12a5951da3e483babcc",
+      "bytes": 12978
+    },
+    "ip_to_service.json": {
+      "sha256": "6429d71c82ae6fcbd9898ed0e617a822f3ef9f8fc5bd118cd525b11b74dd95f6",
+      "bytes": 4560
+    },
+    "missing_signals.json": {
+      "sha256": "eb711260888dfd77ec0ff1254ff69a0bde6390bbed40d601e6f5112f5610f1c0",
+      "bytes": 1210
+    }
+  },
+  "hash_algorithm": "sha256"
+}

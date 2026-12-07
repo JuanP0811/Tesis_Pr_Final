@@ -1,0 +1,79 @@
+usage: rca_exporter [-h] --case-id CASE_ID --t-inject T_INJECT
+                    [--pre-seconds PRE_SECONDS] [--post-seconds POST_SECONDS]
+                    [--candidates CANDIDATES] --topology-file TOPOLOGY_FILE
+                    [--other-injections OTHER_INJECTIONS]
+                    [--allow-unknown-window-cleanliness]
+                    [--output-dir OUTPUT_DIR] [--overwrite] [--dry-run]
+                    [--prometheus-url PROMETHEUS_URL] [--loki-url LOKI_URL]
+                    [--jaeger-url JAEGER_URL] [--namespace NAMESPACE]
+                    [--kube-context KUBE_CONTEXT] [--kubectl KUBECTL]
+                    [--http-timeout HTTP_TIMEOUT]
+                    [--loki-page-size LOKI_PAGE_SIZE]
+                    [--loki-max-lines-per-service LOKI_MAX_LINES_PER_SERVICE]
+                    [--loki-max-line-bytes LOKI_MAX_LINE_BYTES]
+                    [--jaeger-chunk-seconds JAEGER_CHUNK_SECONDS]
+                    [--jaeger-limit-per-chunk JAEGER_LIMIT_PER_CHUNK]
+                    [--jaeger-memory-guard JAEGER_MEMORY_GUARD]
+                    [--prom-step-seconds PROM_STEP_SECONDS]
+                    [--prom-rate-window PROM_RATE_WINDOW]
+                    [--events-ttl-seconds EVENTS_TTL_SECONDS] [-v]
+
+Exporta evidencia (metricas, logs, agregados de trazas, estado k8s) de una
+ventana de incidente a una carpeta case-XXXX/. Solo lectura sobre el cluster.
+
+options:
+  -h, --help            show this help message and exit
+  -v, --verbose
+
+caso:
+  --case-id CASE_ID     Identificador anonimo, p.ej. case-0001
+                        (case-[a-z0-9]{4,32})
+  --t-inject T_INJECT   Hora de inyeccion en UTC ISO-8601, p.ej.
+                        2026-01-01T00:00:00Z
+  --pre-seconds PRE_SECONDS
+                        Duracion de la ventana PRE (default 720)
+  --post-seconds POST_SECONDS
+                        Duracion de la ventana POST (default 720)
+  --candidates CANDIDATES
+                        Servicios candidatos separados por coma (repetible).
+                        Default: los 10 de la especificacion
+  --topology-file TOPOLOGY_FILE
+                        Ruta al archivo de topologia (lineas 'a -> b:puerto')
+  --other-injections OTHER_INJECTIONS
+                        Horas UTC de OTRAS inyecciones de la campania (coma o
+                        repetible). Solo timestamps.
+  --allow-unknown-window-cleanliness
+                        Permite exportar sin --other-injections (caso
+                        aislado); ventana_limpia queda false/no_comprobada
+
+salida:
+  --output-dir OUTPUT_DIR
+                        Carpeta donde se crea case-XXXX/ (default ./runs)
+  --overwrite           Reemplaza case-XXXX/ si ya existe
+  --dry-run             Usa backends sinteticos: no toca red,
+                        Prometheus/Loki/Jaeger ni kubectl
+
+endpoints:
+  --prometheus-url PROMETHEUS_URL
+  --loki-url LOKI_URL
+  --jaeger-url JAEGER_URL
+  --namespace NAMESPACE
+  --kube-context KUBE_CONTEXT
+                        Contexto kubectl ('' = el actual)
+  --kubectl KUBECTL     Binario de kubectl
+  --http-timeout HTTP_TIMEOUT
+
+limites:
+  --loki-page-size LOKI_PAGE_SIZE
+  --loki-max-lines-per-service LOKI_MAX_LINES_PER_SERVICE
+  --loki-max-line-bytes LOKI_MAX_LINE_BYTES
+  --jaeger-chunk-seconds JAEGER_CHUNK_SECONDS
+  --jaeger-limit-per-chunk JAEGER_LIMIT_PER_CHUNK
+  --jaeger-memory-guard JAEGER_MEMORY_GUARD
+                        No consultar Jaeger si memoria maxima reciente /
+                        limite supera este valor (0..1)
+  --prom-step-seconds PROM_STEP_SECONDS
+  --prom-rate-window PROM_RATE_WINDOW
+  --events-ttl-seconds EVENTS_TTL_SECONDS
+                        TTL asumido de eventos en el API server (para avisar
+                        si pueden haberse purgado)

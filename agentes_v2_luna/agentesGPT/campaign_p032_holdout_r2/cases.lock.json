@@ -1,0 +1,146 @@
+{
+  "case-0013": {
+    "case_id": "case-0013",
+    "services": 13,
+    "snapshot_sha256": "3f15c901f2b788bff395bb7db192248f0b6b9e4f0c9444fc508e38f2fae3426e",
+    "source_manifest_sha256": "551fc723bf265d8104ce96a7936c6f3726b59c58648ccec867127b4e413320a6"
+  },
+  "case-0014": {
+    "case_id": "case-0014",
+    "services": 13,
+    "snapshot_sha256": "bc3493a463fe741f6d120a4be90ca02a4eb2d965902209dbd3a6c7c5a7e972f3",
+    "source_manifest_sha256": "f1364713cbba4b4adf28645644ee1848bf2dcd5bbddd9233f11da64d81b3930a"
+  },
+  "case-0015": {
+    "case_id": "case-0015",
+    "services": 13,
+    "snapshot_sha256": "5012964570059910cd0f35b798defc1eb333aad8237f90ef21e43566e5992177",
+    "source_manifest_sha256": "a7c5632e594e1482207bc06556b0dcd77bf7b037636dd4d6759ed3216225ed66"
+  },
+  "case-0016": {
+    "case_id": "case-0016",
+    "services": 13,
+    "snapshot_sha256": "e6212e40fe861d8d0dfcdc04c547a0603859c319f6cc84feca1690e9b51f4438",
+    "source_manifest_sha256": "a8964507bdbead36bfa3ca01e7b11e12f84d8fe641f44a910793f45b7442693f"
+  },
+  "case-0017": {
+    "case_id": "case-0017",
+    "services": 13,
+    "snapshot_sha256": "1d9796eea876283541c8de73d40f9499f62646c59ddc67d1a02f2ffebc9da461",
+    "source_manifest_sha256": "6d4f8d67a4465cebac1361929dfdc314d49fc4f18daf7d81f6899a53506bd016"
+  },
+  "case-0018": {
+    "case_id": "case-0018",
+    "services": 13,
+    "snapshot_sha256": "2f2f0bd5a54c19eccdd8e7251438488d92faaa2da8825fc3004dce7ca2fb1b9d",
+    "source_manifest_sha256": "8596267842b31599f901ee475ab14218cc690680534c93df1f372dbce7961746"
+  },
+  "case-0019": {
+    "case_id": "case-0019",
+    "services": 13,
+    "snapshot_sha256": "91a44c238147dbb8756f0742a9025ec24616254333745b382537d34ef704645d",
+    "source_manifest_sha256": "49602dcdb7ae85906659af05cfd36d05a3d876c6762b83b4214525ff8189cb20"
+  },
+  "case-0020": {
+    "case_id": "case-0020",
+    "services": 14,
+    "snapshot_sha256": "e4b8f4c9d9df86ccee22256dd3980d99584ec27060bb02e1e542286f1b54cf43",
+    "source_manifest_sha256": "6b2be9a4428d5aaae071d8833ab15b66cc1c4e319bb7cdc17299560bc87b57fc"
+  },
+  "case-0021": {
+    "case_id": "case-0021",
+    "services": 13,
+    "snapshot_sha256": "cadeb20d21c9f88e9e5d27508bc985517da36533eec0dba4c9d6154b487d4f82",
+    "source_manifest_sha256": "94e3514ca06ed0f601ccaae450125667bc3921579a1ee12b9ee4d84d9acba81a"
+  },
+  "case-0022": {
+    "case_id": "case-0022",
+    "services": 13,
+    "snapshot_sha256": "de932d5dc3e6f44ef8702338c759054ee718d7f5dffe681e0aea08aee3bb2345",
+    "source_manifest_sha256": "1a9e9fa0462f667115d81d5f0e8c88cbf4522e8e9eef2a178a0668b5d692c215"
+  },
+  "case-0023": {
+    "case_id": "case-0023",
+    "services": 13,
+    "snapshot_sha256": "81301295bf8f34b713a1ccdb891689b79fe3ff8cb056b5b8a346bf71256818d8",
+    "source_manifest_sha256": "3b67c37d93f1d89e2005d24752b28f15a6811bfd640d661b9732a0fe18cf7e4f"
+  },
+  "case-0024": {
+    "case_id": "case-0024",
+    "services": 13,
+    "snapshot_sha256": "525fccbe1aee50a2d8a65a53d1108ef5e583b5a87193c0ce0cbfd76d79a13c12",
+    "source_manifest_sha256": "088a413025712f585716ce069439b9b4c3df69da93884759d061b1be5af0a09f"
+  },
+  "case-0025": {
+    "case_id": "case-0025",
+    "services": 13,
+    "snapshot_sha256": "d3d2891f457f1acfa7358bc381e0cc0e5fcd87217de2320afe894f41bb8a2f89",
+    "source_manifest_sha256": "71c92b6e5412040e32be681f7d898f67ea813532fab61543c890a26f72db879f"
+  },
+  "case-0026": {
+    "case_id": "case-0026",
+    "services": 13,
+    "snapshot_sha256": "5ae267538862d4c3c365b14969f08ebe5e7637d7d64f5ce7ffd7d503bd6521ae",
+    "source_manifest_sha256": "178d23d9d37a593bcaea3c503c150ce3ff8bd91dab9e68049fc7276973df1b55"
+  },
+  "case-0027": {
+    "case_id": "case-0027",
+    "services": 13,
+    "snapshot_sha256": "8ced9545975eb173e0379f5af142acc2f419c47ab4836f75542ed6106ddd0fa1",
+    "source_manifest_sha256": "a20bad597fddb65ec61b3e719d2412b89786ca7a458b0ee9c153bf0e72752328"
+  },
+  "case-0028": {
+    "case_id": "case-0028",
+    "services": 13,
+    "snapshot_sha256": "45d63b4138948c9cbbeb1b9af3689b7135697cf05565202ea4aef723876e266b",
+    "source_manifest_sha256": "e7af87963d9cd532a1356dcbce699c2dfedc3bc9db2cc0ebc8ef2714fc8948d4"
+  },
+  "case-0029": {
+    "case_id": "case-0029",
+    "services": 13,
+    "snapshot_sha256": "bf5e2c031a5af8959d50f32ee97737a6cebba6d52993acbb6d0b0f294a787ec3",
+    "source_manifest_sha256": "2981270d167ef75711843bdfd6f49c841abecedaf95553c7ce7069964e593800"
+  },
+  "case-0030": {
+    "case_id": "case-0030",
+    "services": 13,
+    "snapshot_sha256": "48016882f04d8d426672f14e2c65840be975a81e7e16508202ebfbff0adc8943",
+    "source_manifest_sha256": "68546856c6b2a4a4ed0f8009773854eb8bbf19196269e688d5e12f214245609e"
+  },
+  "case-0031": {
+    "case_id": "case-0031",
+    "services": 13,
+    "snapshot_sha256": "21d00fc973813e815f1c5d95cf4c0ac306b0d61376c20e646fb375c2fb003d26",
+    "source_manifest_sha256": "e7952c1ea4700e481a169c745ac814cbe62f8677a25536bd004b209a4e209517"
+  },
+  "case-0032": {
+    "case_id": "case-0032",
+    "services": 13,
+    "snapshot_sha256": "54474f395bd439f6b1bdbea2f5c05ad19d9d039c5e23d9236bf2d522c2de30b1",
+    "source_manifest_sha256": "e03a8bbebef02cc539a6ac66139bf27611507bc7e7e65eba7fd9e621387c6a0e"
+  },
+  "case-0033": {
+    "case_id": "case-0033",
+    "services": 13,
+    "snapshot_sha256": "9ac6d3fb5f664265049fa00648c92db3573d9f0267367b8ceeeb00387800f507",
+    "source_manifest_sha256": "15331f3acfc43be4951cf2df9993944771842ab8c1dfd081cb8b15dc376b1e28"
+  },
+  "case-0034": {
+    "case_id": "case-0034",
+    "services": 13,
+    "snapshot_sha256": "9cf0474ee9520908ca6feda9eff53c0b1db7998dcb00afb396c1fcae34d62b41",
+    "source_manifest_sha256": "50aa0493b50a64f28ad81629c4e6fa151bf9ae5124192c9385de6b09a082185e"
+  },
+  "case-0035": {
+    "case_id": "case-0035",
+    "services": 13,
+    "snapshot_sha256": "4e8494828dd377652c1a92031aa69e6b9aff8cd2862d3a8ca47612afe433ff4e",
+    "source_manifest_sha256": "2b09f671b135d81fb6653f158bb99eea6918fc872d3b84604c36b80f6ba4fc09"
+  },
+  "case-0036": {
+    "case_id": "case-0036",
+    "services": 13,
+    "snapshot_sha256": "3e0ad7ab61d588fe247c44358e842a364de088d04ba6a0a86d74121ba0fbf8db",
+    "source_manifest_sha256": "4e872c4a714d3738d66e402b897b5c71cf2214541b8cbe5146a286bf7c0219b7"
+  }
+}

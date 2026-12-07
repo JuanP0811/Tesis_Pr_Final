@@ -1,0 +1,116 @@
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2006-a1", "job": "b1/case-2006", "time": "2026-12-05T23:32:49.150039+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2006", "time": "2026-12-05T23:34:48.810734+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2006-a1", "job": "p1/case-2006", "time": "2026-12-05T23:34:49.173582+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2006", "time": "2026-12-05T23:40:56.729708+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2014-a1", "job": "b1/case-2014", "time": "2026-12-05T23:40:57.082385+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2014", "time": "2026-12-05T23:42:45.675166+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2014-a1", "job": "p1/case-2014", "time": "2026-12-05T23:42:45.973512+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2014", "time": "2026-12-05T23:50:14.811085+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2012-a1", "job": "b1/case-2012", "time": "2026-12-05T23:50:15.068137+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2012", "time": "2026-12-05T23:52:07.572613+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2012-a1", "job": "p1/case-2012", "time": "2026-12-05T23:52:07.827516+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2012", "time": "2026-12-05T23:58:50.848001+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2024-a1", "job": "b1/case-2024", "time": "2026-12-05T23:58:51.118455+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2024", "time": "2026-12-06T00:00:51.898062+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2024-a1", "job": "p1/case-2024", "time": "2026-12-06T00:00:52.154073+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2024", "time": "2026-12-06T00:08:39.501971+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2002-a1", "job": "b1/case-2002", "time": "2026-12-06T00:08:39.760438+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2002", "time": "2026-12-06T00:09:45.606149+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2002-a1", "job": "p1/case-2002", "time": "2026-12-06T00:09:45.860319+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2002", "time": "2026-12-06T00:17:49.779158+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2007-a1", "job": "p1/case-2007", "time": "2026-12-06T00:17:50.152362+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2007", "time": "2026-12-06T00:25:05.612847+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2007-a1", "job": "b1/case-2007", "time": "2026-12-06T00:25:06.013936+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2007", "time": "2026-12-06T00:27:05.969909+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2008-a1", "job": "b1/case-2008", "time": "2026-12-06T00:27:06.278668+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2008", "time": "2026-12-06T00:28:42.702701+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2008-a1", "job": "p1/case-2008", "time": "2026-12-06T00:28:43.050401+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2008", "time": "2026-12-06T00:36:18.221844+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2020-a1", "job": "b1/case-2020", "time": "2026-12-06T00:36:18.575445+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2020", "time": "2026-12-06T00:37:52.275263+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2020-a1", "job": "p1/case-2020", "time": "2026-12-06T00:37:52.619821+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2020", "time": "2026-12-06T00:46:22.089550+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2018-a1", "job": "b1/case-2018", "time": "2026-12-06T00:46:22.461463+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2018", "time": "2026-12-06T00:49:19.567990+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2018-a1", "job": "p1/case-2018", "time": "2026-12-06T00:49:19.920041+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2018", "time": "2026-12-06T00:56:19.487271+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2027-a1", "job": "p1/case-2027", "time": "2026-12-06T00:56:19.841863+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2027", "time": "2026-12-06T01:05:20.807622+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2027-a1", "job": "b1/case-2027", "time": "2026-12-06T01:05:21.141118+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2027", "time": "2026-12-06T01:08:09.312214+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2015-a1", "job": "p1/case-2015", "time": "2026-12-06T01:08:09.632273+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2015", "time": "2026-12-06T01:15:23.845839+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2015-a1", "job": "b1/case-2015", "time": "2026-12-06T01:15:24.145290+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2015", "time": "2026-12-06T01:16:27.706928+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2013-a1", "job": "p1/case-2013", "time": "2026-12-06T01:16:28.021254+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2013", "time": "2026-12-06T01:22:38.576136+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2013-a1", "job": "b1/case-2013", "time": "2026-12-06T01:22:38.926326+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2013", "time": "2026-12-06T01:24:26.260626+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2009-a1", "job": "p1/case-2009", "time": "2026-12-06T01:24:26.572378+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2009", "time": "2026-12-06T01:32:21.889535+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2009-a1", "job": "b1/case-2009", "time": "2026-12-06T01:32:22.197258+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2009", "time": "2026-12-06T01:33:37.826409+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2017-a1", "job": "p1/case-2017", "time": "2026-12-06T01:33:38.157202+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2017", "time": "2026-12-06T01:40:07.260942+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2017-a1", "job": "b1/case-2017", "time": "2026-12-06T01:40:07.715179+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "Codex entregó una salida y el finalizador la rechazó", "event": "finished", "exit_code": 2, "job": "b1/case-2017", "time": "2026-12-06T01:41:34.302541+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2016-a1", "job": "p1/case-2016", "time": "2026-12-06T01:41:34.632420+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2016", "time": "2026-12-06T01:49:25.844065+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2016-a1", "job": "b1/case-2016", "time": "2026-12-06T01:49:26.114296+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2016", "time": "2026-12-06T01:51:02.455595+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2022-a1", "job": "p1/case-2022", "time": "2026-12-06T01:51:02.729586+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2022", "time": "2026-12-06T01:58:47.866811+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2022-a1", "job": "b1/case-2022", "time": "2026-12-06T01:58:48.174969+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2022", "time": "2026-12-06T02:00:15.168064+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2019-a1", "job": "b1/case-2019", "time": "2026-12-06T02:00:15.500820+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2019", "time": "2026-12-06T02:01:55.798863+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2019-a1", "job": "p1/case-2019", "time": "2026-12-06T02:01:56.150007+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2019", "time": "2026-12-06T02:09:41.752390+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2001-a1", "job": "p1/case-2001", "time": "2026-12-06T02:09:42.098849+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-2001", "time": "2026-12-06T02:17:22.523594+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2001-a1", "job": "b1/case-2001", "time": "2026-12-06T02:17:22.877845+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2001", "time": "2026-12-06T02:18:44.211310+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2003-a1", "job": "p1/case-2003", "time": "2026-12-06T02:18:44.537766+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-2003", "time": "2026-12-06T02:26:01.992843+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2003-a1", "job": "b1/case-2003", "time": "2026-12-06T02:26:02.321600+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2003", "time": "2026-12-06T02:27:31.643147+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2028-a1", "job": "b1/case-2028", "time": "2026-12-06T02:27:31.975540+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "Codex entregó una salida y el finalizador la rechazó", "event": "finished", "exit_code": 2, "job": "b1/case-2028", "time": "2026-12-06T02:29:45.384260+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2028-a1", "job": "p1/case-2028", "time": "2026-12-06T02:29:45.712018+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-2028", "time": "2026-12-06T02:37:43.197695+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2010-a1", "job": "b1/case-2010", "time": "2026-12-06T02:37:43.517636+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2010", "time": "2026-12-06T02:39:53.273433+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2010-a1", "job": "p1/case-2010", "time": "2026-12-06T02:39:53.615251+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2010", "time": "2026-12-06T02:47:18.923762+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2011-a1", "job": "p1/case-2011", "time": "2026-12-06T02:47:19.259253+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2011", "time": "2026-12-06T02:55:21.088228+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2011-a1", "job": "b1/case-2011", "time": "2026-12-06T02:55:21.429543+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2011", "time": "2026-12-06T02:56:47.773922+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2021-a1", "job": "p1/case-2021", "time": "2026-12-06T02:56:48.107605+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-2021", "time": "2026-12-06T03:04:05.208918+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2021-a1", "job": "b1/case-2021", "time": "2026-12-06T03:04:05.545550+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2021", "time": "2026-12-06T03:05:50.921339+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2025-a1", "job": "p1/case-2025", "time": "2026-12-06T03:05:51.291774+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2025", "time": "2026-12-06T03:16:32.367518+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2025-a1", "job": "b1/case-2025", "time": "2026-12-06T03:16:32.763188+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2025", "time": "2026-12-06T03:18:14.282112+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2029-a1", "job": "b1/case-2029", "time": "2026-12-06T03:18:14.585596+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "Codex entregó una salida y el finalizador la rechazó", "event": "finished", "exit_code": 2, "job": "b1/case-2029", "time": "2026-12-06T03:20:20.674904+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2029-a1", "job": "p1/case-2029", "time": "2026-12-06T03:20:21.039308+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2029", "time": "2026-12-06T03:29:54.930197+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2023-a1", "job": "p1/case-2023", "time": "2026-12-06T03:29:55.232636+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2023", "time": "2026-12-06T03:38:43.316758+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2023-a1", "job": "b1/case-2023", "time": "2026-12-06T03:38:43.641780+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2023", "time": "2026-12-06T03:40:35.603993+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2004-a1", "job": "p1/case-2004", "time": "2026-12-06T03:40:35.926336+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2004", "time": "2026-12-06T03:48:27.612082+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2004-a1", "job": "b1/case-2004", "time": "2026-12-06T03:48:27.943090+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2004", "time": "2026-12-06T03:49:33.896876+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2026-a1", "job": "b1/case-2026", "time": "2026-12-06T03:49:34.221955+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2026", "time": "2026-12-06T03:51:08.650236+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2026-a1", "job": "p1/case-2026", "time": "2026-12-06T03:51:08.979489+00:00"}
+{"attempt": 1, "category": "accepted", "detail": {"forced_roles": {}}, "event": "finished", "exit_code": 0, "job": "p1/case-2026", "time": "2026-12-06T03:59:05.994979+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\b1-case-2005-a1", "job": "b1/case-2005", "time": "2026-12-06T03:59:06.334633+00:00"}
+{"attempt": 1, "category": "accepted", "detail": null, "event": "finished", "exit_code": 0, "job": "b1/case-2005", "time": "2026-12-06T04:01:02.558939+00:00"}
+{"attempt": 1, "event": "started", "folder": "campaign_p032_propios29_r1\\runs\\p1-case-2005-a1", "job": "p1/case-2005", "time": "2026-12-06T04:01:02.882699+00:00"}
+{"attempt": 1, "category": "quality_failure", "detail": "el finalizador rechazó la salida del rca", "event": "finished", "exit_code": 2, "job": "p1/case-2005", "time": "2026-12-06T04:08:12.808035+00:00"}

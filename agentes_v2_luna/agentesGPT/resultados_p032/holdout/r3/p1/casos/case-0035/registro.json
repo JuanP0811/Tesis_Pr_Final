@@ -1,0 +1,190 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "category": "accepted",
+      "detail": {
+        "forced_roles": {}
+      },
+      "folder": "campaign_p032_holdout_r3\\runs\\p1-case-0035-a1",
+      "state": "finished"
+    }
+  ],
+  "case": "case-0035",
+  "case_id": "case-0035",
+  "method": "p1",
+  "result": {
+    "cached_input_tokens": 556032,
+    "diagnosis": {
+      "evidence_interpretations": [
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-9c683340",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-e70bcdb8",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-d459e247",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-29230683",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-dbc3b660",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-5576985c",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-2d0e3d5d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-154bc6ae",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "exclusion"
+          ],
+          "evidence_id": "EV-1405d448",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "localization",
+            "impact"
+          ],
+          "evidence_id": "EV-077e851d",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-02c44554",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        },
+        {
+          "diagnostic_function": [
+            "impact",
+            "context"
+          ],
+          "evidence_id": "EV-43c2815b",
+          "inference_level": "direct",
+          "suspected_fault": "unknown"
+        }
+      ],
+      "limitations": [
+        "La duración de las trazas y las unidades métricas no están certificadas. Kubernetes no está recolectado; no se puede confirmar ni descartar reinicios, OOMKilled o CrashLoopBackOff.",
+        "Los cambios de carga son amplios entre servicios. Las trazas muestran que las llamadas a productcatalogservice tardan mucho desde los clientes mientras su tiempo servidor apenas cambia; no permiten separar red, espera del llamador u otros factores.",
+        "Las métricas propias de productcatalogservice sí muestran latencia y memoria crecientes, pero sus spans servidor no muestran un aumento equivalente. La causa exacta permanece incierta."
+      ],
+      "ranking": [
+        {
+          "causal_explanation": "La operación servidor de recommendationservice aumenta marcadamente de duración y coincide con fallos en su llamada a productcatalogservice. Su latencia, memoria y sockets propios también aumentan, mientras caen carga y CPU. Las señales propias sostienen que este servicio participa de forma importante en el problema, aunque la demora de la llamada saliente y sus causas no se separan con certeza.",
+          "confidence": 0.78,
+          "evidence_ids": [
+            "EV-9c683340",
+            "EV-29230683",
+            "EV-e70bcdb8",
+            "EV-d459e247"
+          ],
+          "failure_type": "unknown",
+          "service": "recommendationservice"
+        },
+        {
+          "causal_explanation": "Alternativa plausible: productcatalogservice tiene fuertes aumentos de latencia y memoria propios, y aparecen errores POST. Sin embargo, el tiempo servidor de sus operaciones se mantiene cerca de PRE mientras clientes registran llamadas muy lentas; esto limita la atribución local y deja posibles demoras fuera del tiempo servidor.",
+          "confidence": 0.56,
+          "evidence_ids": [
+            "EV-dbc3b660",
+            "EV-5576985c",
+            "EV-2d0e3d5d",
+            "EV-154bc6ae",
+            "EV-1405d448"
+          ],
+          "failure_type": "unknown",
+          "service": "productcatalogservice"
+        },
+        {
+          "causal_explanation": "checkoutservice presenta PlaceOrder mucho más lento y algunos estados de error, por lo que es otra alternativa. Su latencia de métricas también sube, pero sus llamadas a productcatalogservice son muy lentas desde el cliente mientras el tiempo servidor del catálogo cambia poco; PlaceOrder podría reflejar propagación de esa demora.",
+          "confidence": 0.34,
+          "evidence_ids": [
+            "EV-077e851d",
+            "EV-02c44554",
+            "EV-43c2815b"
+          ],
+          "failure_type": "unknown",
+          "service": "checkoutservice"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    "forced_roles": [],
+    "input_tokens": 749078,
+    "output_tokens": 17761,
+    "ranking": [
+      "recommendationservice",
+      "productcatalogservice",
+      "checkoutservice"
+    ],
+    "seconds": 428.482091,
+    "status": "diagnosed",
+    "tool_calls": 100,
+    "top1": "recommendationservice",
+    "top1_type": "unknown",
+    "usage_complete": true
+  },
+  "state": "accepted"
+}

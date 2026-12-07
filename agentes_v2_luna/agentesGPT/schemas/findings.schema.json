@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1 specialist findings v0.3",
+  "description": "Plantilla. El controlador sustituye la propiedad service por una enumeración cerrada con los servicios del caso antes de ofrecer el esquema al especialista.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observations",
+    "suspects",
+    "missing_signals"
+  ],
+  "properties": {
+    "observations": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service",
+          "signal",
+          "direction",
+          "statement",
+          "evidence_ids"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "increase",
+              "decrease",
+              "no_change",
+              "unavailable"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "evidence_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "suspects": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service",
+          "signal_origin",
+          "related_service",
+          "failure_type",
+          "rationale",
+          "evidence_ids"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          },
+          "signal_origin": {
+            "type": "string",
+            "enum": [
+              "own",
+              "calls_to",
+              "calls_from"
+            ],
+            "description": "own: señal en el propio servicio. calls_to: solo en llamadas que este servicio hace a related_service. calls_from: solo en lo que related_service observa al llamar a este servicio."
+          },
+          "related_service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Servicio del otro extremo de la llamada; null con signal_origin=own."
+          },
+          "failure_type": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "memory",
+              "oom_killed",
+              "crash_loop",
+              "network_delay",
+              "network_loss",
+              "unknown"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "evidence_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "missing_signals": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    }
+  }
+}
